@@ -2903,8 +2903,8 @@
     },
     {
       "path": "statistics/index.html",
-      "sha256": "efc127973928d709bb41a44942605334522e31e05f39d9335a297a52b96eff39",
-      "bytes": 15324
+      "sha256": "534b5c100747925053869f3ad090ef49abdf139c398dc55b0ffde0ad8f373c47",
+      "bytes": 15815
     },
     {
       "path": "statistics/inference-lab.css",
@@ -3258,8 +3258,8 @@
     },
     {
       "path": "theory/3-06.html",
-      "sha256": "962e0a39175c2f58a22c477112887b1c5a154fb89a3e738f7b8ae36eab269c13",
-      "bytes": 20186
+      "sha256": "a321a51616670095ae25d7a4456e4625f6d3d712e2c747bb76e5a0f7baa63032",
+      "bytes": 20679
     },
     {
       "path": "theory/3-07.html",
@@ -3323,8 +3323,8 @@
     },
     {
       "path": "theory/3-22.html",
-      "sha256": "243382be174cf35850edce119e6eb49eb1d8e783690f38e15b5082dd55d4d89c",
-      "bytes": 22770
+      "sha256": "1d769ff017df4693f42490a074935d063ff37fc1e436aee09db7c69ebf26a6b7",
+      "bytes": 23263
     },
     {
       "path": "theory/3-23.html",
@@ -3555,6 +3555,26 @@
       "path": "question-profiles.mjs",
       "sha256": "f646333477e58e5fde226e1c57fa8e14a9b5bcb3b6367b5664c946755fe7c055",
       "bytes": 4794
+    },
+    {
+      "path": "statistics/risk-odds.html",
+      "sha256": "8cf7e1c57e344d032f889f22bb44188f602cb269f506109eea2811e43e3fb8bf",
+      "bytes": 12372
+    },
+    {
+      "path": "statistics/risk-odds.css",
+      "sha256": "28c700a0a3454ff12af54771b6db054d7eedbd7e4b1dc7874163298535d5ce16",
+      "bytes": 5332
+    },
+    {
+      "path": "statistics/risk-odds.mjs",
+      "sha256": "c6f0ee2266f5799b9ba83cd3040245fef9f3044e1a47ff79bd9e56ea3accace9",
+      "bytes": 3544
+    },
+    {
+      "path": "statistics/risk-odds-math.mjs",
+      "sha256": "3475dc6315f56577b6b2f41feb65603002f29c0811dead99d138912c46129849",
+      "bytes": 1117
     }
   ],
   "reviewed_on": "2026-11-04",
@@ -3613,5 +3633,14 @@
     "syntax": "PrismJS 1.30.0, Java/C/Python/SQL/JavaScript",
     "sharedStylesheet": "/home-assets/learning-theme.css",
     "publishedOn": "2026-11-26"
+  },
+  "riskOddsSupplement": {
+    "version": 1,
+    "reviewedOn": "2026-12-01",
+    "sourceChecked": true,
+    "numericExecutionChecked": true,
+    "humanReviewed": false,
+    "gradedQuestionsAdded": 0,
+    "page": "statistics/risk-odds.html"
   }
 }

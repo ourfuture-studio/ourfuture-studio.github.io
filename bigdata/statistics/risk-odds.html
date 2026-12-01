@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>상대위험도와 승산비 · 분모부터 비교하기 · 빅분기 공부방</title><meta content="같은 2×2표에서 상대위험도(RR)·승산비(OR)·위험차를 계산하고 기준 발생률에 따른 차이를 비교합니다." name="description"/>
+<meta content="#ffffff" name="theme-color"/><link href="../favicon.svg?v=f893a6f60418" rel="icon" type="image/svg+xml"/>
+<link href="../learner.css?v=46110d26a080" rel="stylesheet"/><link href="statistics.css?v=9f43ac435fc1" rel="stylesheet"/><link data-terminology="" href="../terminology.css?v=2613a322785a" rel="stylesheet"/><style data-site-rights-style="1">.of-rights{box-sizing:border-box;max-width:1100px;margin:24px auto 0;padding:20px 24px 24px;border-top:1px solid #d7d7d2;font-family:inherit;font-size:12px;line-height:1.8;letter-spacing:normal;color:inherit;overflow-wrap:anywhere}.of-rights p{margin:0 0 4px;font-size:12px;line-height:1.8}.of-rights a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.of-rights{padding:18px 20px}}@media print{.of-rights{break-inside:avoid}}</style>
+<link data-of-learning-theme="1" rel="stylesheet" href="/home-assets/learning-theme.css?v=cedb46e7302d"/>
+<script data-of-code-style="1" defer src="/home-assets/learning-code.js?v=7325de271343"></script>
+<link href="risk-odds.css?v=28c700a0a345" rel="stylesheet"/>
+</head>
+
+<body class="learning-page statistics-page risk-page" data-learning-course="bigdata"><a class="learning-skip" href="#main">본문으로 건너뛰기</a><header class="learning-header"><div class="learning-container header-inner"><a aria-label="ourfuture studio 통합 홈" class="learning-brand" href="/"><span aria-hidden="true" class="studio-wordmark"><img alt="" height="391" src="../../home-assets/ourfuture-wordmark.png" width="1678"/></span><span>빅분기 공부방<small>ourfuture studio</small></span></a><nav aria-label="주 메뉴" class="learning-nav"><a href="../index.html">홈</a><a href="../study.html">과목별 핵심</a><a aria-current="page" href="index.html">통계 쉽게 읽기</a><a href="../practice.html">문제풀이</a><a href="../experiments.html">체험</a><a href="../review.html">오답노트</a><a data-practical-nav="1" href="../practical/">실기 팁</a></nav></div></header>
+<main class="learning-container" id="main" tabindex="-1">
+<nav aria-label="현재 위치" class="statistics-breadcrumb"><a href="../index.html">빅분기 공부방</a><span aria-hidden="true">/</span><a href="index.html">통계 쉽게 읽기</a><span aria-hidden="true">/</span><span>상대위험도와 승산비</span></nav>
+<div class="statistics-title"><p class="statistics-eyebrow">통계 핵심 비교 · 분모를 보면 구별됩니다</p>
+<h1>위험이 두 배면,<br>승산도 두 배일까요?</h1>
+<p class="statistics-deck">상대위험도(RR, Relative Risk)와 승산비(OR, Odds Ratio)는 서로 다른 비율을 비교합니다. 같은 표를 두 가지 분모로 읽어 보세요.</p></div>
+<div class="risk-idea"><div><h2>위험은 전체를 기준으로</h2><p>60개 중 12개가 불량이면 불량 비율은</p><p class="risk-formula">12 / 60 = 0.20</p><p>같은 관찰 조건에서 사건이 일어난 비율을 비교합니다.</p></div>
+<div><h2>승산은 비사건을 기준으로</h2><p>불량 12개와 정상 48개를 비교하면</p><p class="risk-formula">12 / 48 = 0.25</p><p>승산(Odds), 즉 사건 대 비사건의 비입니다.</p></div></div>
+<section class="risk-lab" data-risk-lab aria-labelledby="risk-lab-title">
+<h2 id="risk-lab-title">RR는 같은데 OR는 달라집니다</h2>
+<p>같은 관찰 기간·검사 기준으로 두 공정 A·B의 생산품을 모두 분류한 <strong>자체 가상 자료</strong>입니다. 사건은 ‘불량’, 비사건은 ‘정상’이며 <strong>B가 비교 기준</strong>입니다. 두 프리셋에서 RR와 OR가 각각 어떻게 바뀔지 먼저 예상해 보세요.</p>
+<div class="risk-presets" role="group" aria-label="비교할 자체 예제"><button type="button" data-preset="low" aria-pressed="true">기준 발생률 낮음</button><button type="button" data-preset="high" aria-pressed="false">기준 발생률 높음</button><button type="button" data-preset="same" aria-pressed="false">두 집단이 같음</button></div>
+<div class="risk-table-wrap" tabindex="0" role="region" aria-label="입력 표, 필요하면 좌우로 이동"><table class="risk-table"><caption>행은 집단, 열은 사건·비사건입니다. 각 칸을 직접 바꿀 수 있습니다.</caption><thead><tr><th scope="col">집단</th><th scope="col">사건(불량)</th><th scope="col">비사건(정상)</th><th scope="col">전체</th></tr></thead><tbody>
+<tr><th scope="row" class="risk-row-label">A<small>비교 대상</small></th><td><input aria-label="A 사건 수" data-count="a" type="number" min="0" max="100000" step="1" value="12" inputmode="numeric"/></td><td><input aria-label="A 비사건 수" data-count="b" type="number" min="0" max="100000" step="1" value="48" inputmode="numeric"/></td><td data-value="total-a">60</td></tr>
+<tr><th scope="row" class="risk-row-label">B<small>비교 기준</small></th><td><input aria-label="B 사건 수" data-count="c" type="number" min="0" max="100000" step="1" value="6" inputmode="numeric"/></td><td><input aria-label="B 비사건 수" data-count="d" type="number" min="0" max="100000" step="1" value="54" inputmode="numeric"/></td><td data-value="total-b">60</td></tr>
+</tbody></table></div>
+<p class="risk-footnote">0~100,000의 정수를 입력하세요. 아래 배수의 방향은 항상 A ÷ B입니다. 소수는 최대 네 자리로 반올림합니다.</p>
+<div class="risk-actions"><button type="button" class="risk-action" data-reveal>계산과 이유 보기</button><button type="button" data-swap class="risk-action">A·B 자료 맞바꾸기</button></div>
+<p class="risk-error" role="status" data-error></p>
+<div class="risk-results" data-results hidden aria-live="polite" aria-atomic="true">
+<div aria-label="각 집단 전체 중 사건 비율"><div class="risk-bar-row"><span>A 사건 비율</span><div class="risk-track" aria-hidden="true"><span data-bar="a"></span></div><strong data-value="risk-a"></strong></div><div class="risk-bar-row"><span>B 사건 비율</span><div class="risk-track" aria-hidden="true"><span data-bar="b"></span></div><strong data-value="risk-b"></strong></div></div>
+<dl class="risk-metrics"><div><dt>상대위험도 RR</dt><dd data-value="rr"></dd><small>사건 비율의 배수 · 단위 없음</small></div><div><dt>승산비 OR</dt><dd data-value="or"></dd><small>승산의 배수 · 단위 없음</small></div><div><dt>위험차 RD</dt><dd data-value="difference"></dd><small>사건 비율의 차이 · %p</small></div></dl>
+<p class="risk-work">RR = <span data-value="rr-work"></span></p><p class="risk-work">OR = <span data-value="or-work"></span></p><p class="risk-work">집단별 승산 — <span data-value="odds-work"></span></p><p class="risk-insight" data-value="interpretation"></p></div>
+<noscript><p>계산 체험에는 JavaScript가 필요합니다. 아래 비교표와 설명은 그대로 읽을 수 있습니다.</p></noscript></section>
+<section class="risk-section" id="takeaway"><h2>기억할 것은 두 분모입니다</h2>
+<p><strong>RR = A의 사건 비율 ÷ B의 사건 비율.</strong> 사건 수를 각 집단의 전체 수로 나눕니다.<br><strong>OR = A의 승산 ÷ B의 승산.</strong> 사건 수를 비사건 수로 나눈 뒤 비교합니다. 표의 네 칸을 A=(a,b), B=(c,d)로 쓰면 표본 OR는 ad/bc입니다.</p>
+<div class="risk-table-wrap" tabindex="0" role="region" aria-label="자체 예제의 정적 비교표"><table class="risk-table risk-static"><caption>같은 RR=2여도 OR와 위험차는 다릅니다.</caption><thead><tr><th scope="col">자체 예제</th><th scope="col">A 사건 비율</th><th scope="col">B 사건 비율</th><th scope="col">RR</th><th scope="col">OR</th><th scope="col">위험차</th></tr></thead><tbody><tr><th scope="row">발생률 낮음</th><td>12/60 = 20%</td><td>6/60 = 10%</td><td>2</td><td>2.25</td><td>10%p</td></tr><tr><th scope="row">발생률 높음</th><td>36/60 = 60%</td><td>18/60 = 30%</td><td>2</td><td>3.5</td><td>30%p</td></tr></tbody></table></div>
+<p>두 집단의 사건 비율이 모두 작을 때에는 승산과 사건 비율이 가까워져 OR와 RR도 가까울 수 있습니다. <strong>OR가 2라는 말을 사건 확률이 2배라고 바꿔 읽지는 않습니다.</strong></p>
+<details><summary>로지스틱 회귀계수와 어떻게 연결되나요?</summary><p>로지스틱 회귀에서 다른 변수를 고정했을 때 설명변수가 1 증가하면 승산은 exp(β)배가 됩니다. 확률의 고정 배수를 뜻하지 않습니다. 회귀에서 조정한 OR와 여기서 두 집단 표로 계산한 표본 OR를 조건 없이 같은 값으로 취급하지 않습니다.</p></details></section>
+<section class="risk-section" id="scope"><h2>어디까지 말할 수 있을까요?</h2><ul><li>이 표는 각 집단의 전체 수가 알려진 가상 비교입니다. 같은 사건 정의와 관찰 조건을 전제로 합니다.</li><li>환자-대조군처럼 사건 여부를 기준으로 표본 수를 정한 설계에서는 이런 표만으로 집단의 발생 위험을 직접 추정할 수 없습니다.</li><li>RR·OR가 1이면 해당 표에서 그 비율이 같습니다. 모집단에서도 같다는 증명이나 통계적 유의성 판정은 아닙니다.</li><li>집단 간 차이를 계산했다고 원인이나 공정 변경의 효과가 확인된 것은 아닙니다. 이 체험은 신뢰구간·검정·인과효과를 추정하지 않습니다.</li><li>0도수에는 자동 보정값을 더하지 않습니다. 양수/0은 ∞, 0/0은 ‘정의되지 않음’으로 구분합니다.</li></ul></section>
+<section class="risk-section"><h2>기존 개념과 이어 읽기</h2><div class="risk-links"><a href="../theory/3-22.html">교차표와 카이제곱 독립성 검정 →</a><a href="../theory/3-06.html">로지스틱 회귀의 승산비 →</a><a href="index.html">통계 쉽게 읽기로 돌아가기 →</a></div></section>
+<section class="risk-section" id="sources"><h2>출처와 확인 범위</h2><p>정의: <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.contingency.relative_risk.html" target="_blank" rel="noopener noreferrer">SciPy · relative_risk의 집단별 사건 수·전체 수와 RR 정의</a>, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.contingency.odds_ratio.html" target="_blank" rel="noopener noreferrer">SciPy · odds_ratio의 표본 OR 정의와 표 방향</a>. 공식 문서 확인일: 2026-12-01.</p><p>상황·표·수치는 직접 만든 교육용 예제입니다. 표시하는 OR는 ad/bc로 구하는 <strong>표본 승산비</strong>이며 조건부 최대우도 추정 OR와 구분합니다. 기본 예제의 수치는 정의식과 SciPy 1.16.3의 RR·표본 OR로 대조했습니다. AI가 작성하고 공식 정의 대조·수치 실행 검산을 수행했으며 사람 검수는 받지 않았습니다. 공식 기출문항이나 검증된 기출 정답으로 제공하지 않습니다.</p></section>
+</main>
+<footer class="learning-footer"><div class="learning-container"><div><a href="../../">ourfuture studio ↗</a><span>새로운 지식, 뜻밖의 연결.</span><a data-inference-summary-link="" href="../summary.html">용어·분석기법 요약 ↗</a></div><p>직접 만든 교육용 예제로 공부합니다. 공식 기출문항·합격 예측 서비스가 아닙니다.<br/>연결된 체험과 문제는 기존 빅분기 공부방 자료입니다. 문제풀이 기록은 기존과 같이 현재 브라우저에 저장됩니다.</p></div></footer><script src="risk-odds.mjs?v=c6f0ee2266f5" type="module"></script><aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
+</body></html>
