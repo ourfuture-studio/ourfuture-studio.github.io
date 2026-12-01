@@ -1962,8 +1962,8 @@
     },
     {
       "path": "theory/IP27-2-22.html",
-      "sha256": "ec979a023ab21100c4000814d3a29bced96136c70f655b65af16003ebb134d0a",
-      "bytes": 8941
+      "sha256": "67b8d089b2fb72cf1a063a78da7e98cd013768b33110618acbcdb5b47e5c8e3e",
+      "bytes": 9314
     },
     {
       "path": "theory/IP27-2-23.html",
@@ -2297,8 +2297,8 @@
     },
     {
       "path": "visual.html",
-      "sha256": "3228d65f2c823a1468b4c46cc5cfd1181191f1d3b64d5219420f90ae603ceb92",
-      "bytes": 32417
+      "sha256": "d473984455b6fec6b610888bddf9c14693ee7f0e1d06e1188369bcba9c2fa6d9",
+      "bytes": 32786
     },
     {
       "path": "visual.mjs",
@@ -2334,6 +2334,26 @@
       "path": "question-profiles.mjs",
       "sha256": "aa2007bca57d00ff01b31fdaf7e2e384b96ec9f9ff3e2bfaa174afb9a8e07a9f",
       "bytes": 6562
+    },
+    {
+      "path": "deadlock.html",
+      "sha256": "8c91c336e2f5c7ccfcddc3d5e3cafe7b57987dc77c95d10effb5093b9b16d05a",
+      "bytes": 10648
+    },
+    {
+      "path": "deadlock.css",
+      "sha256": "760c89b6c7b42026d1f54bb1cfd299492ba8eb5ad08695a5340513e29d26cc36",
+      "bytes": 5541
+    },
+    {
+      "path": "deadlock.mjs",
+      "sha256": "0244023fb309530c56e3ab8b66d84f586bfcaecdbcb5861936b527d292f0706d",
+      "bytes": 4311
+    },
+    {
+      "path": "deadlock-model.mjs",
+      "sha256": "b7e551c12f5515a53ef1035861b189f2668bddbcd2a3e20a16e3db2dc7f0925f",
+      "bytes": 4815
     }
   ],
   "visualVersion": 2,
@@ -2379,5 +2399,15 @@
     "syntax": "PrismJS 1.30.0, Java/C/Python/SQL/JavaScript",
     "sharedStylesheet": "/home-assets/learning-theme.css",
     "publishedOn": "2026-11-26"
+  },
+  "deadlockSupplement": {
+    "version": 1,
+    "page": "deadlock.html",
+    "reviewedOn": "2026-12-01",
+    "scenarioCount": 3,
+    "existingExperiment": "IP27-E2-022",
+    "humanReviewed": false,
+    "realDatabaseExecuted": false,
+    "gradedQuestionsAdded": 0
   }
 }
