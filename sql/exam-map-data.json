@@ -1,0 +1,120 @@
+{
+  "title": "SQLD",
+  "basis": "현행 필기 · 2026 수험정보 확인",
+  "totalQuestions": 50,
+  "minutes": 90,
+  "scope": "SQLD 2과목 기준입니다. SQLP·실기·공부방 자체 문제 수와 구분합니다.",
+  "subjects": [
+    {
+      "name": "데이터 모델링의 이해",
+      "questions": 10,
+      "categories": [
+        {
+          "name": "데이터 모델링의 이해",
+          "keywords": [
+            "엔터티",
+            "속성",
+            "관계",
+            "식별자"
+          ]
+        },
+        {
+          "name": "데이터 모델과 SQL",
+          "keywords": [
+            "정규화",
+            "관계와 조인",
+            "트랜잭션",
+            "NULL",
+            "본질·인조 식별자"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SQL 기본 및 활용",
+      "questions": 40,
+      "categories": [
+        {
+          "name": "SQL 기본",
+          "keywords": [
+            "SELECT",
+            "함수",
+            "WHERE",
+            "GROUP BY·HAVING",
+            "조인"
+          ]
+        },
+        {
+          "name": "SQL 활용",
+          "keywords": [
+            "서브쿼리",
+            "집합 연산",
+            "그룹·윈도우 함수",
+            "계층형 질의",
+            "PIVOT·정규표현식"
+          ]
+        },
+        {
+          "name": "관리 구문",
+          "keywords": [
+            "DML",
+            "TCL",
+            "DDL",
+            "DCL"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "시험 안내 원출처 · DataQ SQL 개발자",
+      "https://www.dataq.or.kr/www/sub/a_04.do",
+      "이번 직접 조회는 HTTP 400으로 본문 확인 실패. 오늘 공식 페이지를 열람한 것으로 표시하지 않습니다."
+    ],
+    [
+      "교차 확인 · 와우패스 2026 SQLD 수험정보",
+      "https://hrd.wowpass.com/Wanaeca/Apply/ApplyDetail.cshtml?b_yn=N&ch_id=CHS001069240&co_id=ASQ250000003&cu_id=CI0000012653",
+      "수험정보 표에서 과목별 10·40문항, 배점 20·80점, 90분을 확인했습니다. 과목 문항 비율 20·80%는 이 표에서 계산했습니다."
+    ],
+    [
+      "외부 리포트 · 바라톡 SQLD 세부항목 비중",
+      "https://blog.baratalk.com/2026/10/sqld-3-83.html",
+      "2026-10-23 공개 글에 수록된 수치만 참고했습니다. 분석 회차 목록·총 문항 수·분류 규칙은 본문에서 확인하지 못했습니다. 독립 재계산·미래 출제 확률 검증은 하지 않았습니다."
+    ]
+  ],
+  "evidence": {
+    "kind": "externalReported",
+    "rows": [
+      {
+        "topic": "그룹 함수",
+        "reportedPercent": 8.3
+      },
+      {
+        "topic": "함수",
+        "reportedPercent": 7.9
+      },
+      {
+        "topic": "DDL",
+        "reportedPercent": 7.2
+      },
+      {
+        "topic": "서브쿼리",
+        "reportedPercent": 6.8
+      },
+      {
+        "topic": "윈도우 함수",
+        "reportedPercent": 6.8
+      },
+      {
+        "topic": "식별자",
+        "reportedPercent": 3.6
+      }
+    ],
+    "denominator": null,
+    "futurePrediction": false
+  },
+  "version": 1,
+  "checkedOn": "2026-12-02",
+  "categoryPrediction": null
+}

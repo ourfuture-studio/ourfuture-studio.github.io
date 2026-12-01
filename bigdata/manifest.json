@@ -2693,8 +2693,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "bdc0edf85db418dadccb2c7ab577f077bcaec4926c59bd456254b29f523152a1",
-      "bytes": 5960
+      "sha256": "9c98dd3c66623e67e7b6a51621cb15237e243df2e2fdb2cc2a874fbefb718203",
+      "bytes": 12057
     },
     {
       "path": "learner.css",
@@ -3575,6 +3575,21 @@
       "path": "statistics/risk-odds-math.mjs",
       "sha256": "3475dc6315f56577b6b2f41feb65603002f29c0811dead99d138912c46129849",
       "bytes": 1117
+    },
+    {
+      "path": "exam-map.html",
+      "sha256": "270c03e8b792e819c90b3cb6449cf87eaf7e4b6af9262c46e6ce1e1872c1d51e",
+      "bytes": 30164
+    },
+    {
+      "path": "exam-map.css",
+      "sha256": "1553631f802e353460d3a20c1943f3a39dddfb7edbfd12ed7447a43332a1099e",
+      "bytes": 8333
+    },
+    {
+      "path": "exam-map-data.json",
+      "sha256": "5cf441f9a86b87b7f3fc7006359b33ae3e89ee8d3765791d121da2093776c0d9",
+      "bytes": 14953
     }
   ],
   "reviewed_on": "2026-11-04",
@@ -3642,5 +3657,11 @@
     "humanReviewed": false,
     "gradedQuestionsAdded": 0,
     "page": "statistics/risk-odds.html"
+  },
+  "examOverview": {
+    "version": 1,
+    "reviewedOn": "2026-12-02",
+    "futureCategoryPrediction": false,
+    "officialAndHistoricalSeparated": true
   }
 }

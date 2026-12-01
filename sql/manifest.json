@@ -43,8 +43,8 @@
     },
     {
       "file": "index.html",
-      "sha256": "5f505a80b9b81867bf6557df7402bc9aded66fea9dba78511928e2d478eaa585",
-      "bytes": 4437
+      "sha256": "6a92e7dd278f4c8ebe03a71222da150064da61047eef9babe73188d750b9a52e",
+      "bytes": 7992
     },
     {
       "file": "lab.css",
@@ -520,6 +520,21 @@
       "file": "question-profiles.mjs",
       "sha256": "bbb345cf34136823c4ab11d39ee12725ae5a02416a5f1f80c1d6f938be472acd",
       "bytes": 5631
+    },
+    {
+      "file": "exam-map.html",
+      "sha256": "b437f44637113bc094b2018e079ef7d828cdee826139af04c3f22947e6fb5d35",
+      "bytes": 10853
+    },
+    {
+      "file": "exam-map.css",
+      "sha256": "1553631f802e353460d3a20c1943f3a39dddfb7edbfd12ed7447a43332a1099e",
+      "bytes": 8333
+    },
+    {
+      "file": "exam-map-data.json",
+      "sha256": "6fa0518eb0692182a7ff4e9b112bdf9b1790d522c8c5b74c294b31acbae06b18",
+      "bytes": 3245
     }
   ],
   "visualLearningVersion": 2,
@@ -564,5 +579,11 @@
     "syntax": "PrismJS 1.30.0, Java/C/Python/SQL/JavaScript",
     "sharedStylesheet": "/home-assets/learning-theme.css",
     "publishedOn": "2026-11-26"
+  },
+  "examOverview": {
+    "version": 1,
+    "reviewedOn": "2026-12-02",
+    "futureCategoryPrediction": false,
+    "officialAndHistoricalSeparated": true
   }
 }

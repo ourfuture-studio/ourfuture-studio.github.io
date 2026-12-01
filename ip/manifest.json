@@ -1617,8 +1617,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "093781ad61ab2ae34c660452789418cb83fb8a624b96822c73e05916d76c5aa4",
-      "bytes": 4764
+      "sha256": "effa5170abb720f8527477afdebc9b30a295ea9d3406d098acd1274cffe8aaf5",
+      "bytes": 12704
     },
     {
       "path": "lab.html",
@@ -2354,6 +2354,21 @@
       "path": "deadlock-model.mjs",
       "sha256": "b7e551c12f5515a53ef1035861b189f2668bddbcd2a3e20a16e3db2dc7f0925f",
       "bytes": 4815
+    },
+    {
+      "path": "exam-map.html",
+      "sha256": "df5e1d5e097697da5d88aec22ad7fa9819fcd9524548117c4c07c23e509be1ad",
+      "bytes": 29952
+    },
+    {
+      "path": "exam-map.css",
+      "sha256": "1553631f802e353460d3a20c1943f3a39dddfb7edbfd12ed7447a43332a1099e",
+      "bytes": 8333
+    },
+    {
+      "path": "exam-map-data.json",
+      "sha256": "4e4f62357903c883afe9f3a6e76058049e71a4c0b45d609408ded208e22eff3c",
+      "bytes": 19573
     }
   ],
   "visualVersion": 2,
@@ -2409,5 +2424,11 @@
     "humanReviewed": false,
     "realDatabaseExecuted": false,
     "gradedQuestionsAdded": 0
+  },
+  "examOverview": {
+    "version": 1,
+    "reviewedOn": "2026-12-02",
+    "futureCategoryPrediction": false,
+    "officialAndHistoricalSeparated": true
   }
 }

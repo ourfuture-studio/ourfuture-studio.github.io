@@ -1,0 +1,713 @@
+{
+  "title": "정보처리기사",
+  "basis": "2027~2029 필기 출제기준",
+  "totalQuestions": 80,
+  "minutes": 120,
+  "scope": "2027년 개편 필기 기준입니다. 개편 전 5과목·100문항·150분 자료와 구분합니다.",
+  "change": "2027년에는 4과목·80문항입니다. 아래 학습 지도는 새 기준, 과거 비중 표는 이전 5과목 기준입니다.",
+  "subjects": [
+    {
+      "name": "소프트웨어 개발",
+      "questions": 20,
+      "categories": [
+        {
+          "name": "요구사항 확인",
+          "keywords": [
+            "요구분석기법",
+            "UML",
+            "애자일",
+            "모델링 기법",
+            "분석자동화 도구"
+          ]
+        },
+        {
+          "name": "화면 설계",
+          "keywords": [
+            "UI 표준",
+            "UI 지침",
+            "스토리보드",
+            "감성공학",
+            "UI 설계 도구"
+          ]
+        },
+        {
+          "name": "애플리케이션 설계",
+          "keywords": [
+            "설계 모델링",
+            "소프트웨어 아키텍처",
+            "재사용",
+            "모듈화",
+            "결합도"
+          ]
+        },
+        {
+          "name": "인터페이스 설계",
+          "keywords": [
+            "인터페이스 요구사항",
+            "요구공학",
+            "시스템 아키텍처",
+            "송수신",
+            "데이터 명세화"
+          ]
+        },
+        {
+          "name": "소프트웨어개발 방법론 활용",
+          "keywords": [
+            "소프트웨어 생명주기 모델",
+            "개발 방법론",
+            "요구공학 방법론",
+            "비용산정 모델",
+            "테일러링"
+          ]
+        },
+        {
+          "name": "통합 구현",
+          "keywords": [
+            "단위모듈 구현",
+            "단위모듈 테스트",
+            "IDE 도구",
+            "협업도구",
+            "형상관리 도구"
+          ]
+        },
+        {
+          "name": "제품소프트웨어 패키징",
+          "keywords": [
+            "패키징",
+            "배포",
+            "모니터링",
+            "DRM",
+            "매뉴얼"
+          ]
+        },
+        {
+          "name": "애플리케이션 테스트 관리",
+          "keywords": [
+            "테스트 케이스",
+            "테스트 레벨",
+            "테스트 시나리오",
+            "테스트 지식 체계",
+            "결함관리"
+          ]
+        },
+        {
+          "name": "인터페이스 구현",
+          "keywords": [
+            "인터페이스 기능",
+            "데이터 표준",
+            "인터페이스 보안",
+            "소프트웨어 연계 테스트",
+            "설계 산출물"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "데이터베이스 구축",
+      "questions": 20,
+      "categories": [
+        {
+          "name": "SQL 응용",
+          "keywords": [
+            "트리거",
+            "이벤트",
+            "사용자 정의 함수",
+            "SQL 문법",
+            "DML"
+          ]
+        },
+        {
+          "name": "SQL 활용",
+          "keywords": [
+            "DDL",
+            "관계형 데이터 모델",
+            "트랜잭션",
+            "테이블",
+            "데이터 사전"
+          ]
+        },
+        {
+          "name": "논리 데이터베이스 설계",
+          "keywords": [
+            "관계 데이터 모델",
+            "관계대수",
+            "관계해석",
+            "시스템카탈로그",
+            "E-R 모델"
+          ]
+        },
+        {
+          "name": "물리 데이터베이스 설계",
+          "keywords": [
+            "스토리지",
+            "분산 데이터베이스",
+            "이중화",
+            "암호화",
+            "접근제어"
+          ]
+        },
+        {
+          "name": "데이터 전환",
+          "keywords": [
+            "초기데이터 구축",
+            "ETL",
+            "파일 처리",
+            "전환 수행 계획",
+            "체크리스트"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "프로그래밍 언어 활용",
+      "questions": 20,
+      "categories": [
+        {
+          "name": "서버프로그램 구현",
+          "keywords": [
+            "개발환경 구축",
+            "서버 개발 프레임워크",
+            "보안 취약성 식별",
+            "API",
+            "배치 프로그램"
+          ]
+        },
+        {
+          "name": "프로그래밍 언어 활용",
+          "keywords": [
+            "데이터 타입",
+            "자료구조",
+            "변수",
+            "연산자",
+            "절차적 언어"
+          ]
+        },
+        {
+          "name": "응용 SW 기초 기술 활용",
+          "keywords": [
+            "운영체제 종류",
+            "메모리 관리",
+            "프로세스 스케쥴링",
+            "환경변수",
+            "쉘 스크립트"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "정보시스템 구축관리",
+      "questions": 20,
+      "categories": [
+        {
+          "name": "IT프로젝트 정보시스템 구축관리",
+          "keywords": [
+            "네트워크 신기술·장비",
+            "라우터",
+            "백본 스위치",
+            "SW 트렌드",
+            "SW개발보안 정책"
+          ]
+        },
+        {
+          "name": "소프트웨어 개발 보안 구축",
+          "keywords": [
+            "Secure SDLC",
+            "입력데이터 검증 및 표현",
+            "인증",
+            "접근제어",
+            "기밀성"
+          ]
+        },
+        {
+          "name": "시스템 보안 구축",
+          "keywords": [
+            "서비스 공격 유형",
+            "서버 인증",
+            "서버 접근통제",
+            "보안 아키텍처",
+            "보안 프레임워크"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "공식 출제기준 · Q-Net 2027~2029 정보처리기사",
+      "https://www.q-net.or.kr/pageLink.do?link=cst/cstReport&jmCd=1320&mcrtrNo=1453",
+      "기존 보관 공식 PDF 1~9쪽 필기 표를 이번에 다시 읽었습니다. SHA-256 07c97fdcaf555abf195375353d04aa62f04c096e840b526a5e009a0298efee28. 오늘 URL은 HTTP 200의 문서 뷰어로 응답했으나 PDF를 새로 내려받아 대조하지는 않았습니다."
+    ],
+    [
+      "교차 확인 · 시나공 CBT 모의고사 개편 공지",
+      "https://www.sinagong.co.kr/corp/notices/171",
+      "2026-11-23 게시 공지에서 5→4과목, 100→80문항, 150→120분 변경을 확인했습니다. CBT 서비스 개편일을 국가시험 시행일로 해석하지 않습니다."
+    ],
+    [
+      "과거자료 원출처 · 시나공 정보처리기사 필기 자료실",
+      "https://www.sinagong.co.kr/pds/001001001/past-exams",
+      "2023-1~2026-2 수집 11세트 1,100건의 기존 주유형 분류를 재집계했습니다. 자료실 목록을 이번에 다시 열었으며 PDF 전체를 새로 수집하지는 않았습니다. AI가 분류한 64유형이며 사람의 독립 검수는 없습니다. 2027 범주로 재분류하지 않았고 공식 시험 모집단의 확률로 검증하지 않았습니다."
+    ]
+  ],
+  "evidence": {
+    "kind": "historicalCorpus",
+    "sessions": 11,
+    "denominator": 1100,
+    "subjectDenominator": 220,
+    "historicalSubjects": 5,
+    "period": "2023-1~2026-2",
+    "futurePrediction": false,
+    "rows": [
+      {
+        "topicCode": "S1-PROC",
+        "topic": "개발 원칙·검토·비용 산정",
+        "historicalSubject": 1,
+        "itemCount": 7,
+        "sessionHits": 7
+      },
+      {
+        "topicCode": "S1-LIFE",
+        "topic": "애자일·XP·개발모형",
+        "historicalSubject": 1,
+        "itemCount": 21,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S1-ARCH",
+        "topic": "아키텍처·미들웨어·플랫폼",
+        "historicalSubject": 1,
+        "itemCount": 24,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S1-STRUCT",
+        "topic": "구조적 분석 도구와 모델링",
+        "historicalSubject": 1,
+        "itemCount": 28,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S1-UML",
+        "topic": "UML 관계·다이어그램",
+        "historicalSubject": 1,
+        "itemCount": 23,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S1-OO",
+        "topic": "객체지향 개념과 분석·설계 원칙",
+        "historicalSubject": 1,
+        "itemCount": 38,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S1-MOD",
+        "topic": "모듈화·결합도·응집도",
+        "historicalSubject": 1,
+        "itemCount": 19,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S1-UI",
+        "topic": "UI 종류·설계 원칙과 도구",
+        "historicalSubject": 1,
+        "itemCount": 15,
+        "sessionHits": 8
+      },
+      {
+        "topicCode": "S1-PAT",
+        "topic": "디자인 패턴",
+        "historicalSubject": 1,
+        "itemCount": 16,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S1-LINK",
+        "topic": "코드 설계·시스템 연계",
+        "historicalSubject": 1,
+        "itemCount": 10,
+        "sessionHits": 5
+      },
+      {
+        "topicCode": "S2-QUALITY",
+        "topic": "소프트웨어 품질 특성·표준",
+        "historicalSubject": 2,
+        "itemCount": 13,
+        "sessionHits": 8
+      },
+      {
+        "topicCode": "S2-TEST",
+        "topic": "테스트 원리·케이스·오라클·검토",
+        "historicalSubject": 2,
+        "itemCount": 19,
+        "sessionHits": 8
+      },
+      {
+        "topicCode": "S2-DS",
+        "topic": "자료구조·스택·수식 표기",
+        "historicalSubject": 2,
+        "itemCount": 17,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S2-TREE",
+        "topic": "트리·그래프·순회",
+        "historicalSubject": 2,
+        "itemCount": 18,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S2-DRM",
+        "topic": "디지털 저작권 관리",
+        "historicalSubject": 2,
+        "itemCount": 12,
+        "sessionHits": 9
+      },
+      {
+        "topicCode": "S2-CONFIG",
+        "topic": "형상관리·버전관리",
+        "historicalSubject": 2,
+        "itemCount": 16,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S2-SORT",
+        "topic": "정렬·탐색·알고리즘 복잡도",
+        "historicalSubject": 2,
+        "itemCount": 23,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S2-BUILD",
+        "topic": "빌드·IDE·개발환경",
+        "historicalSubject": 2,
+        "itemCount": 4,
+        "sessionHits": 3
+      },
+      {
+        "topicCode": "S2-METHOD",
+        "topic": "블랙박스·화이트박스·커버리지",
+        "historicalSubject": 2,
+        "itemCount": 13,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S2-LEVEL",
+        "topic": "단위·통합·인수 테스트와 스텁·드라이버",
+        "historicalSubject": 2,
+        "itemCount": 15,
+        "sessionHits": 9
+      },
+      {
+        "topicCode": "S2-LINK",
+        "topic": "인터페이스 구현·보안·데이터 형식",
+        "historicalSubject": 2,
+        "itemCount": 14,
+        "sessionHits": 9
+      },
+      {
+        "topicCode": "S2-TOOLS",
+        "topic": "분석·테스트 자동화 도구",
+        "historicalSubject": 2,
+        "itemCount": 12,
+        "sessionHits": 8
+      },
+      {
+        "topicCode": "S2-REENG",
+        "topic": "재공학·위험관리",
+        "historicalSubject": 2,
+        "itemCount": 5,
+        "sessionHits": 5
+      },
+      {
+        "topicCode": "S3-SQL",
+        "topic": "SQL 정의·조작·제어 명령",
+        "historicalSubject": 3,
+        "itemCount": 32,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S3-ALG",
+        "topic": "관계대수·관계해석",
+        "historicalSubject": 3,
+        "itemCount": 19,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S3-QUERY",
+        "topic": "SQL 조회·집계·조인·뷰",
+        "historicalSubject": 3,
+        "itemCount": 26,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S3-ER",
+        "topic": "ER 모델과 DB 설계 단계",
+        "historicalSubject": 3,
+        "itemCount": 15,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S3-NORM",
+        "topic": "정규화·함수 종속·이상",
+        "historicalSubject": 3,
+        "itemCount": 26,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S3-KEY",
+        "topic": "키·무결성·관계모형",
+        "historicalSubject": 3,
+        "itemCount": 39,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S3-TRAN",
+        "topic": "트랜잭션·병행제어",
+        "historicalSubject": 3,
+        "itemCount": 25,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S3-DIST",
+        "topic": "분산DB·NoSQL·데이터웨어하우스",
+        "historicalSubject": 3,
+        "itemCount": 11,
+        "sessionHits": 7
+      },
+      {
+        "topicCode": "S4-NET",
+        "topic": "네트워크 계층·프로토콜",
+        "historicalSubject": 4,
+        "itemCount": 29,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S4-C",
+        "topic": "C 언어 코드·포인터·자료형",
+        "historicalSubject": 4,
+        "itemCount": 42,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S4-IP",
+        "topic": "IP 주소·서브넷·라우팅",
+        "historicalSubject": 4,
+        "itemCount": 15,
+        "sessionHits": 7
+      },
+      {
+        "topicCode": "S4-MEM",
+        "topic": "메모리 관리·페이지 교체",
+        "historicalSubject": 4,
+        "itemCount": 23,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S4-JAVA",
+        "topic": "Java 코드·객체지향 문법",
+        "historicalSubject": 4,
+        "itemCount": 26,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S4-SCHED",
+        "topic": "프로세스·스레드·스케줄링",
+        "historicalSubject": 4,
+        "itemCount": 13,
+        "sessionHits": 7
+      },
+      {
+        "topicCode": "S4-DEAD",
+        "topic": "교착상태 조건과 대응",
+        "historicalSubject": 4,
+        "itemCount": 4,
+        "sessionHits": 3
+      },
+      {
+        "topicCode": "S4-OS",
+        "topic": "운영체제·유닉스·환경",
+        "historicalSubject": 4,
+        "itemCount": 19,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S4-ENV",
+        "topic": "개발환경·도구·배치 프로그램",
+        "historicalSubject": 4,
+        "itemCount": 9,
+        "sessionHits": 6
+      },
+      {
+        "topicCode": "S4-PY",
+        "topic": "Python 코드·자료형",
+        "historicalSubject": 4,
+        "itemCount": 14,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S5-NET",
+        "topic": "네트워크·통신·망 관리",
+        "historicalSubject": 5,
+        "itemCount": 21,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S5-ATTACK",
+        "topic": "공격 유형·악성코드·위협·보안 솔루션",
+        "historicalSubject": 5,
+        "itemCount": 39,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S5-MODEL",
+        "topic": "보안 목표·접근통제·보안모델",
+        "historicalSubject": 5,
+        "itemCount": 24,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S5-SECDEV",
+        "topic": "개발보안·취약점·보안 생명주기",
+        "historicalSubject": 5,
+        "itemCount": 19,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S5-COST",
+        "topic": "비용 산정·일정·프로젝트 관리",
+        "historicalSubject": 5,
+        "itemCount": 29,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S5-PROC",
+        "topic": "개발 방법론·재사용·재공학·품질",
+        "historicalSubject": 5,
+        "itemCount": 35,
+        "sessionHits": 11
+      },
+      {
+        "topicCode": "S5-INFRA",
+        "topic": "시스템·저장·클라우드·운영 기술",
+        "historicalSubject": 5,
+        "itemCount": 31,
+        "sessionHits": 10
+      },
+      {
+        "topicCode": "S1-CASE",
+        "topic": "CASE·분석 자동화 도구",
+        "historicalSubject": 1,
+        "itemCount": 8,
+        "sessionHits": 7
+      },
+      {
+        "topicCode": "S2-CLEAN",
+        "topic": "클린 코드·구현 원칙과 설계 표현",
+        "historicalSubject": 2,
+        "itemCount": 17,
+        "sessionHits": 9
+      },
+      {
+        "topicCode": "S2-HASH",
+        "topic": "해싱 함수와 충돌",
+        "historicalSubject": 2,
+        "itemCount": 5,
+        "sessionHits": 5
+      },
+      {
+        "topicCode": "S2-PACK",
+        "topic": "패키징·매뉴얼",
+        "historicalSubject": 2,
+        "itemCount": 9,
+        "sessionHits": 6
+      },
+      {
+        "topicCode": "S3-PHYS",
+        "topic": "인덱스·파일·물리 저장",
+        "historicalSubject": 3,
+        "itemCount": 5,
+        "sessionHits": 5
+      },
+      {
+        "topicCode": "S3-REC",
+        "topic": "회복·로그·체크포인트",
+        "historicalSubject": 3,
+        "itemCount": 4,
+        "sessionHits": 3
+      },
+      {
+        "topicCode": "S3-OTHER",
+        "topic": "과목 내 교차 출제 개념",
+        "historicalSubject": 3,
+        "itemCount": 3,
+        "sessionHits": 3
+      },
+      {
+        "topicCode": "S4-LANG",
+        "topic": "언어 공통·결합도·응집도",
+        "historicalSubject": 4,
+        "itemCount": 24,
+        "sessionHits": 9
+      },
+      {
+        "topicCode": "S4-SEC",
+        "topic": "개발보안 기초와 메모리 취약점",
+        "historicalSubject": 4,
+        "itemCount": 2,
+        "sessionHits": 2
+      },
+      {
+        "topicCode": "S5-CRYPTO",
+        "topic": "암호화·해시·키",
+        "historicalSubject": 5,
+        "itemCount": 20,
+        "sessionHits": 8
+      },
+      {
+        "topicCode": "S1-REQ",
+        "topic": "요구사항 분석·명세",
+        "historicalSubject": 1,
+        "itemCount": 11,
+        "sessionHits": 7
+      },
+      {
+        "topicCode": "S2-DB",
+        "topic": "저장소·DB 구조·설계",
+        "historicalSubject": 2,
+        "itemCount": 7,
+        "sessionHits": 5
+      },
+      {
+        "topicCode": "S3-BASE",
+        "topic": "DBMS·스키마·데이터 독립성",
+        "historicalSubject": 3,
+        "itemCount": 13,
+        "sessionHits": 6
+      },
+      {
+        "topicCode": "S5-NEW",
+        "topic": "신기술·서비스 용어",
+        "historicalSubject": 5,
+        "itemCount": 2,
+        "sessionHits": 2
+      },
+      {
+        "topicCode": "S3-PROC",
+        "topic": "트리거·프로시저·절차형 SQL",
+        "historicalSubject": 3,
+        "itemCount": 2,
+        "sessionHits": 2
+      },
+      {
+        "topicCode": "S2-UI",
+        "topic": "UI 선택 요소",
+        "historicalSubject": 2,
+        "itemCount": 1,
+        "sessionHits": 1
+      }
+    ]
+  },
+  "version": 1,
+  "checkedOn": "2026-12-02",
+  "categoryPrediction": null
+}
