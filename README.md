@@ -9,20 +9,13 @@
 
 ## 글로 읽고, 영상으로 만나보세요
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://ourfuture-studio.tistory.com/"><img src=".github/assets/tistory-card.png" alt="티스토리 · 글로 차근차근 · 뜻과 원리, 그림과 계산 예제 읽기" width="420"></a>
-<h3><a href="https://ourfuture-studio.tistory.com/">티스토리에서 자세히 읽기 ↗</a></h3>
-<p>개념의 뜻과 동작 원리를 그림·수식·작은 예제로 풀어봅니다. 실습에서 궁금했던 이유를 글로 이어 읽어 보세요.</p>
-</td>
-<td width="50%" valign="top">
-<a href="https://www.youtube.com/channel/UCqHxAHVjrhZKB2ARXIY0nSw"><img src=".github/assets/youtube-card.png" alt="유튜브 · 영상으로 한눈에 · 한 질문에서 글과 실습으로 이어가기" width="420"></a>
-<h3><a href="https://www.youtube.com/channel/UCqHxAHVjrhZKB2ARXIY0nSw">유튜브에서 영상 보기 ↗</a></h3>
-<p>AI와 기술을 한 가지 질문에서 만나봅니다. 먼저 생각하고 영상으로 확인한 뒤, 글과 직접 해보는 실습으로 이어가세요.</p>
-</td>
-</tr>
-</table>
+<p align="center">
+<a href="https://ourfuture-studio.tistory.com/"><img src=".github/assets/tistory-card.png" alt="티스토리 · 글로 차근차근 · 뜻과 원리, 그림과 계산 예제 읽기" width="380"></a>
+<a href="https://www.youtube.com/channel/UCqHxAHVjrhZKB2ARXIY0nSw"><img src=".github/assets/youtube-card.png" alt="유튜브 · 영상으로 한눈에 · 한 질문에서 글과 실습으로 이어가기" width="380"></a>
+</p>
+
+- **[티스토리에서 자세히 읽기 ↗](https://ourfuture-studio.tistory.com/)** — 개념의 뜻과 동작 원리를 그림·수식·작은 예제로 풀어봅니다. 실습에서 궁금했던 이유를 글로 이어 읽어 보세요.
+- **[유튜브에서 영상 보기 ↗](https://www.youtube.com/channel/UCqHxAHVjrhZKB2ARXIY0nSw)** — AI와 기술을 한 가지 질문에서 만나봅니다. 먼저 생각하고 영상으로 확인한 뒤, 글과 직접 해보는 실습으로 이어가세요.
 
 **유튜브 구독과 티스토리 방문으로 함께 공부해 주세요.**
 
