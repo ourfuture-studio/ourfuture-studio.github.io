@@ -27,7 +27,7 @@ SQL 한 줄의 결과를 예상하고, 정답과 오답의 이유를 읽고, 조
 
 | 학습 공간 | 무엇을 해 볼 수 있나요? |
 |---|---|
-| [AI 수학 실험실](https://ourfuture-studio.github.io/math/) | 벡터·확률·최적화의 식과 그림을 연결합니다. |
+| [AI 수학 실험실](https://ourfuture-studio.github.io/math/) | 기초 수식과 벡터를 숫자와 그림으로 연결합니다. |
 | [머신러닝 시각화](https://ourfuture-studio.github.io/viz/) | 입력과 설정을 바꾸며 모델·신경망·평가지표를 살펴봅니다. |
 | [머신러닝 코드 실습](https://ourfuture-studio.github.io/ml/) | Python 예제를 실행하고 중간 계산과 결과를 확인합니다. |
 | [웹 기초 실습](https://ourfuture-studio.github.io/web/) | HTML·CSS·JavaScript 코드를 수정하고 화면의 차이를 확인합니다. |
