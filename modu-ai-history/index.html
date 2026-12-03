@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>모두의 AI 역사관</title>
+  <style>
+    :root{color-scheme:light;--paper:#fff;--ink:#1b2340;--muted:#5b5f67;--accent:#2f45d8;--pale:#eef0fd;--line:#d8dbe3;
+      --serif:"Noto Serif KR","AppleMyungjo","Batang","바탕",serif;--mono:"IBM Plex Mono",Consolas,monospace;
+      --stripe-stops:#7a1f2e 0 16.67%,#b5481a 16.67% 33.33%,#1f6f6f 33.33% 50%,#a8336a 50% 66.67%,#2f45d8 66.67% 83.33%,#5b3a8c 83.33% 100%;
+      font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+    *{box-sizing:border-box}body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;padding:0}
+    a{color:var(--ink);text-underline-offset:.21em}a:hover{color:var(--accent)}button,input{font:inherit}a,button,input{touch-action:manipulation}button{cursor:pointer}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}h1:focus{outline:none}[hidden]{display:none!important}
+    h1,h2,h3,.brand{font-family:var(--serif);letter-spacing:-.035em}
+    .wrap{max-width:1040px;width:calc(100% - 72px);margin:auto}
+    .top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+    .brand{color:var(--ink);font-weight:700;font-size:1.32rem;text-decoration:none}.top nav{display:flex;gap:24px}.top nav a{font-size:.94rem;color:var(--muted);padding-block:12px;text-decoration:none}
+    .top nav a[aria-current=page]{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
+    main{min-height:68vh;padding:48px 0 72px}.skip{position:absolute;left:-200vw;top:8px;background:white;padding:10px;z-index:5}.skip:focus{left:10px}
+    h1{font-size:clamp(2.25rem,4.8vw,4.4rem);line-height:1.18;font-weight:900}
+    .subtitle{font-size:1.125rem;color:var(--muted);margin-top:16px;line-height:1.7}
+    .entry{position:relative;background:var(--ink);color:white;padding:32px clamp(24px,3vw,40px) 32px clamp(32px,3.5vw,48px);align-content:center}
+    .entry::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(to bottom,var(--stripe-stops))}
+    .entry h2{font-family:inherit;font-size:1rem;font-weight:600;line-height:1.6;letter-spacing:normal;margin-bottom:8px}
+    .entry a{position:relative;display:block;color:white;padding:12px 28px 12px 0;line-height:1.55;text-decoration:none}
+    .entry-group+.entry-group{border-top:1px solid #566079;padding-top:12px;margin-top:4px}.entry a:hover,.entry a:focus-visible{text-decoration:underline;outline-color:white}
+    .entry a::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+    .entry-label{display:block;font-size:.86rem;line-height:1.5;font-weight:600;color:#c6ccdc}.entry a{padding-block:6px}
+    h2{font-size:clamp(1.45rem,2vw,1.75rem);line-height:1.45}
+    .controls{border-block:1px solid var(--line);padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .filters{display:flex;flex-wrap:wrap;gap:4px}.filters button{min-height:48px;border:0;background:transparent;color:var(--muted);padding:8px 16px}
+    .filters button[aria-pressed=true]{background:var(--ink);color:white}.filters button:hover:not([aria-pressed=true]){background:var(--pale);color:var(--ink)}
+    .search{display:flex;align-items:center;gap:10px;font-size:.94rem;font-weight:600}.search input{min-height:48px;min-width:0;width:225px;padding:8px 12px;border:1px solid #9698a1;color:var(--ink);background:white;border-radius:0}
+    .strip{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:32px 0 12px}.count,.meta,.details dt,.foot,.crumb,.locator{font-size:.9rem;color:var(--muted)}
+    .year-block{display:grid;grid-template-columns:108px minmax(0,1fr);gap:20px;border-top:1px solid var(--line)}
+    .year{padding:20px 0;font:600 1.4rem/1.4 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+    .events{border-left:1px solid var(--line);padding-left:24px}
+    .events li+li{border-top:1px solid var(--line)}.event{position:relative;display:block;text-decoration:none;color:var(--ink);padding:20px 0}
+    .event::before{content:"";position:absolute;left:-29px;top:28px;width:8px;height:8px;background:var(--ink)}
+    .event.is-planned::before{background:#fff;border:1.5px solid var(--accent);transform:rotate(45deg)}
+    .event:hover .event-title,.event:focus-visible .event-title{text-decoration:underline;text-underline-offset:.18em;color:var(--accent)}
+    .event-title{font-size:1.17rem;font-weight:700;line-height:1.5;margin-top:4px}.event-summary{font-size:1.125rem;color:var(--muted);line-height:1.65;margin-top:4px}
+    .meta{display:flex;align-items:center;flex-wrap:wrap;gap:.23rem .65rem}.meta time{font-variant-numeric:tabular-nums}
+    .tag{display:inline-flex;align-items:center;gap:7px;border:1px solid currentColor;padding:1px 8px;color:var(--ink);font-size:.8rem;font-weight:600}
+    .tag::before{content:"";width:7px;height:7px;background:currentColor}.tag.planned{color:var(--accent)}.tag.planned::before{background:transparent;border:1px solid currentColor;transform:rotate(45deg)}
+    .empty{padding:32px 0;color:var(--muted)}.reading{max-width:704px;margin:auto}.crumb{display:inline-block;min-height:48px;padding-block:10px;margin-bottom:16px}.reading h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.3;margin:16px 0 24px}
+    .lead{font-size:1.17rem;line-height:1.75;padding:20px 24px;background:var(--pale);border-left:3px solid var(--accent)}
+    .body-text{font-size:1.125rem;line-height:1.88;margin-top:24px}.body-text p+p{margin-top:16px}
+    .details{border-block:1px solid var(--line);padding:16px 0;margin:24px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
+    .details dd{color:var(--ink)}.section{margin-top:32px}.section h2,.reading .subtitle{margin-bottom:16px}
+    .refs,.related{border-top:1px solid var(--line)}.refs li,.related li{padding:12px 0;border-bottom:1px solid var(--line)}.refs a,.related a{font-weight:650}
+    .locator{display:block;margin-top:4px}.foot{border-top:1px solid var(--line);padding:18px 0}.foot a{font-weight:650}
+    @media(max-width:720px){.wrap{width:calc(100% - 40px)}main{padding:24px 0 48px}
+      .entry{padding:24px}.entry::before{inset:0 0 auto;width:auto;height:6px;background:linear-gradient(to right,var(--stripe-stops))}
+      .year-block{grid-template-columns:76px minmax(0,1fr);gap:12px}.year{font-size:1.2rem}.top .wrap{min-height:60px}.top nav{gap:16px}}
+    @media(max-width:490px){.wrap{width:calc(100% - 32px)}.brand{font-size:1.08rem}.top .wrap,.top nav{gap:12px}
+      .year-block{display:block}.year{padding:12px 0 4px}.events{margin-left:4px;padding-left:16px}.event{padding:12px 0 20px}.event::before{left:-21px;top:20px}
+      .controls{align-items:stretch;gap:8px}.search{width:100%}.search input{flex:1;width:0}.filters button{padding-inline:10px}
+      .entry{padding:20px}.lead{padding:16px}.event-title{font-size:1.12rem}}
+    @media(prefers-reduced-motion:no-preference){a,button{transition:background-color .12s,color .12s}}
+  </style>
+  <link rel="stylesheet" href="./journey.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="#timeline">모두의 AI 역사관</a>
+    <nav aria-label="주 메뉴"><a id="timeLink" href="#timeline">연표</a><a id="sourceLink" href="#sources">원문 목록</a></nav>
+  </div></header>
+  <main id="main" class="wrap" tabindex="-1"><noscript>연표와 사건 원문을 읽으려면 브라우저에서 자바스크립트를 켜 주세요.</noscript></main>
+  <footer class="foot"><div class="wrap"><a href="#timeline">모두의 AI 역사관 연표</a></div></footer>
+  <script src="./data/catalog.js"></script>
+  <script src="./journey.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const main = document.getElementById('main');
+    const data = window.MODU_HISTORY;
+    if (!data || !Array.isArray(data.events) || !Array.isArray(data.sources)) {
+      main.textContent = '연표 자료를 불러오지 못했습니다. data/catalog.js 파일이 있는지 확인해 주세요.';
+      return;
+    }
+    const events = [...data.events].sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    const byId = new Map(events.map(event => [event.id,event]));
+    const sources = new Map(data.sources.map(source => [source.id,source]));
+    const tracks = {korea:'한국 사업과 정책',world:'해외 비교',ideas:'AI 연구의 역사'};
+    let selected = 'korea', query = '', lastHash = null;
+    let journey, journeySelection, timelineScroll = 0;
+    function el(tag, cls, value) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (value != null) node.textContent = value;
+      return node;
+    }
+    function anchor(text, href, cls) {
+      const link = el('a',cls,text); link.href = href; return link;
+    }
+    function eventUrl(id) {return '#event=' + encodeURIComponent(id);}
+    function strings(value) {return Array.isArray(value) ? value : (value ? [value] : []);}
+    function heading(title) {
+      const h1 = el('h1','',title); h1.tabIndex = -1; return h1;
+    }
+    function meta(event) {
+      const box = el('div','meta');
+      const date = el('time','',event.dateLabel || event.date);
+      date.dateTime = event.date;
+      box.append(date,el('span','',tracks[event.track] || event.track));
+      if (event.status === 'planned') box.append(el('span','tag planned','예정'));
+      else if (event.status === 'recorded') box.append(el('span','tag','확인'));
+      return box;
+    }
+    function section(title, body) {
+      const box = el('section','section');
+      box.append(el('h2','',title),body);
+      return box;
+    }
+    function referenceList(items) {
+      const list = el('ul','refs');
+      for (const item of items) {
+        const li = el('li');
+        let href;
+        try {href = new URL(item.url);} catch {href = null;}
+        const title = href && ['https:','http:'].includes(href.protocol) ? anchor(item.title,href.href) : el('strong','',item.title);
+        li.append(title,el('span','locator',[item.publisher,item.locator].filter(Boolean).join(' · ')));
+        list.append(li);
+      }
+      return list;
+    }
+    function home() {
+      const view = el('div');
+      const introduction = el('header','journey-intro');
+      const jump = el('button','journey-jump','목록으로 보기 ↓');
+      jump.type = 'button';
+      introduction.append(heading('‘모두의 AI’는 어떻게 시작됐을까?'), jump);
+      journey = window.createHistoryJourney({el, anchor, eventUrl, tracks, onSelect:id => {journeySelection=id;}});
+      const shortcuts = el('details','jump-links');
+      shortcuts.append(el('summary','','질문으로 바로 찾기'));
+      const entry = el('aside','entry');
+      entry.setAttribute('aria-label','질문으로 읽는 역사관');
+      const domestic = events.filter(event => event.track === 'korea');
+      const latestRecord = domestic.filter(event => event.status === 'recorded').at(-1);
+      const brand = byId.get('korea-brand-december-2026');
+      const currentRecord = brand && latestRecord?.date === brand.date ? brand : latestRecord;
+      const announcedDates = domestic.filter(event => event.status === 'planned');
+      const readingPaths = [
+        ['한국 · 공약에서 국정과제로', [byId.get('korea-pledge-april-2025'), byId.get('korea-agenda-september-2025')]],
+        ['해외 비교 · 핀란드의 시민 교육', [byId.get('helsinki-elements-2018')]],
+        ['현재 진행 · 발표와 일정', [currentRecord, ...announcedDates]]
+      ];
+      for (const [label, items] of readingPaths) {
+        const available = items.filter(Boolean);
+        if (!available.length) continue;
+        const group = el('div','entry-group');
+        group.append(el('h2','entry-label',label));
+        for (const event of available) {
+          const status = event.status === 'planned' ? '예정' : '확인';
+          const link = anchor(event.title,eventUrl(event.id));
+          link.prepend(el('span','entry-label',event.dateLabel + ' · ' + status));
+          group.append(link);
+        }
+        entry.append(group);
+      }
+      shortcuts.append(entry);
+      const controls = el('div','controls'), filters = el('div','filters');
+      filters.setAttribute('role','group');filters.setAttribute('aria-label','연표 주제');
+      const search = el('label','search','검색');
+      const input = el('input');input.type='search';input.placeholder='사건 또는 인물·기관';input.value=query;search.append(input);
+      controls.append(filters,search);
+      const strip = el('div','strip'), count = el('span','count');
+      count.setAttribute('role','status');
+      const listHeading = el('h2','','사건 목록');
+      listHeading.tabIndex = -1;
+      strip.append(listHeading,count);
+      jump.addEventListener('click', () => {
+        listHeading.focus({preventScroll:true});
+        listHeading.scrollIntoView({block:'start'});
+      });
+      const timeline = el('div');timeline.id='results';
+      const buttons = [];
+      function renderList() {
+        const q = query.trim().toLowerCase();
+        const filtered = events.filter(v =>
+          (selected==='all' || v.track===selected) &&
+          [v.date,v.dateLabel,v.title,v.summary,...strings(v.actors)].join(' ').toLowerCase().includes(q)
+        );
+        journey.setEvents(filtered, journeySelection);
+        timeline.replaceChildren();
+        count.textContent=filtered.length+'건';
+        for (const btn of buttons) btn.setAttribute('aria-pressed',String(btn.dataset.track===selected));
+        if (!filtered.length) {
+          timeline.append(el('p','empty','일치하는 사건이 없습니다. 다른 검색어 또는 주제를 선택해 보세요.'));
+          return;
+        }
+        let lastYear=null, list;
+        for (const event of filtered) {
+          const year = event.date.slice(0,4);
+          if (year!==lastYear) {
+            const group = el('section','year-block');
+            list = el('ul','events');
+            group.append(el('h3','year',year+'년'),list);
+            timeline.append(group);lastYear=year;
+          }
+          const li = el('li'), link = anchor('',eventUrl(event.id),'event');
+          if (event.status === 'planned') link.classList.add('is-planned');
+          link.append(meta(event),el('div','event-title',event.title),el('p','event-summary',event.summary));
+          li.append(link);list.append(li);
+        }
+      }
+      for (const [id,label] of Object.entries({...tracks,all:'전체'})) {
+        const btn = el('button','',label);btn.type='button';btn.dataset.track=id;
+        btn.setAttribute('aria-controls','results');
+        btn.addEventListener('click',()=>{selected=id;renderList();});
+        filters.append(btn);buttons.push(btn);
+      }
+      input.addEventListener('input',()=>{query=input.value;renderList();});
+      renderList();
+      view.append(introduction,controls,journey.element,shortcuts,strip,timeline);
+      return view;
+    }
+    function reading(title) {
+      const body = el('article','reading');
+      body.append(anchor('← 사건 연표','#timeline','crumb'),heading(title));
+      return body;
+    }
+    function detail(event) {
+      const view = reading(event.title);
+      view.insertBefore(meta(event),view.querySelector('h1'));
+      view.append(el('p','lead',event.summary));
+      const context = el('div','body-text');
+      for (const paragraph of strings(event.context).flatMap(t=>t.split(/\n\s*\n/))) context.append(el('p','',paragraph));
+      view.append(context);
+      const facts = el('dl','details');
+      for (const [label,value] of [['인물·기관',strings(event.actors).join(', ')],['기록 상태',event.status==='planned'?'예정':'확인된 사건'],['자료 확인일',event.checked]]) {
+        if(value) facts.append(el('dt','',label),el('dd','',value));
+      }
+      view.append(facts);
+      const refs = strings(event.sources).map(id=>sources.get(id)).filter(Boolean);
+      if (refs.length) view.append(section('근거 원문과 확인 위치',referenceList(refs)));
+      const related = strings(event.related).map(id=>byId.get(id)).filter(Boolean);
+      if (related.length) {
+        const list = el('ul','related');
+        for (const next of related) {
+          const li = el('li');li.append(anchor(next.title,eventUrl(next.id)),el('span','locator',[next.dateLabel || next.date,tracks[next.track],next.status === 'planned' ? '예정' : '확인'].join(' · ')));
+          list.append(li);
+        }
+        view.append(section('함께 읽을 사건',list));
+      }
+      return view;
+    }
+    function render() {
+      const hash=location.hash;
+      const isSources=hash==='#sources', isEvent=hash.startsWith('#event=');
+      if (journey) {
+        timelineScroll = window.scrollY;
+        journey.destroy();
+        journey = null;
+      }
+      let view;
+      if (isEvent) {
+        let id='';
+        try {id=decodeURIComponent(hash.slice(7));} catch {}
+        const event=byId.get(id);
+        view=event ? detail(event) : reading('찾을 수 없는 사건입니다');
+      } else if(isSources) {
+        view=reading('원문 목록');
+        view.append(el('p','subtitle',data.sources.length+'건의 원문과 각 문서에서 확인한 위치입니다.'),referenceList(data.sources));
+      } else view=home();
+      main.replaceChildren(view);
+      if (journey) journey.restore();
+      const title=view.querySelector('h1');
+      document.title=isSources || isEvent ? title.textContent+' · 모두의 AI 역사관' : '모두의 AI 역사관';
+      document.getElementById('timeLink').setAttribute('aria-current',isSources?'false':'page');
+      document.getElementById('sourceLink').setAttribute('aria-current',isSources?'page':'false');
+      if(lastHash!==null || hash) title.focus({preventScroll:true});
+      window.scrollTo(0,journey && lastHash !== null ? timelineScroll : 0);
+      lastHash=hash;
+    }
+    document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();main.focus();});
+    window.addEventListener('hashchange',render);render();
+  })();
+  </script>
+</body>
+</html>

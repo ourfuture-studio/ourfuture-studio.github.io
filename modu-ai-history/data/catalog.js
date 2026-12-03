@@ -1,0 +1,1028 @@
+window.MODU_HISTORY = {
+  "events": [
+    {
+      "id": "turing-1950",
+      "date": "1950-10-01",
+      "dateLabel": "1950년 10월 1일",
+      "track": "ideas",
+      "status": "recorded",
+      "title": "튜링, 글로 질문을 주고받는 모방 게임을 제안하다",
+      "summary": "앨런 튜링은 기계가 생각할 수 있는지 묻는 논문에서, 질문자가 글로 받은 답을 보고 상대를 판별하는 게임을 설명했다.",
+      "context": "튜링은 게임의 참가자 한 사람을 기계가 대신하면 질문자의 판단이 어떻게 달라질지 물었다. 논문에 실린 시 짓기와 덧셈 문답은 질문의 범위를 보여 주는 예시다.",
+      "actors": [
+        "앨런 튜링"
+      ],
+      "related": [
+        "dartmouth-proposal-1955"
+      ],
+      "sources": [
+        "turing-mind",
+        "turing-text"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "dartmouth-proposal-1955",
+      "date": "1955-08-31",
+      "dateLabel": "1955년 8월 31일",
+      "track": "ideas",
+      "status": "recorded",
+      "title": "네 연구자가 ‘인공지능’이라는 이름으로 여름 연구를 제안하다",
+      "summary": "존 매카시 등 네 명이 이듬해 다트머스대학교에서 연구할 계획을 문서로 작성했다. 제안서 제목에 ‘Artificial Intelligence’가 들어갔다.",
+      "context": "제안서는 언어를 사용하는 기계, 뉴런의 연결망, 스스로 성능을 개선하는 방법 등을 연구할 문제로 열거했다. 첫 단락의 인원과 기간은 작성 당시의 계획이다.",
+      "actors": [
+        "존 매카시",
+        "마빈 민스키",
+        "너새니얼 로체스터",
+        "클로드 섀넌"
+      ],
+      "related": [
+        "turing-1950",
+        "dartmouth-summer-1956"
+      ],
+      "sources": [
+        "dartmouth-proposal"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "dartmouth-summer-1956",
+      "date": "1956",
+      "dateLabel": "1956년 여름",
+      "track": "ideas",
+      "status": "recorded",
+      "title": "다트머스에 연구자들이 모이다",
+      "summary": "다트머스대학교에서 인공지능 여름 연구 모임이 열렸다. 전해의 제안서가 실제 모임으로 이어졌다.",
+      "context": "조직자 존 매카시는 나중에 연구자마다 도착 시기와 머문 기간이 달랐다고 회고했다. 1955년 제안서와 이 회고를 함께 읽으면 처음의 구상과 실제 진행 방식을 비교할 수 있다.",
+      "actors": [
+        "다트머스대학교",
+        "존 매카시"
+      ],
+      "related": [
+        "dartmouth-proposal-1955"
+      ],
+      "sources": [
+        "dartmouth-recollection",
+        "dartmouth-institution"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "helsinki-elements-2018",
+      "date": "2018-05",
+      "dateLabel": "2018년 5월",
+      "track": "world",
+      "status": "recorded",
+      "title": "핀란드에서 코딩을 몰라도 듣는 AI 강좌가 열리다",
+      "summary": "헬싱키대학교와 기술기업 레악토르가 누구나 무료로 듣는 온라인 강좌 ‘Elements of AI’를 열었다. 학습자는 자료를 읽고 문제를 풀며 AI의 기초를 배웠다.",
+      "context": "한국의 ‘모두의 AI 배움터’와 함께 살펴볼 질문은 ‘처음 배우는 사람에게 어떤 첫 과제를 주는가?’다. 핀란드 사례가 보여 주는 것은 대학과 기업이 설계한 한 강좌의 구성이다.",
+      "actors": [
+        "헬싱키대학교",
+        "레악토르(Reaktor)"
+      ],
+      "related": [],
+      "sources": [
+        "helsinki-elements-launch",
+        "helsinki-elements-course"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "oecd-ai-principles-2019",
+      "date": "2019-05-22",
+      "dateLabel": "2019년 5월 22일",
+      "track": "world",
+      "status": "recorded",
+      "title": "OECD, AI 결과를 이해하고 이의를 제기할 수 있어야 한다고 권고하다",
+      "summary": "OECD 이사회가 인공지능에 관한 권고를 채택했다. 투명성 원칙은 AI가 낸 결과를 사람이 이해하고 그 결과에 이의를 제기할 수 있어야 한다고 설명한다.",
+      "context": "서비스가 답을 잘못 줬을 때 어디서 이유를 확인하고 고칠 수 있을까? 이 국제 권고는 국내 서비스의 이용 안내를 읽을 때 던져 볼 질문을 준다. 실제 구제 절차는 각 서비스와 국내 제도에서 확인해야 한다.",
+      "actors": [
+        "경제협력개발기구(OECD) 이사회"
+      ],
+      "related": [],
+      "sources": [
+        "oecd-ai-recommendation",
+        "oecd-ai-principles-original"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-strategy-2019",
+      "date": "2019-12-17",
+      "dateLabel": "2019년 12월 17일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "정부, 국가전략에 전 국민 AI 기초교육을 담다",
+      "summary": "정부가 제53회 국무회의에서 「인공지능 국가전략」을 발표했다. 학교에서 배우기 시작해 나이와 직업에 관계없이 AI 기초역량을 익히는 교육체계를 제시했다.",
+      "context": "정부가 누구에게 AI를 가르칠지 논의한 선행 사례다. 이 전략에서 2026년 대국민 서비스의 이름이나 운영사를 정했다는 근거는 확인되지 않는다.",
+      "actors": [
+        "관계부처",
+        "과학기술정보통신부"
+      ],
+      "related": [
+        "korea-agenda-september-2025"
+      ],
+      "sources": [
+        "strategy-2019-ministry",
+        "strategy-2019-fulltext"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "india-bhashini-2022",
+      "date": "2022-07-04",
+      "dateLabel": "2022년 7월 4일",
+      "track": "world",
+      "status": "recorded",
+      "title": "인도, 여러 언어와 음성으로 디지털 서비스를 쓰는 사업을 공개하다",
+      "summary": "인도 정부가 ‘디지털 인디아 위크’에서 바시니(BHASHINI)를 공개했다. 사람들이 익숙한 언어로 말해 인터넷과 디지털 서비스를 이용할 수 있도록 언어 기술을 개발한다는 계획이었다.",
+      "context": "한국의 전화·메신저 이용 구상과 함께 보면 진입 장벽이 어디서 생기는지 묻게 된다. 익숙한 기기로 접속할 수 있는가와 자기 언어로 말할 수 있는가는 서로 다른 질문이다.",
+      "actors": [
+        "인도 정부"
+      ],
+      "related": [
+        "india-kumbh-assistant-2025"
+      ],
+      "sources": [
+        "india-bhashini-launch"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "singapore-national-models-2023",
+      "date": "2023-12",
+      "dateLabel": "2023년 12월",
+      "track": "world",
+      "status": "recorded",
+      "title": "싱가포르, 동남아 언어와 문화를 반영할 AI 모델 연구를 시작하다",
+      "summary": "싱가포르 정보통신미디어개발청이 AI Singapore, 과학기술연구청과 함께 국가 차원의 언어 모델 연구 프로그램을 시작했다. 연구 대상에는 싱가포르와 동남아시아의 여러 언어와 문화가 포함됐다.",
+      "context": "한국의 독자 AI 모델 사업과 비교할 때에는 두 가지를 따로 기록할 수 있다. 연구 기관이 어떤 언어를 다루겠다고 밝혔는가, 그 뒤 어떤 모델을 실제로 공개했는가.",
+      "actors": [
+        "싱가포르 정보통신미디어개발청(IMDA)",
+        "AI Singapore",
+        "싱가포르 과학기술연구청(A*STAR)"
+      ],
+      "related": [
+        "singapore-sealion-instruct-2024"
+      ],
+      "sources": [
+        "imda-national-llm-report"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "singapore-sealion-instruct-2024",
+      "date": "2024-04",
+      "dateLabel": "2024년 4월",
+      "track": "world",
+      "status": "recorded",
+      "title": "싱가포르 연구진이 동남아 언어를 다루는 텍스트 모델을 공개하다",
+      "summary": "싱가포르 정보통신미디어개발청은 연차보고서에서 ‘SEA-LION-7B-Instruct’라는 텍스트 언어 모델이 4월에 공개됐다고 기록했다.",
+      "context": "이 단계에서 개발자가 받아 쓸 수 있는 것은 모델이다. 시민이 앱에서 어떤 일을 끝낼 수 있는지 알려면 그 모델을 사용한 서비스와 이용 조건을 따로 살펴야 한다.",
+      "actors": [
+        "AI Singapore",
+        "싱가포르 정보통신미디어개발청(IMDA)"
+      ],
+      "related": [
+        "singapore-national-models-2023"
+      ],
+      "sources": [
+        "imda-national-llm-report"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "india-kumbh-assistant-2025",
+      "date": "2025",
+      "dateLabel": "2025년",
+      "track": "world",
+      "status": "recorded",
+      "title": "인도 순례행사에서 11개 언어로 길과 행사 일정을 안내하다",
+      "summary": "마하 쿰브 행사에서 순례객은 바시니 기술을 쓴 챗봇에 음성으로 질문할 수 있었다. 인도 정부 기록에 따르면 이 챗봇은 길 안내와 행사 정보를 11개 언어로 제공했다.",
+      "context": "2022년에 제시한 ‘여러 언어로 디지털 서비스 쓰기’가 특정 장소와 과제로 이어진 예다. 정부 자료에서 확인되는 이용 대상은 이 행사에 온 순례객이다.",
+      "actors": [
+        "인도 정부",
+        "바시니(BHASHINI)"
+      ],
+      "related": [
+        "india-bhashini-2022"
+      ],
+      "sources": [
+        "india-bhashini-deployment"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-pledge-april-2025",
+      "date": "2025-04-14",
+      "dateLabel": "2025년 4월 14일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "대선 공약에 국민이 무료로 쓰는 ‘모두의 AI’ 구상이 나오다",
+      "summary": "이재명 대선 예비후보가 누구나 AI를 무료로 이용할 수 있게 하는 ‘모두의 AI’ 프로젝트를 제안했다.",
+      "context": "이날의 근거는 당시 발표문을 전문 전재한 자료다. 당시 확인되는 것은 정치적 제안이다. 예산 배분과 사업자 선정은 이후 정부 문서에서 각각 확인한다.",
+      "actors": [
+        "이재명 대선 예비후보"
+      ],
+      "related": [
+        "korea-pledge-may-2025",
+        "korea-agenda-september-2025"
+      ],
+      "sources": [
+        "pledge-april-fulltext"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-pledge-may-2025",
+      "date": "2025-05-12",
+      "dateLabel": "2025년 5월 12일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "선관위에 제출한 10대 공약에 프로젝트가 실리다",
+      "summary": "더불어민주당 선대위가 선관위에 10대 정책공약을 제출했다고 밝혔다. 첨부 문서의 첫 번째 공약에 ‘모두의 AI’ 프로젝트가 들어 있다.",
+      "context": "제안이 정당의 선거 공약에 포함됐음을 확인할 수 있다. 국무회의가 정부 과제를 확정한 날짜는 9월 16일이다.",
+      "actors": [
+        "더불어민주당 선대위 정책본부",
+        "중앙선거관리위원회"
+      ],
+      "related": [
+        "korea-pledge-april-2025",
+        "korea-plan-august-2025"
+      ],
+      "sources": [
+        "pledge-may-submission"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-plan-august-2025",
+      "date": "2025-08-13",
+      "dateLabel": "2025년 8월 13일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "국정기획위원회가 5개년 계획안을 발표하다",
+      "summary": "국정기획위원회가 국민보고대회에서 ‘모두의 AI’ 시대를 12대 중점 전략과제 가운데 하나로 제시했다.",
+      "context": "위원회는 발표 당일 123대 국정과제가 정부 검토와 국무회의를 거쳐 확정될 예정이라고 설명했다. 8월의 계획안과 9월의 확정본을 따로 읽을 수 있다.",
+      "actors": [
+        "국정기획위원회"
+      ],
+      "related": [
+        "korea-pledge-may-2025",
+        "korea-agenda-september-2025"
+      ],
+      "sources": [
+        "plan-august-proposal"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-agenda-september-2025",
+      "date": "2025-09-16",
+      "dateLabel": "2025년 9월 16일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "‘모두의 AI’라는 이름이 국정과제에 실리다",
+      "summary": "국무회의에서 확정한 123대 국정과제 중 21번은 누구나 AI 서비스를 체험하고 개발할 수 있는 환경을 만들겠다고 밝혔다. 이 항목의 이름이 ‘모두의 AI 기반 구축’이다.",
+      "context": "원문은 AI 활용 교육과 지역 시설을 이용한 배움터도 함께 제시한다. 2026년 하반기에는 별도 사업 공모를 통해 일상에서 이용할 서비스를 개발할 기업을 모집했다. 정부업무평가포털의 이 과제 2026년 3분기 실적에는 성장사다리 출범과 서비스 사업자 선정·착수가 각각 기재돼 있다.",
+      "actors": [
+        "국무회의",
+        "과학기술정보통신부"
+      ],
+      "related": [
+        "korea-strategy-2019",
+        "korea-action-february-2026",
+        "korea-call-july-2026",
+        "korea-plan-august-2025"
+      ],
+      "sources": [
+        "agenda-2025-cabinet",
+        "agenda-2025-21",
+        "nipa-call",
+        "agenda-progress-q3"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-action-february-2026",
+      "date": "2026-02-25",
+      "dateLabel": "2026년 2월 25일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "국가 AI 행동계획에 일상에서 체험할 플랫폼을 담다",
+      "summary": "국가인공지능전략위원회가 행동계획을 의결했다. ‘AI 기본사회’ 분야는 국민이 AI를 직접 체험하고 일상에서 쓸 수 있게 ‘모두의 AI’ 플랫폼을 구축한다는 방향을 제시했다.",
+      "context": "같은 문서의 실행과제 93은 지역 학습공간과 찾아가는 교육을 권고했다. 한국지능정보사회진흥원은 8월 배움터·실험실·라운지 출범 때 이 행동계획의 권고에 따라 교육·개발·실증 인프라를 연결했다고 설명했다.",
+      "actors": [
+        "국가인공지능전략위원회",
+        "한국지능정보사회진흥원"
+      ],
+      "related": [
+        "korea-agenda-september-2025",
+        "korea-policy-march-2026",
+        "korea-growth-august-2026"
+      ],
+      "sources": [
+        "action-plan-february",
+        "action-plan-meeting",
+        "growth-nia-august"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-policy-march-2026",
+      "date": "2026-03-11",
+      "dateLabel": "2026년 3월 11일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "정부가 국민의 AI 학습과 일상 활용을 함께 논의하다",
+      "summary": "제5회 과학기술관계장관회의가 ‘전국민 AI 활용역량 강화 및 일상화 방안(안)’을 심의·의결했다.",
+      "context": "첫 안건에는 온라인 교육 플랫폼 구축과 국내 AI 서비스 확산 지원이 함께 담겼다. 정부가 구매한 컴퓨팅 자원의 일부를 대국민 서비스에 배분하는 방법은 검토 과제로 제시됐다.",
+      "actors": [
+        "과학기술관계장관회의",
+        "과학기술정보통신부"
+      ],
+      "related": [
+        "korea-call-july-2026",
+        "korea-growth-august-2026",
+        "korea-action-february-2026"
+      ],
+      "sources": [
+        "korea-policy-march"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-call-july-2026",
+      "date": "2026-07-13",
+      "dateLabel": "2026년 7월 13일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "대국민 AI 서비스를 제공할 사업자를 모집하다",
+      "summary": "과기정통부와 정보통신산업진흥원이 ‘전 국민 AI 서비스 보편적 활용 지원’ 사업을 공고하고 신청을 받기 시작했다.",
+      "context": "공고는 국내 AI 모델을 활용해 국민이 쉽게 쓸 수 있는 서비스를 제공한다는 사업 목적을 제시했다. 이날 열린 접수 창구는 사업 제안을 낼 기관을 위한 것이었다.",
+      "actors": [
+        "과학기술정보통신부",
+        "정보통신산업진흥원"
+      ],
+      "related": [
+        "korea-policy-march-2026",
+        "korea-selection-august-2026",
+        "korea-compute-july-2026"
+      ],
+      "sources": [
+        "nipa-call"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-compute-july-2026",
+      "date": "2026-07-23",
+      "dateLabel": "2026년 7월 23일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "서비스 개발에 정부가 보유한 GPU를 지원하기로 하다",
+      "summary": "제11회 과학기술관계장관회의에서 ‘모두의 AI’에 정부 보유 B200 GPU 512장을 지원하는 방안을 다뤘다. 국회예산정책처는 이 회의에서 지원을 결정했다고 기록했다.",
+      "context": "GPU는 AI 모델을 실행하는 연산 장치다. 정부 발표는 민간기업이 개발할 서비스의 연내 출시를 지원하는 계획으로 설명했다. 512장은 이때 정한 지원 규모다.",
+      "actors": [
+        "과학기술관계장관회의",
+        "과학기술정보통신부"
+      ],
+      "related": [
+        "korea-call-july-2026",
+        "korea-selection-august-2026"
+      ],
+      "sources": [
+        "gpu-ministers-july",
+        "budget-office-analysis-2027"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-growth-august-2026",
+      "date": "2026-08-03",
+      "dateLabel": "2026년 8월 3일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "배움터·실험실·라운지의 통합 개소를 선포하다",
+      "summary": "과기정통부가 국립광주과학관에서 ‘모두의 AI 성장사다리’ 출범식을 열었다.",
+      "context": "세 공간의 쓰임은 다르다. 배움터는 온라인 교육 콘텐츠를 연결하고, 실험실은 아이디어를 서비스로 만들어 보는 개발 환경을 제공한다. 라운지는 현장에서 시험해 볼 수 있는 지역 거점이다.",
+      "actors": [
+        "과학기술정보통신부"
+      ],
+      "related": [
+        "korea-policy-march-2026",
+        "korea-action-february-2026",
+        "korea-lab-regional-september-2026"
+      ],
+      "sources": [
+        "growth-opening",
+        "agenda-progress-q3"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-selection-august-2026",
+      "date": "2026-08-28",
+      "dateLabel": "2026년 8월 28일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "대국민 서비스를 수행할 세 컨소시엄이 선정되다",
+      "summary": "과기정통부는 공모에 참여한 여섯 컨소시엄의 서류와 발표를 평가해 SK텔레콤·카카오·KT가 각각 이끄는 세 팀을 선정했다.",
+      "context": "세 팀은 누구에게 어떤 채널로 AI를 제공할지 제안했다. 정부는 선정 결과를 발표하면서 협약 체결과 베타 서비스를 거쳐 연내에 정식 출시한다는 계획도 밝혔다.",
+      "actors": [
+        "과학기술정보통신부",
+        "SK텔레콤",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-call-july-2026",
+        "korea-brand-december-2026",
+        "korea-kickoff-september-2026"
+      ],
+      "sources": [
+        "provider-selection",
+        "agenda-progress-q3"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-kickoff-september-2026",
+      "date": "2026-09-04",
+      "dateLabel": "2026년 9월 4일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "정부와 세 컨소시엄이 서비스 개발 계획을 논의하다",
+      "summary": "서울 한국프레스센터에서 과기정통부와 세 사업자가 첫 착수 간담회를 열었다. 각 컨소시엄은 어떤 채널에서 어떤 일을 돕는 서비스를 준비하는지 설명했다.",
+      "context": "이때 논의한 것은 개발 계획이다. KT가 설명한 ‘이음’이라는 프로젝트 명칭과 12월 2일에 발표한 개별 서비스명 ‘이음큐브’는 발표 시점에 맞춰 읽을 수 있다.",
+      "actors": [
+        "과학기술정보통신부",
+        "SK텔레콤",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-selection-august-2026",
+        "korea-kt-summit-october-2026",
+        "korea-beta-october-2026"
+      ],
+      "sources": [
+        "msit-kickoff-photo",
+        "msit-kickoff-summary",
+        "agenda-progress-q3"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-lab-regional-september-2026",
+      "date": "2026-09-15",
+      "dateLabel": "2026년 9월 15일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "경상권에서 AI 실험실의 첫 지역 예선이 열리다",
+      "summary": "국민이 제안한 AI 서비스 기획서 390건 중 50팀이 지역 발표 평가에 진출했다. 9월 15일 경상권에서 시작해 모두 다섯 권역에서 예선을 치렀다.",
+      "context": "10월 1일 과기정통부는 예선 결과를 설명하며 다섯 지역의 ‘모두의 AI 라운지’에서 발표 평가를 진행했다고 밝혔다. 9월 15일은 첫 권역의 개최일이다.",
+      "actors": [
+        "과학기술정보통신부",
+        "한국지능정보사회진흥원",
+        "권역별 AI 라운지"
+      ],
+      "related": [
+        "korea-growth-august-2026",
+        "korea-lab-finalists-october-2026"
+      ],
+      "sources": [
+        "ai-lab-regional-finals"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-lab-finalists-october-2026",
+      "date": "2026-10-01",
+      "dateLabel": "2026년 10월 1일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "본선 12팀이 멘토와 AI 서비스 개발을 시작하다",
+      "summary": "서울에서 열린 모두의 AI 실험실 발대식에서 본선 진출팀과 멘토 기업을 연결했다. 참가자들은 주유소 추천이나 소상공인 발주량 예측처럼 생활·산업 현장에서 찾은 문제를 제시했다.",
+      "context": "멘토링은 약 두 달간 진행하도록 설계했다. 과기정통부가 이날 발표한 12팀은 본선 진출팀이며, 최종 수상작은 12월 평가를 거쳐 결정할 예정이었다.",
+      "actors": [
+        "과학기술정보통신부",
+        "한국지능정보사회진흥원",
+        "본선 진출 12팀",
+        "멘토 기업"
+      ],
+      "related": [
+        "korea-lab-regional-september-2026"
+      ],
+      "sources": [
+        "ai-lab-regional-finals"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-kt-summit-october-2026",
+      "date": "2026-10-12",
+      "dateLabel": "2026년 10월 12일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "KT 컨소시엄 17개사가 개발 중인 서비스를 점검하다",
+      "summary": "KT가 광화문 사옥에서 개최한 행사에서 참여사 경영진이 개발 중인 서비스와 출시 준비 현황을 살펴봤다.",
+      "context": "이 자리에서 참여사들은 검색·교육·금융·콘텐츠·부동산 영역의 정보를 한 서비스에서 연결하는 방안을 논의했다. 이 기록으로는 각 연동 기능의 공개일을 알 수 없다.",
+      "actors": [
+        "KT",
+        "KT 컨소시엄 참여사"
+      ],
+      "related": [
+        "korea-selection-august-2026",
+        "korea-beta-october-2026"
+      ],
+      "sources": [
+        "kt-connect-summit"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-beta-october-2026",
+      "date": "2026-10-16",
+      "dateLabel": "2026년 10월 16일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "서비스 관계자가 먼저 베타 서비스를 시험하다",
+      "summary": "국회예산정책처는 베타 서비스 시작일을 10월 16일로 기록했다. 과기정통부는 10월 26일 서비스 관계자가 참여하는 베타 운영을 진행 중이라고 밝혔다.",
+      "context": "이 단계에서 확인되는 이용자는 서비스 관계자다. 일반 국민에게 제공할 세 서비스의 명칭과 정식 출시 일정은 12월 2일 발표했다.",
+      "actors": [
+        "과학기술정보통신부",
+        "SK텔레콤",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-selection-august-2026",
+        "korea-brand-december-2026"
+      ],
+      "sources": [
+        "budget-office-analysis-2027",
+        "msit-beta-brand-contest"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-brand-contest-october-2026",
+      "date": "2026-10-26",
+      "dateLabel": "2026년 10월 26일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "국민에게 정책 브랜드 이름과 슬로건을 묻다",
+      "summary": "과기정통부와 정보통신산업진흥원은 10월 23일 공고를 내고 10월 26일부터 11월 6일까지 정책 브랜드 이름과 슬로건을 한 세트로 접수했다.",
+      "context": "공고에 적힌 11월 16일은 당시 결과 발표 예정일이었다. 실제 수상작을 안내한 과기정통부 공고는 12월 2일 게시됐다.",
+      "actors": [
+        "과학기술정보통신부",
+        "정보통신산업진흥원"
+      ],
+      "related": [
+        "korea-brand-contest-award-december-2026",
+        "korea-brand-december-2026"
+      ],
+      "sources": [
+        "msit-beta-brand-contest",
+        "nipa-brand-contest-call",
+        "nipa-brand-contest-awards"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-skt-hackathon-november-2026",
+      "date": "2026-11-07",
+      "dateLabel": "2026년 11월 7일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "개발자들이 대화에서 예약·결제까지 이어지는 시제품을 만들다",
+      "summary": "해시드가 연 해커톤에서 SK텔레콤은 언어 모델 API와 과제를 제공했다. 상품 선택을 돕는 ‘땅땅’과 전화 예약·결제를 돕는 ‘한고리’가 SK텔레콤 부문상을 받았다.",
+      "context": "SK텔레콤이 11월 11일 현장 결과를 전했다. 수상작은 해커톤 시제품이며, 사업자는 서비스에 적용할 가능성을 검토한다고 밝혔다.",
+      "actors": [
+        "해시드",
+        "SK텔레콤",
+        "참가 개발자"
+      ],
+      "related": [
+        "korea-selection-august-2026",
+        "korea-brand-december-2026"
+      ],
+      "sources": [
+        "skt-hashed-hackathon"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-lab-practice-november-2026",
+      "date": "2026-11-17",
+      "dateLabel": "2026년 11월 17일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "AI 실험실이 온라인 개발 체험 행사를 열다",
+      "summary": "한국지능정보사회진흥원은 이용자가 온라인 실험실에서 AI 서비스 개발을 경험하고 결과를 공유하는 행사를 11월 17일부터 12월 6일까지 진행한다고 안내했다.",
+      "context": "11월 18일자로 대학에 보낸 공문에는 당시 플랫폼 운영 사실과 개발도구·클라우드 지원이 명시돼 있다. 확인된 기록은 행사 운영 안내이며 참가 규모와 학습 성과는 제시하지 않았다.",
+      "actors": [
+        "한국지능정보사회진흥원",
+        "과학기술정보통신부"
+      ],
+      "related": [
+        "korea-growth-august-2026",
+        "korea-lab-finalists-october-2026"
+      ],
+      "sources": [
+        "nia-lab-event-november"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-brand-contest-award-december-2026",
+      "date": "2026-12-02",
+      "dateLabel": "2026년 12월 2일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "정책브랜드 공모 대상은 ‘모두아이(모두AI)’가 받다",
+      "summary": "과기정통부의 공모전 결과 공고에 수상작 6점이 실렸다. 대상은 접수번호 603번의 제안 ‘모두아이(모두AI)’다.",
+      "context": "같은 날 정부와 세 컨소시엄이 별도로 발표한 공동 서비스 브랜드는 ‘모두의 AI’다. 공모 결과와 실제 사용할 브랜드를 각각의 원문에서 확인할 수 있다.",
+      "actors": [
+        "과학기술정보통신부",
+        "정보통신산업진흥원"
+      ],
+      "related": [
+        "korea-brand-contest-october-2026",
+        "korea-brand-december-2026"
+      ],
+      "sources": [
+        "nipa-brand-contest-awards",
+        "brand-details"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-brand-december-2026",
+      "date": "2026-12-02",
+      "dateLabel": "2026년 12월 2일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "‘모두의 AI’가 세 서비스의 공동 이름으로 확정되다",
+      "summary": "과기정통부와 세 컨소시엄은 ‘모두의 AI’를 공동 브랜드로 쓰고 각 서비스 이름도 함께 표시하기로 했다.",
+      "context": "개별 이름은 SK텔레콤 ‘에이닷올’, 카카오 ‘톡톡박사’, KT ‘이음큐브’다. 발표 시점에 참여사들은 출시를 앞두고 주요 기능을 점검하고 있었다.",
+      "actors": [
+        "과학기술정보통신부",
+        "SK텔레콤",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-selection-august-2026",
+        "korea-launch-december-2026",
+        "korea-brand-contest-award-december-2026",
+        "korea-rail-agreement-december-2026"
+      ],
+      "sources": [
+        "brand-release",
+        "brand-details"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-rail-agreement-december-2026",
+      "date": "2026-12-02",
+      "dateLabel": "2026년 12월 2일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "코레일과 세 컨소시엄이 대화형 승차권 예매에 협약하다",
+      "summary": "한국철도공사와 과기정통부, 세 참여사가 서울에서 승차권 서비스 연동 협약을 맺었다. 코레일은 기업에 예매 API를 개방했다고 밝혔다.",
+      "context": "철도 좌석 조회·예약·결제·발권을 연동하는 것이 개발 범위다. 과기정통부는 12월 15일에 맞춰 기능을 선보이는 것을 목표로 제시했다. 실제 승차권 발권을 확인한 시점은 별도로 기록해야 한다.",
+      "actors": [
+        "한국철도공사",
+        "과학기술정보통신부",
+        "SK텔레콤",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-brand-december-2026",
+        "korea-launch-december-2026"
+      ],
+      "sources": [
+        "korail-rail-api-agreement",
+        "brand-details"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-launch-december-2026",
+      "date": "2026-12-15",
+      "dateLabel": "2026년 12월 15일",
+      "track": "korea",
+      "status": "planned",
+      "title": "세 서비스 동시 출시 예정",
+      "summary": "과기정통부가 12월 2일 보도자료에서 예고한 ‘에이닷올’, ‘톡톡박사’, ‘이음큐브’의 공동 출시 일정이다.",
+      "context": "12월 3일 현재 확인한 자료는 출시 예고다. 각 서비스의 실제 접속 경로와 첫날 이용 가능한 기능은 출시일의 운영 공지와 서비스 화면으로 확인할 수 있다.",
+      "actors": [
+        "SK텔레콤",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-brand-december-2026",
+        "korea-rail-agreement-december-2026"
+      ],
+      "sources": [
+        "brand-release",
+        "brand-details"
+      ],
+      "checked": "2026-12-03"
+    }
+  ],
+  "sources": [
+    {
+      "id": "turing-mind",
+      "title": "Computing Machinery and Intelligence",
+      "publisher": "A. M. Turing · Mind, Oxford University Press",
+      "url": "https://academic.oup.com/mind/article/LIX/236/433/986238",
+      "locator": "서지의 Published(1950년 10월 1일), 1절 The Imitation Game, 원 지면 433~434쪽. 질문자의 역할과 기계가 참가자를 대신하는 조건."
+    },
+    {
+      "id": "turing-text",
+      "title": "Computing Machinery and Intelligence · 논문 본문",
+      "publisher": "A. M. Turing · 프린스턴대학교 강의자료에 수록된 원문",
+      "url": "https://www.cs.princeton.edu/courses/archive/fall20/cos109/turingpaper.pdf#page=2",
+      "locator": "1절에서 모방 게임의 참가자를 설명한다. 2절의 대화 예시에서 덧셈 질문과 30초 뒤의 답을 확인할 수 있다."
+    },
+    {
+      "id": "dartmouth-proposal",
+      "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+      "publisher": "John McCarthy·Marvin Minsky·Nathaniel Rochester·Claude Shannon · 스탠퍼드대학교 매카시 아카이브",
+      "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html",
+      "locator": "문서 머리의 네 저자와 1955년 8월 31일, 첫 단락의 1956년 여름 연구 제안, 2번 언어와 3번 뉴런망 연구 항목."
+    },
+    {
+      "id": "dartmouth-recollection",
+      "title": "The Dartmouth Workshop · John McCarthy의 회고",
+      "publisher": "John McCarthy · 스탠퍼드대학교",
+      "url": "https://www-formal.stanford.edu/jmc/slides/dartmouth/dartmouth-sli/",
+      "locator": "도입부의 네 조직자, 여름 모임을 제안한 배경과 실제 체류 기간을 설명하는 문단, WHAT HAPPENED AT DARTMOUTH? 항목."
+    },
+    {
+      "id": "dartmouth-institution",
+      "title": "Artificial Intelligence (AI) Coined at Dartmouth",
+      "publisher": "다트머스대학교",
+      "url": "https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth",
+      "locator": "The Research Conference Where AI Began 아래 1956년 연구자들이 다트머스 여름 연구 프로젝트에 모였다는 본문."
+    },
+    {
+      "id": "korea-policy-march",
+      "title": "전국민 AI 활용역량 강화, K-문샷 미션 확정으로 대한민국 AX·전략기술 육성 가속화",
+      "publisher": "과학기술정보통신부 · AI 민주정부 자료실 수록",
+      "url": "https://www.aigov.go.kr/promotion/notice/78",
+      "locator": "원문 첫머리의 온라인 보도시점 2026년 3월 11일, 회의 안건 1 ‘전국민 AI 활용역량 강화 및 일상화 방안(안)’. 자료실 등록일은 6월 5일."
+    },
+    {
+      "id": "nipa-call",
+      "title": "전 국민 AI 서비스 보편적 활용 지원(모두의 AI) 사업 공고",
+      "publisher": "과학기술정보통신부·정보통신산업진흥원",
+      "url": "https://www.nipa.kr/home/bsnsAll/3/nttDetail?bbsNo=4&bsnsDtlsIemNo=908&nttNo=16852&tab=3",
+      "locator": "과기정통부 공고 제2026-0786호. 제목 바로 아래 신청기간의 시작일과 공고문 끝의 2026년 7월 13일."
+    },
+    {
+      "id": "growth-opening",
+      "title": "AI 배움·개발·창업 한 번에…‘모두의 AI 성장사다리’ 출범",
+      "publisher": "과학기술정보통신부 · 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148969283",
+      "locator": "본문 둘째 단락의 8월 3일 국립광주과학관 출범식과 통합 개소 선포, 배움터·실험실·라운지별 소제목."
+    },
+    {
+      "id": "provider-selection",
+      "title": "‘모두의 AI’ 프로젝트 수행에 SKT·카카오·KT 3개 컨소 선정",
+      "publisher": "과학기술정보통신부 · 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148970838",
+      "locator": "2026년 8월 28일 발표. 본문 첫 세 단락의 선정 결과, 참여 컨소시엄 수와 평가 방식."
+    },
+    {
+      "id": "brand-release",
+      "title": "전국민 인공지능 서비스 「모두의 AI」로 확정",
+      "publisher": "과학기술정보통신부 · 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791892",
+      "locator": "2026년 12월 2일 보도자료. 부제에서 12월 15일에 세 서비스를 동시에 출시한다는 일정을 예고한다."
+    },
+    {
+      "id": "brand-details",
+      "title": "대국민 서비스 ‘모두의 AI’ 15일 출시…대화로 열차 승차권 예매도",
+      "publisher": "과학기술정보통신부 · 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977036",
+      "locator": "2026년 12월 2일 기사. 공동 브랜드를 최종 선정한 경위, 개별 서비스 이름, 두 이름을 함께 쓰기로 한 문단."
+    },
+    {
+      "id": "pledge-april-fulltext",
+      "title": "이재명 대선 예비후보의 AI 공약 발표문 전문",
+      "publisher": "이재명 예비후보 (뉴스핌 전문 전재)",
+      "url": "https://www.newspim.com/news/view/20250414000168",
+      "locator": "2025년 4월 14일 기사 내 발표문 전체 중 ‘국민 모두가 선진국 수준의 AI를 무료로 활용할 수 있게’로 시작하는 문단. 당사자의 발표문을 전재한 매체에서 확인했다."
+    },
+    {
+      "id": "pledge-may-submission",
+      "title": "진짜 대한민국 선대위 정책본부, 제21대 대통령선거 10대 정책공약 선관위 제출",
+      "publisher": "더불어민주당",
+      "url": "https://theminjoo.kr/main/sub/news/view.php?brd=188&post=1211237",
+      "locator": "5월 12일 보도자료의 게시일·제목과 첫 번째 첨부(10대 정책공약) 1쪽, 정책순위 1의 ‘이행방법’ 중 AI 대전환 항목."
+    },
+    {
+      "id": "plan-august-proposal",
+      "title": "‘국민이 주인인 나라, 함께 행복한 대한민국’을 만들겠습니다",
+      "publisher": "국정기획위원회 (법제처 게시)",
+      "url": "https://moleg.go.kr/board.es?act=view&bid=0048&list_no=136321&mid=a10501000000",
+      "locator": "8월 13일 국민보고대회 소개, ‘12대 중점 전략과제 목록’ 세 번째 항목과 마지막 문단의 국무회의 확정 예정 설명."
+    },
+    {
+      "id": "strategy-2019-ministry",
+      "title": "인공지능(AI) 국가전략 발표",
+      "publisher": "과학기술정보통신부",
+      "url": "https://www.msit.go.kr/bbs/view.do?bbsSeqNo=94&mId=113&mPid=112&nttSeqNo=2405727&sCode=user",
+      "locator": "2019.12.17 보도자료와 첨부 국가전략. 전략 2-1 ‘세계 최고의 AI 인재 양성 및 전 국민 AI 교육’. 본문은 BioIN 전재본에서도 대조했다."
+    },
+    {
+      "id": "strategy-2019-fulltext",
+      "title": "인공지능(AI) 국가전략 발표 · 관계부처 보도자료 본문",
+      "publisher": "과학기술정보통신부 등 관계부처 (BioIN 전재)",
+      "url": "https://www.bioin.or.kr/board/division/292619",
+      "locator": "첫 □ 문단의 제53회 국무회의, ‘전 국민 AI교육체계 구축’ 항목의 전 연령·직군에 걸친 기초역량 교육."
+    },
+    {
+      "id": "agenda-2025-cabinet",
+      "title": "이재명정부 123대 국정과제 확정",
+      "publisher": "국무조정실",
+      "url": "https://www.opm.go.kr/opm/news/press-release.do?article.offset=900&articleLimit=10&articleNo=159716&mode=view",
+      "locator": "첫 □ 문단. 2025년 9월 16일 국무회의에서 국정과제를 포함한 관리계획을 확정."
+    },
+    {
+      "id": "agenda-2025-21",
+      "title": "123대 국정과제",
+      "publisher": "대한민국 정부",
+      "url": "https://www.mofa.go.kr/upload/cntnts/www/Achievements_of_123.pdf#page=48",
+      "locator": "PDF 48쪽(인쇄 44쪽), 국정과제 21 ‘세계에서 AI를 가장 잘 쓰는 나라 구현’의 ‘모두의 AI 기반 구축’ 단락. 국정과제 23에 나온 AI 기본사회는 별도 과제."
+    },
+    {
+      "id": "action-plan-february",
+      "title": "대한민국 인공지능 행동계획",
+      "publisher": "국가인공지능전략위원회",
+      "url": "https://www.aikorea.go.kr/doc/files/ai_action_plan.pdf#page=138",
+      "locator": "표지의 2026.2.25, PDF 138쪽 정책축 3 전략분야 11 ‘AI 기본사회’ 개요에서 플랫폼 구축을 명시. PDF 157쪽 실행과제 93 ‘전 국민 AI 역량 대전환 프로젝트’의 정책권고."
+    },
+    {
+      "id": "action-plan-meeting",
+      "title": "국가인공지능전략위원회, 제2차 전체회의 개최",
+      "publisher": "국가인공지능전략위원회 (KDI 경제교육·정보센터 수록)",
+      "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=277291&pg=&pp=&topic=P",
+      "locator": "2026.02.25 자료 첫 단락. 대한민국 인공지능행동계획 등 다섯 안건의 심의·의결."
+    },
+    {
+      "id": "growth-nia-august",
+      "title": "모두의 AI 성장사다리 프로젝트 본격 출범",
+      "publisher": "한국지능정보사회진흥원",
+      "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=29775&cbIdx=90549",
+      "locator": "8월 3일 출범식과 통합 개소를 적은 첫 □ 문단 및 그다음 □ 문단. 행동계획 권고에 따라 교육·개발·실증 인프라를 연결한 경위를 명시."
+    },
+    {
+      "id": "gpu-ministers-july",
+      "title": "대도약의 골든타임, 초격차 성장동력 확보와 AI 생태계 발전기반 강화",
+      "publisher": "관계부처 합동 (개인정보보호위원회 게시)",
+      "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12308",
+      "locator": "제11회 과학기술관계장관회의 본문 첫 문단(7.23) 및 ‘정부 주요 AI프로젝트 추진을 위한 GPU 지원방안’ 중 B200 512장 지원 항목."
+    },
+    {
+      "id": "budget-office-analysis-2027",
+      "title": "2027년도 예산안 위원회별 분석 · 과학기술정보방송통신위원회",
+      "publisher": "국회예산정책처",
+      "url": "https://nabo.go.kr/board/file/down.do?fid=33319663#page=109",
+      "locator": "2026년 10월 발간. 제10절 사업내용 PDF 107~108쪽(인쇄 94~95쪽)의 10월 16일 베타 운영과 분석의견 PDF 109쪽(인쇄 96쪽)의 7월 23일 GPU 지원 의결."
+    },
+    {
+      "id": "helsinki-elements-launch",
+      "title": "Finland is challenging the entire world to understand AI by offering a completely free online course",
+      "publisher": "헬싱키대학교",
+      "url": "https://www.helsinki.fi/en/news/teaching/finland-challenging-entire-world-understand-ai-offering-completely-free-online-course-initiative-got-1-finnish-population-study-basics",
+      "locator": "본문 첫 두 단락. 5월 챌린지, 대학과 레악토르 공동 개발, 무료 공개 강좌의 목적."
+    },
+    {
+      "id": "helsinki-elements-course",
+      "title": "Elements of AI online course to expand throughout the European Union",
+      "publisher": "헬싱키대학교",
+      "url": "https://www.helsinki.fi/en/news/teaching/elements-ai-online-course-expand-throughout-european-union",
+      "locator": "하단 ‘Elements of AI in a nutshell’ 첫 네 항목. 2018년 5월 개설, 사전 코딩 지식이 필요 없는 수강 조건과 과제 구성."
+    },
+    {
+      "id": "oecd-ai-recommendation",
+      "title": "Recommendation of the Council on Artificial Intelligence (OECD/LEGAL/0449)",
+      "publisher": "OECD 이사회",
+      "url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+      "locator": "법률문서의 채택일 22/05/2019 및 본문 I.1.3 Transparency and explainability. 현재 본문에는 개정 내용도 있으므로 2019년 설명은 당시 원칙 해설과 대조."
+    },
+    {
+      "id": "oecd-ai-principles-original",
+      "title": "What are the OECD Principles on AI?",
+      "publisher": "OECD",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/06/what-are-the-oecd-principles-on-ai_f5a9a903/6ff2a1c4-en.pdf#page=1",
+      "locator": "2020년 3월 2일 갱신본 1쪽. 도입부의 2019년 5월 22일 채택일 및 ‘The five OECD AI Principles’의 3번 투명성 원칙."
+    },
+    {
+      "id": "india-bhashini-launch",
+      "title": "PM inaugurates Digital India Week 2022 in Gandhinagar",
+      "publisher": "인도 총리실",
+      "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-digital-india-week-2022-in-gandhinagar/",
+      "locator": "2022년 7월 4일 행사 본문 공개 사업 목록과 말미 ‘About the programme’의 ‘Digital India Bhashini’. 인도 언어·음성으로 디지털 서비스에 접근한다는 목표."
+    },
+    {
+      "id": "imda-national-llm-report",
+      "title": "Architecting Singapore’s Digital Future · 2023/2024 Annual Report",
+      "publisher": "싱가포르 정보통신미디어개발청(IMDA)",
+      "url": "https://www.imda.gov.sg/-/media/imda/files/about/resources/corporate-publications/annual-report/imda-annual-report-2024.pdf#page=17",
+      "locator": "‘Building Strategic Capabilities in Gen AI’ 첫 세 단락. 2023년 12월 연구 프로그램 출범과 2024년 4월 SEA-LION-7B-Instruct 모델 공개를 구분해 명시."
+    },
+    {
+      "id": "india-bhashini-deployment",
+      "title": "Artificial Intelligence for Culture and Languages",
+      "publisher": "인도 정부 공보국(PIB)",
+      "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=157269&id=157269&lang=1&reg=3",
+      "locator": "2026년 2월 9일 자료. ‘Building Language as Digital Public Infrastructure’ 아래 ‘Multilingual Support at Maha Kumbh 2025’ 항목에 순례객 길·행사 안내, 음성 지원과 11개 언어 명시."
+    },
+    {
+      "id": "msit-kickoff-photo",
+      "title": "모두의 AI 프로젝트 사업자 간담회",
+      "publisher": "과학기술정보통신부",
+      "url": "https://www.msit.go.kr/bbs/view.do?bbsSeqNo=87&mId=&mPid=&nttSeqNo=3177736&sCode=user",
+      "locator": "2026년 9월 4일 현장 사진 설명. 서울 중구 한국프레스센터에서 열린 간담회로 기재됐다."
+    },
+    {
+      "id": "msit-kickoff-summary",
+      "title": "「모두의 AI」 프로젝트 착수 간담회 개최",
+      "publisher": "과학기술정보통신부 · KDI 경제교육·정보센터 수록",
+      "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=286367",
+      "locator": "과기정통부 인공지능정책기획과 자료. 9월 4일 세 컨소시엄의 개발 계획 청취·협력 방안 논의, 컨소시엄별 제시 방향."
+    },
+    {
+      "id": "ai-lab-regional-finals",
+      "title": "국민 아이디어로 AI 서비스 만든다…‘모두의 AI실험실’ 본격 가동",
+      "publisher": "과학기술정보통신부 · 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148972887",
+      "locator": "2026년 10월 1일. 아이디어 접수·9월 15일부터 5개 권역 예선·12팀 선정 문단, 서울 발대식에서 멘토 기업과 팀을 연결한 문단, 12월 최종 평가 예정 문단."
+    },
+    {
+      "id": "kt-connect-summit",
+      "title": "KT컨소시엄, ‘모두의 AI Connect Summit 2026’ 개최",
+      "publisher": "KT",
+      "url": "https://ax.kt.com/insights/kt-ai-connect-summit-2026",
+      "locator": "2026년 10월 12일. 17개 참여사, 준비 중인 서비스 점검과 정식 출시 계획 공유를 설명하는 본문."
+    },
+    {
+      "id": "msit-beta-brand-contest",
+      "title": "‘모두의 AI’ 정책 브랜드명·슬로건, 국민이 직접 만든다",
+      "publisher": "과학기술정보통신부 · 대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148974306",
+      "locator": "2026년 10월 26일. 사업자를 선정한 뒤 ‘서비스 관계자 대상 베타 서비스’를 운영 중이라고 설명한 문단과 공모 기간."
+    },
+    {
+      "id": "nipa-brand-contest-call",
+      "title": "「모두의 AI」 정책브랜드 대국민 공모전 공고",
+      "publisher": "정보통신산업진흥원 · 과학기술정보통신부",
+      "url": "https://nipa.kr/home/2-2/16974",
+      "locator": "게시일 2026년 10월 23일. 신청기간 10월 26일 09:00~11월 6일 18:00. 공모 개요에는 명칭·슬로건을 한 세트로 제출하도록 안내하고 당시 결과 발표 예정일을 11월 16일로 기재했다."
+    },
+    {
+      "id": "skt-hashed-hackathon",
+      "title": "‘모두의 AI’ 생태계 넓히는 SKT… 해시드 OBA.RUN 해커톤 현장",
+      "publisher": "SK텔레콤 뉴스룸",
+      "url": "https://news.sktelecom.com/232997",
+      "locator": "2026년 11월 11일 보도. 11월 7일 해시드 라운지에서 열린 행사, A.X K2 API 제공 및 SKT 부문 수상작 두 팀을 보고한 문단."
+    },
+    {
+      "id": "nia-lab-event-november",
+      "title": "「모두의 AI 실험실」 온라인 플랫폼 이용 활성화 및 이벤트 홍보 협조 요청",
+      "publisher": "한국지능정보사회진흥원 · 국립목포대학교 공개본",
+      "url": "https://dpa.mokpo.ac.kr/bbs/dpa/327/264762/download.do#page=1",
+      "locator": "공문 AI혁신사업팀-2285, 2026년 11월 18일 시행. 제2항 운영 현황과 라. 이벤트 안내에서 기간(11월 17일~12월 6일)·체험 및 SNS 이벤트를 확인."
+    },
+    {
+      "id": "nipa-brand-contest-awards",
+      "title": "「모두의 AI」 정책브랜드 대국민 공모전 수상작 발표",
+      "publisher": "과학기술정보통신부 · 정보통신산업진흥원",
+      "url": "https://www.nipa.kr/home/2-1/17021",
+      "locator": "과기정통부 공고 제2026-1132호, 2026년 12월 2일. HWPX 첨부의 ‘심사 결과’ 중 ‘수상작(총 6점)’ 표 첫 행에 대상·접수번호 603·모두아이(모두AI)가 적혀 있다."
+    },
+    {
+      "id": "korail-rail-api-agreement",
+      "title": "코레일, ‘모두의 AI’에서 열차 승차권 예매 서비스 제공",
+      "publisher": "한국철도공사",
+      "url": "https://info.korail.com/info/selectBbsNttView.do?key=911&bbsNo=199&nttNo=27642",
+      "locator": "2026년 12월 2일 보도자료 27642. 서울사옥에서의 협약 체결, 예매 API 개방, 대화형 예매 제공 예정 및 코레일+ 적용 계획을 설명한 본문."
+    },
+    {
+      "id": "agenda-progress-q3",
+      "title": "국정과제 21번의 과제별 추진실적",
+      "publisher": "정부업무평가포털",
+      "url": "https://www.evaluation.go.kr/web/page.do?menu_id=181",
+      "locator": "21번 '세계에서 AI를 가장 잘 쓰는 나라 구현' 2026년 3분기 추진실적. 성장사다리 출범(8.3)과 프로젝트 사업자 선정(8.28)·착수(9.4)를 각각 기재했다."
+    }
+  ]
+};
