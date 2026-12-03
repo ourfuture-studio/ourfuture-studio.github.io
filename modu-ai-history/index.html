@@ -13,14 +13,13 @@
     *{box-sizing:border-box}body{margin:0}h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{list-style:none;padding:0}
     a{color:var(--ink);text-underline-offset:.21em}a:hover{color:var(--accent)}button,input{font:inherit}a,button,input{touch-action:manipulation}button{cursor:pointer}
     :focus-visible{outline:3px solid var(--accent);outline-offset:3px}h1:focus{outline:none}[hidden]{display:none!important}
-    h1,h2,h3,.brand{font-family:var(--serif);letter-spacing:-.035em}
+    h1,h2,h3{font-family:var(--serif);letter-spacing:-.035em}
     .wrap{max-width:1040px;width:calc(100% - 72px);margin:auto}
     .top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
-    .masthead-brand{display:grid;justify-items:start;padding-block:8px}
     .studio-logo{position:relative;display:inline-flex;align-items:center;width:124px;min-height:44px;line-height:0}
     .studio-logo img{display:block;width:100%;height:auto;font:700 .8rem/1.3 system-ui,sans-serif}
     .studio-logo::after{content:"";position:absolute;left:97.02%;top:calc(50% + 2.85px);width:2.503%;aspect-ratio:1;border-radius:50%;background:#7a1f2e;pointer-events:none}
-    .brand{color:var(--ink);font-weight:700;font-size:1.32rem;text-decoration:none}.top nav{display:flex;gap:24px}.top nav a{font-size:.94rem;color:var(--muted);padding-block:12px;text-decoration:none}
+    .top nav{display:flex;gap:24px}.top nav a{font-size:.94rem;color:var(--muted);padding-block:12px;text-decoration:none}
     .top nav a[aria-current=page]{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
     main{min-height:68vh;padding:48px 0 72px}.skip{position:absolute;left:-200vw;top:8px;background:white;padding:10px;z-index:5}.skip:focus{left:10px}
     h1{font-size:clamp(2.25rem,4.8vw,4.4rem);line-height:1.18;font-weight:900}
@@ -83,7 +82,7 @@
     @media(max-width:720px){.wrap{width:calc(100% - 40px)}main{padding:24px 0 48px}
       .entry{padding:24px}.entry::before{inset:0 0 auto;width:auto;height:6px;background:linear-gradient(to right,var(--stripe-stops))}
       .year-block{grid-template-columns:76px minmax(0,1fr);gap:12px}.year{font-size:1.2rem}.top .wrap{min-height:60px}.top nav{gap:16px}}
-    @media(max-width:490px){.wrap{width:calc(100% - 32px)}.brand{font-size:1.08rem}.top .wrap,.top nav{gap:12px}
+    @media(max-width:490px){.wrap{width:calc(100% - 32px)}.top .wrap,.top nav{gap:12px}
       .year-block{display:block}.year{padding:12px 0 4px}.events{margin-left:4px;padding-left:16px}.event{padding:12px 0 20px}.event::before{left:-21px;top:20px}
       .controls{align-items:stretch;gap:8px}.search{width:100%}.search input{flex:1;width:0}.filters button{padding-inline:10px}
       .entry{padding:20px}.lead{padding:16px}.event-title{font-size:1.12rem}}
@@ -94,10 +93,7 @@
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="top"><div class="wrap">
-    <div class="masthead-brand">
-      <a class="studio-logo" href="https://ourfuture-studio.github.io/" aria-label="OurFuture Studio 홈"><img src="https://ourfuture-studio.github.io/home-assets/ourfuture-wordmark.png" width="1678" height="391" alt="OurFuture Studio"></a>
-      <a class="brand" href="#timeline">모두의 AI 역사관</a>
-    </div>
+    <a class="studio-logo" href="https://ourfuture-studio.github.io/" aria-label="OurFuture Studio 홈"><img src="https://ourfuture-studio.github.io/home-assets/ourfuture-wordmark.png" width="1678" height="391" alt="OurFuture Studio"></a>
     <nav aria-label="주 메뉴"><a id="timeLink" href="#timeline">연표</a><a id="sourceLink" href="#sources">원문 목록</a></nav>
   </div></header>
   <main id="main" class="wrap" tabindex="-1"><noscript>연표와 사건 원문을 읽으려면 브라우저에서 자바스크립트를 켜 주세요.</noscript></main>
