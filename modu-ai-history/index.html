@@ -66,6 +66,14 @@
       .applicants tbody td{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}
       .applicants .field-label{display:block;color:var(--muted);font-size:.88rem}
     }
+    .team-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+    .team-links a{display:inline-block;padding:8px 12px;border:1px solid var(--line);background:var(--pale);font-weight:650;text-decoration:none}
+    .team-links a:hover,.team-links a[aria-current="page"]{border-color:var(--ink);text-decoration:underline}
+    .team-roles{margin:0}
+    .team-roles div{display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,2fr);gap:14px;border-top:1px solid var(--line);padding:11px 0}
+    .team-roles dt{font-weight:700;overflow-wrap:anywhere}
+    .team-roles dd{margin:0;color:var(--ink)}
+    @media(max-width:600px){.team-roles div{grid-template-columns:1fr;gap:3px}}
     .refs,.related{border-top:1px solid var(--line)}.refs li,.related li{padding:12px 0;border-bottom:1px solid var(--line)}.refs a,.related a{font-weight:650}
     .locator{display:block;margin-top:4px}.foot{border-top:1px solid var(--line);padding:18px 0}.foot a{font-weight:650}
     @media(max-width:720px){.wrap{width:calc(100% - 40px)}main{padding:24px 0 48px}
@@ -101,6 +109,7 @@
     const events = [...data.events].sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     const byId = new Map(events.map(event => [event.id,event]));
     const sources = new Map(data.sources.map(source => [source.id,source]));
+    const teams = new Map(events.flatMap(event => (event.teams ?? []).map(team => [team.id,{team,event}])));
     const tracks = {korea:'한국 사업과 정책',world:'해외 비교',ideas:'AI 연구의 역사'};
     let selected = 'korea', query = '', lastHash = null;
     let journey, journeySelection, timelineScroll = 0;
@@ -114,6 +123,7 @@
       const link = el('a',cls,text); link.href = href; return link;
     }
     function eventUrl(id) {return '#event=' + encodeURIComponent(id);}
+    function teamUrl(id) {return '#team=' + encodeURIComponent(id);}
     function strings(value) {return Array.isArray(value) ? value : (value ? [value] : []);}
     function heading(title) {
       const h1 = el('h1','',title); h1.tabIndex = -1; return h1;
@@ -168,6 +178,16 @@
       }
       return table;
     }
+    function teamLinks(items, current) {
+      const nav = el('nav','team-links');
+      nav.setAttribute('aria-label','선정된 컨소시엄');
+      for (const team of items) {
+        const link = anchor(team.name + ' · ' + team.members.length + '곳',teamUrl(team.id));
+        if (team.id === current) link.setAttribute('aria-current','page');
+        nav.append(link);
+      }
+      return nav;
+    }
     function home() {
       const view = el('div');
       const introduction = el('header','journey-intro');
@@ -186,7 +206,7 @@
       const announcedDates = domestic.filter(event => event.status === 'planned');
       const readingPaths = [
         ['한국 · 공약에서 국정과제로', [byId.get('korea-pledge-april-2025'), byId.get('korea-agenda-september-2025')]],
-        ['누가 어떻게 선정됐나?', [byId.get('korea-selection-august-2026'), byId.get('korea-applicants-august-2026')]],
+        ['누가 어떻게 선정됐나?', [byId.get('korea-selection-august-2026'), byId.get('korea-naver-foundation-2026')]],
         ['해외 비교 · 핀란드의 시민 교육', [byId.get('helsinki-elements-2018')]],
         ['현재 진행 · 발표와 일정', [currentRecord, ...announcedDates]]
       ];
@@ -204,6 +224,8 @@
         entry.append(group);
       }
       shortcuts.append(entry);
+      const selectedTeams = byId.get('korea-selection-august-2026')?.teams;
+      if (selectedTeams?.length) shortcuts.append(teamLinks(selectedTeams));
       const controls = el('div','controls'), filters = el('div','filters');
       filters.setAttribute('role','group');filters.setAttribute('aria-label','연표 주제');
       const search = el('label','search','검색');
@@ -224,7 +246,8 @@
         const q = query.trim().toLowerCase();
         const filtered = events.filter(v =>
           (selected==='all' || v.track===selected) &&
-          [v.date,v.dateLabel,v.title,v.summary,...strings(v.actors),...(v.applicants ?? []).map(a => a.name)].join(' ').toLowerCase().includes(q)
+          [v.date,v.dateLabel,v.title,v.summary,...strings(v.actors),...(v.applicants ?? []).map(a => a.name),
+            ...(v.teams ?? []).flatMap(team => [team.service,...team.members.map(member => member.name)])].join(' ').toLowerCase().includes(q)
         );
         journey.setEvents(filtered, journeySelection);
         timeline.replaceChildren();
@@ -265,10 +288,28 @@
       body.append(anchor('← 사건 연표','#timeline','crumb'),heading(title));
       return body;
     }
+    function teamDetail(team, event) {
+      const view = reading(team.name + ' 컨소시엄');
+      const back = anchor('← 여섯 사업자의 선정 과정',eventUrl(event.id),'crumb');
+      view.querySelector('.crumb').replaceWith(back);
+      view.append(el('p','lead',team.service + ' · ' + team.summary),teamLinks(event.teams,team.id));
+      const list = el('dl','team-roles');
+      for (const member of team.members) {
+        const row = el('div');
+        row.append(el('dt','',member.name),el('dd','',member.role));
+        list.append(row);
+      }
+      const roles = el('div');
+      roles.append(el('p','subtitle',team.note),list);
+      view.append(section('기업·기관별 역할',roles));
+      view.append(section('근거 원문과 확인 위치',referenceList(team.sources.map(id => sources.get(id)))));
+      return view;
+    }
     function detail(event) {
       const view = reading(event.title);
       view.insertBefore(meta(event),view.querySelector('h1'));
       view.append(el('p','lead',event.summary));
+      if (event.teams?.length) view.append(teamLinks(event.teams));
       const context = el('div','body-text');
       for (const paragraph of strings(event.context).flatMap(t=>t.split(/\n\s*\n/))) context.append(el('p','',paragraph));
       view.append(context);
@@ -293,14 +334,17 @@
     }
     function render() {
       const hash=location.hash;
-      const isSources=hash==='#sources', isEvent=hash.startsWith('#event=');
+      const isSources=hash==='#sources', isEvent=hash.startsWith('#event='), isTeam=hash.startsWith('#team=');
       if (journey) {
         timelineScroll = window.scrollY;
         journey.destroy();
         journey = null;
       }
       let view;
-      if (isEvent) {
+      if (isTeam) {
+        const page = teams.get(hash.slice(6));
+        view = page ? teamDetail(page.team,page.event) : reading('찾을 수 없는 컨소시엄입니다');
+      } else if (isEvent) {
         let id='';
         try {id=decodeURIComponent(hash.slice(7));} catch {}
         const event=byId.get(id);
@@ -312,7 +356,7 @@
       main.replaceChildren(view);
       if (journey) journey.restore();
       const title=view.querySelector('h1');
-      document.title=isSources || isEvent ? title.textContent+' · 모두의 AI 역사관' : '모두의 AI 역사관';
+      document.title=isSources || isEvent || isTeam ? title.textContent+' · 모두의 AI 역사관' : '모두의 AI 역사관';
       document.getElementById('timeLink').setAttribute('aria-current',isSources?'false':'page');
       document.getElementById('sourceLink').setAttribute('aria-current',isSources?'page':'false');
       if(lastHash!==null || hash) title.focus({preventScroll:true});

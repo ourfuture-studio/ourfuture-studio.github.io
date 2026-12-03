@@ -304,6 +304,33 @@ window.MODU_HISTORY = {
       "checked": "2026-12-03"
     },
     {
+      "id": "korea-naver-foundation-2026",
+      "date": "2026-01-15",
+      "dateLabel": "2026년 1월 15일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "네이버클라우드가 독자 AI 모델 개발 사업 1차에서 탈락하다",
+      "summary": "네이버클라우드 팀은 2025년 독자 AI 파운데이션 모델 개발 사업의 첫 다섯 정예팀에 들었다. 1차 단계평가에서 독자성 조건을 충족하지 못한다는 판정을 받아 2차에 진출하지 못했다.",
+      "context": "정부 발표에 따르면 네이버클라우드는 벤치마크·전문가·사용자 평가 합계에서 상위 네 팀에 들었다. 모델 독자성 판단에서는 영상·음성 입력을 처리하는 일부 인코더에 이미 학습된 외부 모델의 가중치를 그대로 사용한 점이 지적됐다. 이 사업에서 요구하는 자체 학습 조건을 충족하지 못했다는 설명이다. 정부는 당시 사용된 오픈소스에 라이선스 문제는 없었다고 밝혔다.\n\n2월 독자 AI 모델 정예팀 추가 공모에는 모티프테크놀로지스와 트릴리온랩스가 신청했다. 8월 대국민 서비스 ‘모두의 AI’ 공모에서도 네이버·네이버클라우드는 공식 접수표의 주관·참여기관 명단에 없었다. 네이버클라우드 관계자는 내부 검토 후 진행 중인 사업에 집중하기로 했다고 밝혔다. 독자 AI 모델 사업은 국산 모델 개발팀을, ‘모두의 AI’ 공모는 국산 모델을 활용해 시민용 서비스를 만들 팀을 뽑았다.",
+      "actors": [
+        "네이버클라우드",
+        "네이버",
+        "과학기술정보통신부"
+      ],
+      "related": [
+        "korea-applicants-august-2026",
+        "korea-selection-august-2026"
+      ],
+      "sources": [
+        "foundation-first-round",
+        "foundation-five-teams",
+        "foundation-additional-round",
+        "provider-applications",
+        "naver-service-nonentry"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
       "id": "korea-action-february-2026",
       "date": "2026-02-25",
       "dateLabel": "2026년 2월 25일",
@@ -430,7 +457,7 @@ window.MODU_HISTORY = {
       "status": "recorded",
       "title": "대국민 AI 서비스에 여섯 제안이 들어오다",
       "summary": "SK텔레콤·이스트소프트·카카오·KT는 다른 기관과 팀을 꾸렸다. 엠케이디와 제논은 각각 단독으로 신청했다.",
-      "context": "‘6개’는 과기정통부에 접수된 제안의 수다. 접수표에서 ‘주관기관’은 제안을 대표해 낸 곳이고, ‘참여기관’은 같은 팀으로 이름을 올린 곳이다. 예를 들어 메가존과 폴라리스오피스는 이스트소프트 팀에, LG유플러스는 카카오 팀에, 업스테이지는 KT 팀에 들어갔다.\n\n7월 29일 수정 공고로 마감이 8월 11일에서 18일 오후 5시로 연장됐다. 18일 접수 결과에는 여섯 주관기관이 모두 실렸다.",
+      "context": "‘6개’는 과기정통부에 접수된 제안의 수다. 접수표에서 ‘주관기관’은 제안을 대표해 낸 곳이고, ‘참여기관’은 같은 팀으로 이름을 올린 곳이다. 예를 들어 메가존과 폴라리스오피스는 이스트소프트 팀에, LG유플러스는 카카오 팀에, 업스테이지는 KT 팀에 들어갔다.\n\n7월 29일 수정 공고로 마감이 8월 11일에서 18일 오후 5시로 연장됐다. 18일 접수 결과에는 여섯 주관기관이 모두 실렸다.\n\n네이버·네이버클라우드는 접수표의 주관기관과 참여기관에 없다. 네이버클라우드 관계자도 내부 검토 후 진행 중인 사업에 집중하기로 했다고 밝혔다.",
       "actors": [
         "SK텔레콤",
         "엠케이디",
@@ -442,11 +469,13 @@ window.MODU_HISTORY = {
       "related": [
         "korea-call-july-2026",
         "korea-screening-august-2026",
-        "korea-selection-august-2026"
+        "korea-selection-august-2026",
+        "korea-naver-foundation-2026"
       ],
       "sources": [
         "provider-applications",
-        "nipa-call-revised"
+        "nipa-call-revised",
+        "naver-service-nonentry"
       ],
       "checked": "2026-12-03"
     },
@@ -514,7 +543,7 @@ window.MODU_HISTORY = {
       "status": "recorded",
       "title": "여섯 제안 중 SK텔레콤·카카오·KT가 선정되다",
       "summary": "서면평가를 거친 다섯 사업자 중 세 팀이 최종 선정됐다. 엠케이디는 서면 단계에서, 이스트소프트와 제논은 발표평가 뒤에 미선정됐다.",
-      "context": "왜 이 세 팀을 골랐을까? 과기정통부는 국민이 평소 쓰는 여러 경로로 AI를 만날 수 있다는 점, 복잡한 공공서비스 신청을 돕는 AI, 스타트업과 함께 분야별 서비스를 개발하는 계획을 높이 평가했다고 설명했다. 아래 표에는 접수 당시 각 팀이 제안한 내용과 도달한 단계를 담았다.\n\n왜 다른 세 곳이 떨어졌을까? 서면평가와 발표평가에는 각각 통과 기준이 있었고, 최종 선정은 발표평가 기준을 충족한 제안 중 고득점 순으로 이뤄졌다. 과기정통부는 참여 기업의 요청으로 점수와 순위를 공개하지 않았다고 밝혔다. 9월 4일 김경만 인공지능정책실장은 선정된 세 팀 사이의 점수 차는 작았고 미선정 쪽과는 격차가 있었다고 설명했다. 이 자료로는 개별 회사의 감점 항목이나 결정적인 탈락 사유까지 알 수 없다.",
+      "context": "왜 이 세 팀을 골랐을까? 과기정통부는 국민이 평소 쓰는 여러 경로로 AI를 만날 수 있다는 점, 복잡한 공공서비스 신청을 돕는 AI, 스타트업과 함께 분야별 서비스를 개발하는 계획을 높이 평가했다고 설명했다. 아래 표에는 접수 당시 각 팀이 제안한 내용과 도달한 단계를 담았다.\n\n왜 다른 세 곳이 떨어졌을까? 서면평가와 발표평가에는 각각 통과 기준이 있었고, 최종 선정은 발표평가 기준을 충족한 제안 중 고득점 순으로 이뤄졌다. 과기정통부는 참여 기업의 요청으로 점수와 순위를 공개하지 않았다고 밝혔다. 9월 4일 김경만 인공지능정책실장은 선정된 세 팀 사이의 점수 차는 작았고 미선정 쪽과는 격차가 있었다고 설명했다. 이 자료로는 개별 회사의 감점 항목이나 결정적인 탈락 사유까지 알 수 없다.\n\n네이버클라우드는 이 서비스 공모에 지원하지 않았다. 2026년 1월에는 독자 AI 파운데이션 모델 개발 사업의 1차 단계평가에서 탈락했다. 아래 ‘함께 읽을 사건’에 당시 정부 설명을 연결했다.",
       "actors": [
         "과학기술정보통신부",
         "SK텔레콤",
@@ -522,6 +551,7 @@ window.MODU_HISTORY = {
         "KT"
       ],
       "related": [
+        "korea-naver-foundation-2026",
         "korea-applicants-august-2026",
         "korea-screening-august-2026",
         "korea-presentations-august-2026",
@@ -538,7 +568,8 @@ window.MODU_HISTORY = {
         "provider-est-proposal",
         "provider-genon-proposal",
         "provider-score-briefing",
-        "agenda-progress-q3"
+        "agenda-progress-q3",
+        "naver-service-nonentry"
       ],
       "checked": "2026-12-03",
       "applicants": [
@@ -577,6 +608,264 @@ window.MODU_HISTORY = {
           "entry": "컨소시엄",
           "stage": "최종 선정",
           "proposal": "다음과 IPTV에서 AI를 만나고, 한 대화에서 교육·부동산 등 생활 정보를 비교해 서비스를 이용하는 방안을 제안했다."
+        }
+      ],
+      "teams": [
+        {
+          "id": "skt",
+          "name": "SK텔레콤",
+          "service": "에이닷올",
+          "summary": "SK텔레콤이 사업을 총괄하고, 앱·웹에 더해 전화·문자에서도 AI가 일상 업무를 돕는 서비스를 준비했다.",
+          "note": "정부 선정표에는 주관사 외 19곳이 실렸다. SK텔레콤이 발표한 ‘31곳’은 주관사 포함 20곳에 별도 업무협약 기관 11곳을 더한 수치다. 표의 역할은 9월 출범식에서 공개한 분담 계획이다.",
+          "members": [
+            {
+              "name": "SK텔레콤",
+              "role": "주관. 서비스·모델·플랫폼 운영과 통신 채널 연계 총괄."
+            },
+            {
+              "name": "굿닥",
+              "role": "병원 검색과 예약·접수를 돕는 기능 개발 협력."
+            },
+            {
+              "name": "노타",
+              "role": "A.X K2 등 모델 경량화와 응답 속도 최적화."
+            },
+            {
+              "name": "독거노인종합지원센터",
+              "role": "지역 돌봄기관과 어르신 안부 확인, 생활 안전 점검, 후속 지원 연계."
+            },
+            {
+              "name": "라이너",
+              "role": "출처를 검증하는 AI 검색·리서치와 청년·취업 준비 지원 기능."
+            },
+            {
+              "name": "사운더블헬스코리아",
+              "role": "의료진이 검증한 건강정보 기반 AI 건강상담 개발."
+            },
+            {
+              "name": "셀렉트스타",
+              "role": "AI 학습·평가 데이터 구축과 품질 검증."
+            },
+            {
+              "name": "신한카드",
+              "role": "대화 중 카드 혜택 안내와 결제 연계 방안 검토."
+            },
+            {
+              "name": "알프레드",
+              "role": "소상공인 세무·재무·경리 및 정책지원 안내."
+            },
+            {
+              "name": "SK브로드밴드",
+              "role": "시청 이력과 선호를 반영한 미디어 콘텐츠 추천."
+            },
+            {
+              "name": "에이투시스",
+              "role": "작업에 맞는 모델 선택과 답을 생성하는 서버 운영 최적화."
+            },
+            {
+              "name": "에임인텔리전스",
+              "role": "유해 답변과 민감정보 노출을 줄이는 안전성 검증."
+            },
+            {
+              "name": "엘리스그룹",
+              "role": "AI 활용 역량 진단 및 맞춤 학습 과정·활동 제안."
+            },
+            {
+              "name": "채널코퍼레이션",
+              "role": "소상공인 고객 응대와 예약 변경 등 업무 자동화."
+            },
+            {
+              "name": "티맵모빌리티",
+              "role": "장소·경로·교통 정보 및 관련 기능 연계."
+            },
+            {
+              "name": "페르소나에이아이",
+              "role": "공공 혜택과 행정 절차 안내 및 신청 지원 기능에 협력."
+            },
+            {
+              "name": "하나카드",
+              "role": "대화 중 카드 혜택 안내와 결제 연계 방안 검토."
+            },
+            {
+              "name": "한국세무사회전산법인",
+              "role": "검증된 세무 정보 제공과 세무사 상담 연결."
+            },
+            {
+              "name": "해빗팩토리",
+              "role": "이용자가 연계에 동의한 금융정보를 바탕으로 자산관리 지원."
+            },
+            {
+              "name": "해시드벤처스",
+              "role": "AI 스타트업 발굴·검증 및 공동 개발 기회 마련."
+            }
+          ],
+          "sources": [
+            "provider-result-release",
+            "skt-roles",
+            "skt-roster",
+            "brand-details"
+          ]
+        },
+        {
+          "id": "kakao",
+          "name": "카카오",
+          "service": "톡톡박사",
+          "summary": "카카오는 카카오톡을 이용 접점으로 삼고, LG유플러스와 함께 전화 AI를 준비했다. 카나나와 엑사원 계열 모델을 챗봇과 공공·생활 기능에 활용하는 구상이다.",
+          "note": "정부 선정표에는 주관사 외 14곳이 실렸다. 8월 19일 카카오 발표와 11월 16일 LG 발표에서 해당 사업의 분담을 확인했다.",
+          "members": [
+            {
+              "name": "카카오",
+              "role": "주관. 카카오톡과 카나나 모델을 제공하고 공동 개발 총괄."
+            },
+            {
+              "name": "데이원컴퍼니",
+              "role": "시민의 AI 활용 역량 교육과 보급."
+            },
+            {
+              "name": "루닛",
+              "role": "서울대학교병원과 함께 건강 특화 AI의 적정성과 품질 검증."
+            },
+            {
+              "name": "서울대학교병원",
+              "role": "루닛과 함께 건강 특화 AI의 적정성과 품질 검증."
+            },
+            {
+              "name": "신한은행",
+              "role": "금융 분야 생활 밀착형 AI 서비스 확장 지원."
+            },
+            {
+              "name": "LG AI연구원",
+              "role": "K-엑사원 모델 제공·고도화 및 안전성 검증."
+            },
+            {
+              "name": "LG CNS",
+              "role": "공공 시스템과 데이터의 연계 및 시스템 통합 지원."
+            },
+            {
+              "name": "LG유플러스",
+              "role": "전화 AI 협력 및 대규모 이용 환경 실증·품질 검증. 11월에는 모델 운영 전담도 발표."
+            },
+            {
+              "name": "LG전자",
+              "role": "가전 등 일상 기기와 AI 서비스 연계 지원."
+            },
+            {
+              "name": "웍스피어",
+              "role": "고용 분야 생활 밀착형 AI 서비스 확장 지원."
+            },
+            {
+              "name": "원더풀플랫폼",
+              "role": "고령층 대상 돌봄 AI의 접근성과 안전성 점검."
+            },
+            {
+              "name": "자비스앤빌런즈",
+              "role": "세무 분야 생활 밀착형 AI 서비스 확장 지원."
+            },
+            {
+              "name": "카카오엔터프라이즈",
+              "role": "AI 인프라와 플랫폼을 활용해 서비스 안정성 지원."
+            },
+            {
+              "name": "크라우드웍스",
+              "role": "데이터 품질 관리."
+            },
+            {
+              "name": "퓨리오사AI",
+              "role": "국산 AI 반도체(NPU)를 활용한 인프라 안정화 지원."
+            }
+          ],
+          "sources": [
+            "provider-result-release",
+            "kakao-roles",
+            "kakao-roster",
+            "lgu-operations",
+            "brand-details"
+          ]
+        },
+        {
+          "id": "kt",
+          "name": "KT",
+          "service": "이음큐브",
+          "summary": "KT는 앱·지니TV·다음 검색에서 AI를 시작해 교육·쇼핑·부동산 같은 생활 서비스로 이어지는 구상을 공개했다.",
+          "note": "정부 선정표에는 주관사 외 16곳이 실렸다. 10월 12일 KT의 명단에서도 같은 17곳을 확인했다. 교육·부동산 등의 예시는 공개된 이용 시나리오다.",
+          "members": [
+            {
+              "name": "KT",
+              "role": "주관. 앱·웹·지니TV를 연계하고 토큰팩토리에서 여러 AI 모델을 운영. 자체 모델 믿:음 활용."
+            },
+            {
+              "name": "다음",
+              "role": "포털 검색 접점과 검색 결과를 최신 정보 탐색·추천에 연계."
+            },
+            {
+              "name": "딥서치",
+              "role": "생활 서비스 협력 명단에 포함. 세부 담당은 확인하지 못했다."
+            },
+            {
+              "name": "래블업",
+              "role": "GPU 등 AI 인프라 운영 최적화."
+            },
+            {
+              "name": "리벨리온",
+              "role": "국산 AI 반도체(NPU) 기술 연계."
+            },
+            {
+              "name": "매스프레소",
+              "role": "KT가 교육 시나리오에서 콴다 학습 콘텐츠 추천을 예로 들었다."
+            },
+            {
+              "name": "모티프테크놀로지스",
+              "role": "국산 AI 모델 Motif 활용."
+            },
+            {
+              "name": "무신사",
+              "role": "정부 발표에서 쇼핑 플랫폼에 AI 진입점을 두는 구상에 포함."
+            },
+            {
+              "name": "베슬에이아이코리아(베슬AI)",
+              "role": "GPU 등 AI 인프라 운영 최적화."
+            },
+            {
+              "name": "비씨카드",
+              "role": "생활 서비스 협력 명단에 포함. 세부 담당은 확인하지 못했다."
+            },
+            {
+              "name": "솔트룩스",
+              "role": "국산 AI 모델 LUXIA를 플랫폼에서 함께 운영하는 구상."
+            },
+            {
+              "name": "액션파워",
+              "role": "참여 명단에 포함. 세부 담당은 확인하지 못했다."
+            },
+            {
+              "name": "업스테이지",
+              "role": "국산 AI 모델 Solar 활용."
+            },
+            {
+              "name": "NC AI",
+              "role": "국산 AI 모델 VARCO를 플랫폼에서 함께 운영하는 구상."
+            },
+            {
+              "name": "직방",
+              "role": "KT가 부동산 시나리오에서 매물 정보 검색·비교를 예로 들었다."
+            },
+            {
+              "name": "커넥트웨이브",
+              "role": "정부 발표에서 가격비교 서비스 다나와를 AI 진입점으로 연계하는 구상에 포함."
+            },
+            {
+              "name": "한국교육방송공사(EBS)",
+              "role": "KT가 교육 시나리오에서 EBS 학습 콘텐츠 추천을 예로 들었다."
+            }
+          ],
+          "sources": [
+            "provider-result-release",
+            "provider-selection",
+            "kt-blueprint",
+            "kt-kickoff",
+            "kt-connect-summit",
+            "brand-details"
+          ]
         }
       ]
     },
@@ -1107,7 +1396,7 @@ window.MODU_HISTORY = {
       "title": "KT컨소시엄, ‘모두의 AI Connect Summit 2026’ 개최",
       "publisher": "KT",
       "url": "https://ax.kt.com/insights/kt-ai-connect-summit-2026",
-      "locator": "2026년 10월 12일. 17개 참여사, 준비 중인 서비스 점검과 정식 출시 계획 공유를 설명하는 본문."
+      "locator": "2026년 10월 12일. KT를 포함한 17곳의 전체 명단, 서비스 점검, 공동 플랫폼·인프라 지원 계획."
     },
     {
       "id": "msit-beta-brand-contest",
@@ -1191,7 +1480,7 @@ window.MODU_HISTORY = {
       "title": "‘모두의 AI’ 프로젝트 사업자 선정 결과 발표",
       "publisher": "과학기술정보통신부",
       "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775850",
-      "locator": "8월 28일 첨부 보도자료 첫 쪽의 선정 명단(가나다순), 평가 방식과 점수·순위 비공개 각주. 이어지는 사업자별 서비스 개발 계획."
+      "locator": "8월 28일 첨부 보도자료 첫 쪽의 선정 명단(가나다순), 평가 방식과 점수·순위 비공개 각주. 이어지는 사업자별 서비스 개발 계획. 첨부 ODT의 팀별 ‘주관기관·참여기관·활용 모델’ 표 세 개."
     },
     {
       "id": "provider-est-proposal",
@@ -1213,6 +1502,83 @@ window.MODU_HISTORY = {
       "publisher": "조선비즈 · 김경만 인공지능정책실장 발언 현장 취재",
       "url": "https://biz.chosun.com/it-science/ict/2026/09/04/WAWTU6PAXBHOXCRXDOWHZCSGQY/?outputType=amp",
       "locator": "마지막 소제목의 김경만 실장 발언. 선정 세 팀 사이와 미선정 사업자와의 점수 차를 정성적으로 설명했다. 개별 숫자나 감점 사유는 제시하지 않았다."
+    },
+    {
+      "id": "skt-roster",
+      "title": "SKT, 전 국민 AI 비서 만든다",
+      "publisher": "SK텔레콤",
+      "url": "https://news.sktelecom.com/230042",
+      "locator": "8월 28일. 명단 각주와 컨소시엄 20곳·별도 업무협약 11곳 설명."
+    },
+    {
+      "id": "skt-roles",
+      "title": "SKT ‘모두의 AI’ 컨소시엄 출범식 현장",
+      "publisher": "SK텔레콤",
+      "url": "https://news.sktelecom.com/230487",
+      "locator": "9월 10일. ‘8개 분야에서 그리는 생활 속 AI’의 ①~⑧과 마지막 SK텔레콤 총괄 설명."
+    },
+    {
+      "id": "kakao-roles",
+      "title": "카카오, LG유플러스·LG AI연구원 등 14개 참여사와 컨소시엄 구성",
+      "publisher": "카카오",
+      "url": "https://www.kakaocorp.com/page/detail/12112",
+      "locator": "8월 19일. LG 계열사와 카카오엔터프라이즈 분담, 의료·돌봄·금융·세무·고용·교육·데이터·반도체 역할 설명."
+    },
+    {
+      "id": "kakao-roster",
+      "title": "카카오, LG유플러스 등 14개사와 ‘모두의AI’ 서비스 구현",
+      "publisher": "카카오",
+      "url": "https://www.kakaocorp.com/page/detail/12123",
+      "locator": "8월 28일. 주관사·참여 기관, 카카오톡·전화 접점, 카나나·K-엑사원 활용 계획."
+    },
+    {
+      "id": "lgu-operations",
+      "title": "LG유플러스 AI 토큰 최적화 스터디",
+      "publisher": "LG유플러스 · LG 뉴스룸",
+      "url": "https://www.lg.co.kr/media/release/30784",
+      "locator": "11월 16일. 카카오와 추진하는 ‘모두의 AI’에서 모델 운영을 전담한다고 밝힌 문단."
+    },
+    {
+      "id": "kt-blueprint",
+      "title": "KT, ‘모두의 AI’ 청사진 공개",
+      "publisher": "KT",
+      "url": "https://ax.kt.com/insights/kt-ai-ai-3",
+      "locator": "8월 27일. 직방·EBS·콴다 시나리오, 다음 검색, 국산 모델·반도체·인프라 활용 구상."
+    },
+    {
+      "id": "kt-kickoff",
+      "title": "KT, 컨소시엄과 모두의 AI 프로젝트 ‘이음’ 추진 본격화",
+      "publisher": "KT",
+      "url": "https://ax.kt.com/insights/ai-kt-ai",
+      "locator": "9월 4일. 토큰팩토리에 연계하는 AI 모델, NPU, 운영 최적화 기술."
+    },
+    {
+      "id": "foundation-five-teams",
+      "title": "독자 AI 파운데이션 모델 프로젝트 발표평가 결과, 5개 정예팀 선정",
+      "publisher": "과학기술정보통신부",
+      "url": "https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&nttSeqNo=1152&sCode=eng",
+      "locator": "정예팀 다섯 곳 선정 결과, Naver Cloud Team의 주관사·참여기관과 개발 목표."
+    },
+    {
+      "id": "foundation-first-round",
+      "title": "독자 AI 파운데이션 모델 프로젝트 1차 단계 평가 결과",
+      "publisher": "과학기술정보통신부",
+      "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156740468",
+      "locator": "2026년 1월 15일. 종합 평가 상위 네 팀, 독자성 판단, 영상·음성 인코더의 가중치를 다룬 질의응답."
+    },
+    {
+      "id": "foundation-additional-round",
+      "title": "독자 AI 파운데이션 모델 추가 발표",
+      "publisher": "과학기술정보통신부",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=156745273",
+      "locator": "2월 20일. 추가 공모 접수 두 팀의 이름과 모티프테크놀로지스 선정."
+    },
+    {
+      "id": "naver-service-nonentry",
+      "title": "‘모두의 AI’ 공모 마감 당시 네이버클라우드 불참",
+      "publisher": "ZDNet Korea · 네이버클라우드 관계자 직접 취재",
+      "url": "https://zdnet.co.kr/view/?no=20260818174532",
+      "locator": "8월 18일. 네이버클라우드 관계자가 내부 검토 후 기존 사업에 집중하기로 했다고 설명한 문단."
     }
   ]
 };
