@@ -54,7 +54,7 @@
     .applicants caption{text-align:left;font:700 1.45rem/1.45 var(--serif);margin-bottom:12px}
     .applicants th,.applicants td{padding:10px 8px;vertical-align:top;text-align:start;border-bottom:1px solid var(--line)}
     .applicants thead th{background:var(--pale);font-weight:650;white-space:nowrap}
-    @media(min-width:601px){.applicants tbody th{width:19%}.applicants td:last-child{width:41%}}
+    @media(min-width:601px){.applicants tbody th{width:19%}.applicants td:last-child{width:41%}.service-comparison td:last-child{width:52%}}
     .applicants .field-label{display:none}
     @media(max-width:600px){
       .applicants,.applicants tbody{display:block}
@@ -154,10 +154,9 @@
       }
       return list;
     }
-    function applicantTable(applicants) {
-      const columns = {name:'신청 사업자',entry:'신청 형태',stage:'도달 단계',proposal:'당시 제안'};
-      const table = el('table','applicants');
-      table.createCaption().textContent = '신청 사업자별 진행 결과';
+    function comparisonTable(records, caption, columns, className = 'applicants') {
+      const table = el('table',className);
+      table.createCaption().textContent = caption;
       const header = table.createTHead().insertRow();
       for (const label of Object.values(columns)) {
         const th = el('th','',label);
@@ -165,15 +164,15 @@
         header.append(th);
       }
       const body = table.createTBody();
-      for (const applicant of applicants) {
+      for (const record of records) {
         const row = body.insertRow();
-        const name = el('th','',applicant.name);
+        const name = el('th','',record.name);
         name.scope = 'row';
         row.append(name);
-        for (const key of ['entry','stage','proposal']) {
+        for (const key of Object.keys(columns).slice(1)) {
           const label = el('span','field-label',columns[key]);
           label.setAttribute('aria-hidden','true');
-          row.insertCell().append(label,el('span','',applicant[key]));
+          row.insertCell().append(label,el('span','',record[key]));
         }
       }
       return table;
@@ -208,7 +207,7 @@
         ['한국 · 공약에서 국정과제로', [byId.get('korea-pledge-april-2025'), byId.get('korea-agenda-september-2025')]],
         ['누가 어떻게 선정됐나?', [byId.get('korea-selection-august-2026'), byId.get('korea-naver-foundation-2026')]],
         ['해외 비교 · 핀란드의 시민 교육', [byId.get('helsinki-elements-2018')]],
-        ['현재 진행 · 발표와 일정', [currentRecord, ...announcedDates]]
+        ['출시 발표 · 이용 경로와 기능', [...announcedDates, currentRecord]]
       ];
       for (const [label, items] of readingPaths) {
         const available = items.filter(Boolean);
@@ -247,6 +246,7 @@
         const filtered = events.filter(v =>
           (selected==='all' || v.track===selected) &&
           [v.date,v.dateLabel,v.title,v.summary,...strings(v.actors),...(v.applicants ?? []).map(a => a.name),
+            ...(v.services ?? []).flatMap(service => [service.name,service.channel,service.feature]),
             ...(v.teams ?? []).flatMap(team => [team.service,...team.members.map(member => member.name)])].join(' ').toLowerCase().includes(q)
         );
         journey.setEvents(filtered, journeySelection);
@@ -310,10 +310,17 @@
       view.insertBefore(meta(event),view.querySelector('h1'));
       view.append(el('p','lead',event.summary));
       if (event.teams?.length) view.append(teamLinks(event.teams));
+      if (event.services?.length) {
+        const columns = {name:'서비스',channel:'어디서 쓰나',feature:'무엇을 할 수 있나'};
+        view.append(comparisonTable(event.services,'12월 2일 발표에서 소개한 세 서비스',columns,'applicants service-comparison'));
+      }
       const context = el('div','body-text');
       for (const paragraph of strings(event.context).flatMap(t=>t.split(/\n\s*\n/))) context.append(el('p','',paragraph));
       view.append(context);
-      if (event.applicants?.length) view.append(applicantTable(event.applicants));
+      if (event.applicants?.length) {
+        const columns = {name:'신청 사업자',entry:'신청 형태',stage:'도달 단계',proposal:'당시 제안'};
+        view.append(comparisonTable(event.applicants,'신청 사업자별 진행 결과',columns));
+      }
       const facts = el('dl','details');
       for (const [label,value] of [['인물·기관',strings(event.actors).join(', ')],['기록 상태',event.status==='planned'?'예정':'확인된 사건'],['자료 확인일',event.checked]]) {
         if(value) facts.append(el('dt','',label),el('dd','',value));
