@@ -359,7 +359,7 @@ window.MODU_HISTORY = {
       "status": "recorded",
       "title": "대국민 AI 서비스를 제공할 사업자를 모집하다",
       "summary": "과기정통부와 정보통신산업진흥원이 ‘전 국민 AI 서비스 보편적 활용 지원’ 사업을 공고하고 신청을 받기 시작했다.",
-      "context": "공고는 국내 AI 모델을 활용해 국민이 쉽게 쓸 수 있는 서비스를 제공한다는 사업 목적을 제시했다. 이날 열린 접수 창구는 사업 제안을 낼 기관을 위한 것이었다.",
+      "context": "공고는 국내 AI 모델을 활용해 국민이 쉽게 쓸 수 있는 서비스를 제공한다는 사업 목적을 제시했다. 이날 열린 접수 창구는 사업 제안을 낼 기관을 위한 것이었다. 7월 29일 수정 공고에서 접수 마감일을 8월 18일로 연장하고, 안내서에 서면·발표평가의 배점과 통과 기준을 제시했다.",
       "actors": [
         "과학기술정보통신부",
         "정보통신산업진흥원"
@@ -367,10 +367,12 @@ window.MODU_HISTORY = {
       "related": [
         "korea-policy-march-2026",
         "korea-selection-august-2026",
-        "korea-compute-july-2026"
+        "korea-compute-july-2026",
+        "korea-applicants-august-2026"
       ],
       "sources": [
-        "nipa-call"
+        "nipa-call",
+        "nipa-call-revised"
       ],
       "checked": "2026-12-03"
     },
@@ -421,14 +423,98 @@ window.MODU_HISTORY = {
       "checked": "2026-12-03"
     },
     {
+      "id": "korea-applicants-august-2026",
+      "date": "2026-08-18",
+      "dateLabel": "2026년 8월 18일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "대국민 AI 서비스에 여섯 제안이 들어오다",
+      "summary": "SK텔레콤·이스트소프트·카카오·KT는 다른 기관과 팀을 꾸렸다. 엠케이디와 제논은 각각 단독으로 신청했다.",
+      "context": "‘6개’는 과기정통부에 접수된 제안의 수다. 접수표에서 ‘주관기관’은 제안을 대표해 낸 곳이고, ‘참여기관’은 같은 팀으로 이름을 올린 곳이다. 예를 들어 메가존과 폴라리스오피스는 이스트소프트 팀에, LG유플러스는 카카오 팀에, 업스테이지는 KT 팀에 들어갔다.\n\n7월 29일 수정 공고로 마감이 8월 11일에서 18일 오후 5시로 연장됐다. 18일 접수 결과에는 여섯 주관기관이 모두 실렸다.",
+      "actors": [
+        "SK텔레콤",
+        "엠케이디",
+        "이스트소프트",
+        "제논",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-call-july-2026",
+        "korea-screening-august-2026",
+        "korea-selection-august-2026"
+      ],
+      "sources": [
+        "provider-applications",
+        "nipa-call-revised"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-screening-august-2026",
+      "date": "2026-08-21",
+      "dateLabel": "2026년 8월 21일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "서면평가를 거쳐 다섯 사업자가 발표 기회를 얻다",
+      "summary": "아이뉴스24는 8월 21일 다섯 사업자에게 서면 통과 결과가 통보됐고, 엠케이디는 이 단계에서 탈락했다고 24일 보도했다.",
+      "context": "공모안내서는 먼저 신청 자격과 제출 서류를 확인한 뒤 서면평가에서 기술 계획을 심사하도록 했다. AI 모델·서비스 경쟁력 40점, GPU 활용·인프라 운영 계획 30점, 서비스 개발 계획 30점이다. 합계 60점 이상이면 발표평가로 넘어간다.\n\n8월 27일 발표 현장에서 확인된 다섯 곳은 SK텔레콤·이스트소프트·제논·카카오·KT였다. 엠케이디의 실제 점수와 평가위원이 지적한 세부 항목은 확인하지 못했다.",
+      "actors": [
+        "SK텔레콤",
+        "엠케이디",
+        "이스트소프트",
+        "제논",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-applicants-august-2026",
+        "korea-presentations-august-2026",
+        "korea-selection-august-2026"
+      ],
+      "sources": [
+        "nipa-call-revised",
+        "provider-written-report",
+        "provider-presentation-report"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "korea-presentations-august-2026",
+      "date": "2026-08-27",
+      "dateLabel": "2026년 8월 27일",
+      "track": "korea",
+      "status": "recorded",
+      "title": "다섯 사업자가 시제품과 서비스 계획을 설명하다",
+      "summary": "정보통신산업진흥원에서 SK텔레콤·이스트소프트·카카오·KT 컨소시엄과 단독 신청한 제논이 발표평가에 참여했다.",
+      "context": "공모안내서는 5분 안팎의 시제품 영상을 요구했다. 발표평가 배점은 이용 편의와 이용자 확보·유지 전략 50점, 서비스 품질·안전성 30점, AI 생태계 기여 20점이었다. 기업 자체 투자·매칭 규모에 따라 최대 3점을 더할 수 있었다.\n\n사업자가 이용자에게 어떤 경로로 서비스를 제공하고 계속 쓰게 할지에 가장 큰 배점이 걸렸다. 선정 기준은 발표평가 60점 이상인 제안 중 높은 점수 순으로 2~3개를 고르는 것이었다. 어느 팀이 어느 항목에서 앞섰는지는 결과 발표에 나오지 않았다.",
+      "actors": [
+        "SK텔레콤",
+        "이스트소프트",
+        "제논",
+        "카카오",
+        "KT"
+      ],
+      "related": [
+        "korea-screening-august-2026",
+        "korea-selection-august-2026"
+      ],
+      "sources": [
+        "nipa-call-revised",
+        "provider-presentation-report",
+        "provider-result-release"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
       "id": "korea-selection-august-2026",
       "date": "2026-08-28",
       "dateLabel": "2026년 8월 28일",
       "track": "korea",
       "status": "recorded",
-      "title": "대국민 서비스를 수행할 세 컨소시엄이 선정되다",
-      "summary": "과기정통부는 공모에 참여한 여섯 컨소시엄의 서류와 발표를 평가해 SK텔레콤·카카오·KT가 각각 이끄는 세 팀을 선정했다.",
-      "context": "세 팀은 누구에게 어떤 채널로 AI를 제공할지 제안했다. 정부는 선정 결과를 발표하면서 협약 체결과 베타 서비스를 거쳐 연내에 정식 출시한다는 계획도 밝혔다.",
+      "title": "여섯 제안 중 SK텔레콤·카카오·KT가 선정되다",
+      "summary": "서면평가를 거친 다섯 사업자 중 세 팀이 최종 선정됐다. 엠케이디는 서면 단계에서, 이스트소프트와 제논은 발표평가 뒤에 미선정됐다.",
+      "context": "왜 이 세 팀을 골랐을까? 과기정통부는 국민이 평소 쓰는 여러 경로로 AI를 만날 수 있다는 점, 복잡한 공공서비스 신청을 돕는 AI, 스타트업과 함께 분야별 서비스를 개발하는 계획을 높이 평가했다고 설명했다. 아래 표에는 접수 당시 각 팀이 제안한 내용과 도달한 단계를 담았다.\n\n왜 다른 세 곳이 떨어졌을까? 서면평가와 발표평가에는 각각 통과 기준이 있었고, 최종 선정은 발표평가 기준을 충족한 제안 중 고득점 순으로 이뤄졌다. 과기정통부는 참여 기업의 요청으로 점수와 순위를 공개하지 않았다고 밝혔다. 9월 4일 김경만 인공지능정책실장은 선정된 세 팀 사이의 점수 차는 작았고 미선정 쪽과는 격차가 있었다고 설명했다. 이 자료로는 개별 회사의 감점 항목이나 결정적인 탈락 사유까지 알 수 없다.",
       "actors": [
         "과학기술정보통신부",
         "SK텔레콤",
@@ -436,15 +522,63 @@ window.MODU_HISTORY = {
         "KT"
       ],
       "related": [
-        "korea-call-july-2026",
-        "korea-brand-december-2026",
-        "korea-kickoff-september-2026"
+        "korea-applicants-august-2026",
+        "korea-screening-august-2026",
+        "korea-presentations-august-2026",
+        "korea-kickoff-september-2026",
+        "korea-brand-december-2026"
       ],
       "sources": [
+        "provider-result-release",
         "provider-selection",
+        "provider-applications",
+        "nipa-call-revised",
+        "provider-written-report",
+        "provider-presentation-report",
+        "provider-est-proposal",
+        "provider-genon-proposal",
+        "provider-score-briefing",
         "agenda-progress-q3"
       ],
-      "checked": "2026-12-03"
+      "checked": "2026-12-03",
+      "applicants": [
+        {
+          "name": "SK텔레콤",
+          "entry": "컨소시엄",
+          "stage": "최종 선정",
+          "proposal": "앱·웹 외에 전화와 문자로도 요청을 받아 일을 처리하는 AI를 제안했다."
+        },
+        {
+          "name": "엠케이디(MKD)",
+          "entry": "단독",
+          "stage": "서면평가에서 미선정",
+          "proposal": "접수 사실은 확인했다. 이 공모에 제출한 서비스의 이름과 세부 내용은 확인하지 못했다."
+        },
+        {
+          "name": "이스트소프트",
+          "entry": "컨소시엄",
+          "stage": "발표평가 후 미선정",
+          "proposal": "설치형 AI 비서 ‘알비서’(가칭)로 공공 서비스 이용과 문서 작업을 돕겠다고 밝혔다."
+        },
+        {
+          "name": "제논",
+          "entry": "단독",
+          "stage": "발표평가 후 미선정",
+          "proposal": "‘모두의 제나’에서 보조금·복지 혜택을 찾아주고 서류 준비와 신청까지 돕겠다고 밝혔다."
+        },
+        {
+          "name": "카카오",
+          "entry": "컨소시엄",
+          "stage": "최종 선정",
+          "proposal": "카카오톡 안에서 챗봇과 일을 처리하는 AI를 함께 쓰고, 외부 개발자가 서비스를 연결하도록 제안했다."
+        },
+        {
+          "name": "KT",
+          "entry": "컨소시엄",
+          "stage": "최종 선정",
+          "proposal": "다음과 IPTV에서 AI를 만나고, 한 대화에서 교육·부동산 등 생활 정보를 비교해 서비스를 이용하는 방안을 제안했다."
+        }
+      ]
     },
     {
       "id": "korea-kickoff-september-2026",
@@ -1023,6 +1157,62 @@ window.MODU_HISTORY = {
       "publisher": "정부업무평가포털",
       "url": "https://www.evaluation.go.kr/web/page.do?menu_id=181",
       "locator": "21번 '세계에서 AI를 가장 잘 쓰는 나라 구현' 2026년 3분기 추진실적. 성장사다리 출범(8.3)과 프로젝트 사업자 선정(8.28)·착수(9.4)를 각각 기재했다."
+    },
+    {
+      "id": "nipa-call-revised",
+      "title": "전 국민 AI 서비스 보편적 활용 지원(모두의 AI) 사업 수정 공고",
+      "publisher": "과학기술정보통신부·정보통신산업진흥원",
+      "url": "https://www.nipa.kr/home/2-2/16883",
+      "locator": "7월 29일 공고 제2026-0849호 ‘수정사항’. 붙임1 수정 공모안내서 PDF 9쪽의 시제품 영상 요건, 27~31쪽의 사전검토·서면·발표평가 절차와 배점·통과 기준·기업 매칭 가점."
+    },
+    {
+      "id": "provider-applications",
+      "title": "‘모두의 AI’ 사업 참여 사업자 공모 접수 결과",
+      "publisher": "과학기술정보통신부",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774764",
+      "locator": "8월 18일 수정 첨부 1쪽 표의 주관기관·참여기관 열. 여섯 제안 중 엠케이디와 제논의 참여기관 칸에는 ‘-’가 적혀 있다."
+    },
+    {
+      "id": "provider-written-report",
+      "title": "‘모두의 AI’ 5개사 서류평가 통과",
+      "publisher": "아이뉴스24 · 8월 24일 취재 보도",
+      "url": "https://www.inews24.com/view/1997771",
+      "locator": "본문의 8월 21일 결과 통보, 통과 사업자 다섯 곳과 엠케이디 미통과 대목. 단계별 사업자 명단의 언론 취재 근거."
+    },
+    {
+      "id": "provider-presentation-report",
+      "title": "‘모두의 AI’ 발표평가 종료 · 발표 현장",
+      "publisher": "아이뉴스24 · 8월 27일 현장 취재",
+      "url": "https://www.inews24.com/view/1999089",
+      "locator": "가락동 정보통신산업진흥원 현장 기사 첫 세 문단. 실제 발표한 네 컨소시엄과 단독 참여자 제논의 이름, 발표 뒤 질의응답."
+    },
+    {
+      "id": "provider-result-release",
+      "title": "‘모두의 AI’ 프로젝트 사업자 선정 결과 발표",
+      "publisher": "과학기술정보통신부",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775850",
+      "locator": "8월 28일 첨부 보도자료 첫 쪽의 선정 명단(가나다순), 평가 방식과 점수·순위 비공개 각주. 이어지는 사업자별 서비스 개발 계획."
+    },
+    {
+      "id": "provider-est-proposal",
+      "title": "대국민 AI 비서 ‘알비서’로 모두의 AI 도전",
+      "publisher": "이스트소프트 · 제안사 발표",
+      "url": "https://estsoft.ai/all/이스트소프트-대국민-ai-비서-‘알비서’로-모두의-ai-도전…-컨소시엄에-각-분야-전문성-결집",
+      "locator": "8월 20일 ‘알비서(가칭)’와 참여사별 역할을 설명한 본문. 회사가 공개한 제안의 내용."
+    },
+    {
+      "id": "provider-genon-proposal",
+      "title": "‘제나(GenA)’ 기반 대국민 AI 서비스로 확장",
+      "publisher": "제논 · 제안사 발표",
+      "url": "https://www.genon.ai/company/news/260820",
+      "locator": "8월 20일 ‘모두의 제나’와 공공 AI 에이전트 설명 문단. 보조금·복지·주거·고용 혜택 탐색 및 신청 지원을 제안했다."
+    },
+    {
+      "id": "provider-score-briefing",
+      "title": "정부가 9월 4일 간담회에서 설명한 선정 점수의 공개 범위",
+      "publisher": "조선비즈 · 김경만 인공지능정책실장 발언 현장 취재",
+      "url": "https://biz.chosun.com/it-science/ict/2026/09/04/WAWTU6PAXBHOXCRXDOWHZCSGQY/?outputType=amp",
+      "locator": "마지막 소제목의 김경만 실장 발언. 선정 세 팀 사이와 미선정 사업자와의 점수 차를 정성적으로 설명했다. 개별 숫자나 감점 사유는 제시하지 않았다."
     }
   ]
 };

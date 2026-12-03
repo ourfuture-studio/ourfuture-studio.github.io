@@ -50,6 +50,22 @@
     .body-text{font-size:1.125rem;line-height:1.88;margin-top:24px}.body-text p+p{margin-top:16px}
     .details{border-block:1px solid var(--line);padding:16px 0;margin:24px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
     .details dd{color:var(--ink)}.section{margin-top:32px}.section h2,.reading .subtitle{margin-bottom:16px}
+    .applicants{width:100%;margin-top:32px;border-collapse:collapse;font-size:.96rem;text-align:left}
+    .applicants caption{text-align:left;font:700 1.45rem/1.45 var(--serif);margin-bottom:12px}
+    .applicants th,.applicants td{padding:10px 8px;vertical-align:top;text-align:start;border-bottom:1px solid var(--line)}
+    .applicants thead th{background:var(--pale);font-weight:650;white-space:nowrap}
+    @media(min-width:601px){.applicants tbody th{width:19%}.applicants td:last-child{width:41%}}
+    .applicants .field-label{display:none}
+    @media(max-width:600px){
+      .applicants,.applicants tbody{display:block}
+      .applicants caption{display:block}
+      .applicants thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .applicants tbody tr{display:block;border-top:1px solid var(--line);padding:8px 0 12px}
+      .applicants tbody th,.applicants tbody td{width:100%;border:0;padding:4px 0}
+      .applicants tbody th{display:block;font-size:1.09rem}
+      .applicants tbody td{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}
+      .applicants .field-label{display:block;color:var(--muted);font-size:.88rem}
+    }
     .refs,.related{border-top:1px solid var(--line)}.refs li,.related li{padding:12px 0;border-bottom:1px solid var(--line)}.refs a,.related a{font-weight:650}
     .locator{display:block;margin-top:4px}.foot{border-top:1px solid var(--line);padding:18px 0}.foot a{font-weight:650}
     @media(max-width:720px){.wrap{width:calc(100% - 40px)}main{padding:24px 0 48px}
@@ -128,6 +144,30 @@
       }
       return list;
     }
+    function applicantTable(applicants) {
+      const columns = {name:'신청 사업자',entry:'신청 형태',stage:'도달 단계',proposal:'당시 제안'};
+      const table = el('table','applicants');
+      table.createCaption().textContent = '신청 사업자별 진행 결과';
+      const header = table.createTHead().insertRow();
+      for (const label of Object.values(columns)) {
+        const th = el('th','',label);
+        th.scope = 'col';
+        header.append(th);
+      }
+      const body = table.createTBody();
+      for (const applicant of applicants) {
+        const row = body.insertRow();
+        const name = el('th','',applicant.name);
+        name.scope = 'row';
+        row.append(name);
+        for (const key of ['entry','stage','proposal']) {
+          const label = el('span','field-label',columns[key]);
+          label.setAttribute('aria-hidden','true');
+          row.insertCell().append(label,el('span','',applicant[key]));
+        }
+      }
+      return table;
+    }
     function home() {
       const view = el('div');
       const introduction = el('header','journey-intro');
@@ -146,6 +186,7 @@
       const announcedDates = domestic.filter(event => event.status === 'planned');
       const readingPaths = [
         ['한국 · 공약에서 국정과제로', [byId.get('korea-pledge-april-2025'), byId.get('korea-agenda-september-2025')]],
+        ['누가 어떻게 선정됐나?', [byId.get('korea-selection-august-2026'), byId.get('korea-applicants-august-2026')]],
         ['해외 비교 · 핀란드의 시민 교육', [byId.get('helsinki-elements-2018')]],
         ['현재 진행 · 발표와 일정', [currentRecord, ...announcedDates]]
       ];
@@ -183,7 +224,7 @@
         const q = query.trim().toLowerCase();
         const filtered = events.filter(v =>
           (selected==='all' || v.track===selected) &&
-          [v.date,v.dateLabel,v.title,v.summary,...strings(v.actors)].join(' ').toLowerCase().includes(q)
+          [v.date,v.dateLabel,v.title,v.summary,...strings(v.actors),...(v.applicants ?? []).map(a => a.name)].join(' ').toLowerCase().includes(q)
         );
         journey.setEvents(filtered, journeySelection);
         timeline.replaceChildren();
@@ -231,6 +272,7 @@
       const context = el('div','body-text');
       for (const paragraph of strings(event.context).flatMap(t=>t.split(/\n\s*\n/))) context.append(el('p','',paragraph));
       view.append(context);
+      if (event.applicants?.length) view.append(applicantTable(event.applicants));
       const facts = el('dl','details');
       for (const [label,value] of [['인물·기관',strings(event.actors).join(', ')],['기록 상태',event.status==='planned'?'예정':'확인된 사건'],['자료 확인일',event.checked]]) {
         if(value) facts.append(el('dt','',label),el('dd','',value));
