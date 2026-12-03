@@ -401,8 +401,9 @@ main, section, article, aside, div { min-width: 0; }
   .hero h1 { font-size: clamp(28px, 8.2vw, 48px); line-height: 1.32; letter-spacing: -.06em; }
   .hero-bottom { margin-top: 26px; gap: 24px; }
   .hero-lead { font-size: 15px; line-height: 1.9; }
-  .hero-actions { width: 100%; display: flex; gap: 10px; }
+  .hero-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; }
   .cta { min-width: 0; flex: 1; padding: 12px 12px; min-height: 49px; gap: 8px; font-size: 13px; }
+  .cta-history { flex-basis: 100%; }
   .cta .arrow { font-size: 18px; }
   .cta svg { width: 16px; height: 16px; }
   .catalog { padding-top: 25px; padding-bottom: 42px; }
@@ -517,7 +518,7 @@ main, section, article, aside, div { min-width: 0; }
  <section class="hero wrap" aria-labelledby="hero-title">
   <p class="eyebrow">LEARN WITH QUESTIONS <span aria-hidden="true">/</span> 01</p>
   <h1 id="hero-title">이론·문제풀이·실습을<br>한곳에서<span class="point">.</span></h1>
-  <div class="hero-bottom"><p class="hero-lead">SQL 한 줄부터 분석 모델까지,<br>헷갈린 지점을 이론과 실험으로 확인하세요.</p><div class="hero-actions"><a class="cta primary" href="sql/practice.html">SQLD 문제 풀기 <span aria-hidden="true">↗</span></a><a class="cta" href="bigdata/practice.html">빅분기 문제 풀기 <span aria-hidden="true">↗</span></a></div></div>
+  <div class="hero-bottom"><p class="hero-lead">SQL 한 줄부터 분석 모델까지,<br>헷갈린 지점을 이론과 실험으로 확인하세요.</p><div class="hero-actions"><a class="cta primary" href="sql/practice.html">SQLD 문제 풀기 <span aria-hidden="true">↗</span></a><a class="cta" href="bigdata/practice.html">빅분기 문제 풀기 <span aria-hidden="true">↗</span></a><a class="cta cta-history" href="modu-ai-history/">모두의 AI 역사관 <span aria-hidden="true">↗</span></a></div></div>
  </section>
  <section class="catalog wrap" id="practice" aria-labelledby="catalog-title">
   <div class="section-head"><p class="section-label">01 <span aria-hidden="true">/</span> CERTIFICATION</p><h2 id="catalog-title">오늘의 공부를 고르세요<span class="point">.</span></h2><p>문제를 먼저 풀어도, 이론부터 읽어도 괜찮습니다.</p></div>
