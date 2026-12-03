@@ -129,6 +129,54 @@ window.MODU_HISTORY = {
       "checked": "2026-12-03"
     },
     {
+      "id": "germany-ki-campus-2020",
+      "date": "2020-07-30",
+      "dateLabel": "2020년 7월 30일",
+      "track": "world",
+      "status": "recorded",
+      "title": "독일 KI-Campus, 무료 AI 학습 사이트를 공개하다",
+      "summary": "독일 연방정부 지원으로 운영된 KI-Campus가 학생·직장인과 일반 학습자에게 무료 온라인 베타를 열었다.",
+      "context": "2020년 7월에 공개한 것은 첫 학습 콘텐츠다. 운영진은 자체 제작 강좌 외에 다른 플랫폼의 독일어·영어 콘텐츠를 골라 소개하고, 학습자 의견을 반영해 과정을 늘리겠다고 밝혔다. 1차 사업 종료보고서에도 7월 공개 기록이 있다. 핀란드가 입문 과정 하나로 시작했다면, 독일은 여러 강좌를 모으는 학습 사이트를 먼저 공개했다.",
+      "actors": [
+        "KI-Campus",
+        "독일 연방교육연구부"
+      ],
+      "related": [
+        "helsinki-elements-2018",
+        "korea-growth-august-2026"
+      ],
+      "sources": [
+        "de-ki-campus-launch",
+        "de-ki-campus-report"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "singapore-oneservice-chatbot-2021",
+      "date": "2021-07-15",
+      "dateLabel": "2021년 7월 15일",
+      "track": "world",
+      "status": "recorded",
+      "title": "싱가포르, WhatsApp과 텔레그램에서 생활민원을 접수하다",
+      "summary": "OneService 챗봇 공개 베타에서 주민은 평소 쓰는 메신저로 생활민원을 제출할 수 있었다. 챗봇은 민원 내용을 분류해 담당 기관에 전달했다.",
+      "context": "주민이 문제를 글로 설명하면 챗봇이 날짜·장소 등 필요한 정보를 묻는다. 접수 자료의 텍스트·위치·이미지를 바탕으로 담당 부서에 연결하는 구조였다. 유형을 판단하기 어려우면 업무시간에 상담원 연결을 선택할 수 있었다. 2021년 발표가 설명한 기술은 민원 유형을 분류하는 AI였다.",
+      "actors": [
+        "싱가포르 지방서비스실(MSO)",
+        "스마트네이션·디지털정부그룹(SNDGG)",
+        "GovTech"
+      ],
+      "related": [
+        "brazil-guria-transactions-2026",
+        "japan-wako-line-ai-2026",
+        "korea-launch-december-2026"
+      ],
+      "sources": [
+        "sg-oneservice-launch",
+        "sg-oneservice-faq"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
       "id": "india-bhashini-2022",
       "date": "2022-07-04",
       "dateLabel": "2022년 7월 4일",
@@ -304,6 +352,29 @@ window.MODU_HISTORY = {
       "checked": "2026-12-03"
     },
     {
+      "id": "nyc-mycity-audit-2025",
+      "date": "2025-12-30",
+      "dateLabel": "2025년 12월 30일",
+      "track": "world",
+      "status": "recorded",
+      "title": "뉴욕시 감사에서 같은 민원 질문에도 답이 달라지다",
+      "summary": "뉴욕시 감사원은 MyCity 사업자 안내 챗봇에 사업장 쓰레기 배출 질문을 반복하자 첫 답변은 안내를 거절했고, 다음 답변은 상세한 정보를 제공했다고 기록했다.",
+      "context": "챗봇은 소상공인의 인허가 등 시 행정정보를 안내하려고 도입됐다. 감사원은 챗봇이 답을 낸 질문만 분모로 삼으면 응답하지 않은 질문이 빠진다고 지적했다. 운영부서가 보고한 정확도와 감사원의 재산정 수치가 달라진 이유 중 하나다. 감사에서는 응답의 일관성과 평가 방법을 확인했다.",
+      "actors": [
+        "뉴욕시 감사원",
+        "뉴욕시 기술혁신실(OTI)"
+      ],
+      "related": [
+        "uk-govuk-chat-2026",
+        "japan-wako-line-ai-2026"
+      ],
+      "sources": [
+        "nyc-mycity-mayor",
+        "nyc-mycity-audit"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
       "id": "korea-naver-foundation-2026",
       "date": "2026-01-15",
       "dateLabel": "2026년 1월 15일",
@@ -375,6 +446,77 @@ window.MODU_HISTORY = {
       ],
       "sources": [
         "korea-policy-march"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "uk-govuk-chat-2026",
+      "date": "2026-05-14",
+      "dateLabel": "2026년 5월 14일",
+      "track": "world",
+      "status": "recorded",
+      "title": "영국 정부 앱에 보육·연금 정보를 묻는 GOV.UK Chat이 정식 출시되다",
+      "summary": "영국 정부는 GOV.UK 앱에서 평소 쓰는 말로 보육 지원·견습 과정·주거·연금 정보를 물을 수 있게 했다. 공식 안내를 바탕으로 답하고 원문으로 연결한다.",
+      "context": "정부 디지털 서비스(GDS)는 3월 26일 앱에 먼저 소프트 론칭했다. 5월 14일 정식 출시 글에서 그 사이 이용자 7,800명 이상과 질문 15,000건 이상을 보고했다. 집계 대상은 정식 출시 전 앱 이용이며 신청 완료율은 제시하지 않았다. 정식 출시 당시 기능은 정부 정보를 찾고 이해하게 돕는 범위였으며, 개인의 수급 자격을 확정하거나 신청을 대신한다는 내용은 없었다.",
+      "actors": [
+        "영국 정부 디지털 서비스(GDS)",
+        "영국 과학혁신기술부(DSIT)"
+      ],
+      "related": [
+        "nyc-mycity-audit-2025",
+        "japan-wako-line-ai-2026",
+        "korea-launch-december-2026"
+      ],
+      "sources": [
+        "uk-chat-dsit",
+        "uk-chat-gds"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "brazil-guria-transactions-2026",
+      "date": "2026-05-25",
+      "dateLabel": "2026년 5월 25일",
+      "track": "world",
+      "status": "recorded",
+      "title": "브라질 히우그란지두술주, WhatsApp에서 차량세 조회와 결제 코드 발급을 연결하다",
+      "summary": "주정부의 생성형 AI 비서 GurIA에서 차량세 미납액을 조회하고, 납부에 쓸 Pix 결제 코드를 발급받을 수 있게 됐다.",
+      "context": "GurIA는 2025년 6월 5일 주정부 포털과 WhatsApp에서 주정부 서비스 안내로 시작했다. 2026년 5월 주정부 세무 당국은 이용자가 WhatsApp에서 차량세와 관련 비용을 조회해 항목별 Pix 결제 코드를 받을 수 있다고 공지했다. 주정부는 6월에도 신분증 신청 등 대화에서 시작하는 업무를 소개했다. 차량세 코드 발급과 실제 납부 성공은 다른 지표다.",
+      "actors": [
+        "히우그란지두술주 정부",
+        "주정부 세무 당국(Receita Estadual)"
+      ],
+      "related": [
+        "singapore-oneservice-chatbot-2021",
+        "uk-govuk-chat-2026",
+        "korea-launch-december-2026"
+      ],
+      "sources": [
+        "br-guria-launch",
+        "br-guria-pix",
+        "br-guria-id"
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "japan-wako-line-ai-2026",
+      "date": "2026-06-10",
+      "dateLabel": "2026년 6월 10일",
+      "track": "world",
+      "status": "recorded",
+      "title": "일본 와코시, 공식 LINE에 시청 AI 안내를 열다",
+      "summary": "와코시는 공식 LINE 계정에서 ‘AI에 묻기’를 선택해 시청 홈페이지의 정보를 바탕으로 답하는 생성형 AI 챗봇을 이용할 수 있다고 안내했다.",
+      "context": "시청 안내는 6월 4일 갱신됐고 사용 시작일은 6월 10일로 적혀 있다. 시는 주소·전화번호 같은 개인정보를 입력하지 말고 최종 판단은 공식 자료로 확인하라고 안내했다. 시가 명시한 이용 조건은 만 13세 미만 이용 불가, 만 18세 미만은 보호자 허락 필요다. 공개 안내에서 확인되는 범위는 질문 응답이다. 신청·결제 처리나 실제 이용량은 확인하지 못했다.",
+      "actors": [
+        "일본 사이타마현 와코시"
+      ],
+      "related": [
+        "singapore-oneservice-chatbot-2021",
+        "uk-govuk-chat-2026",
+        "korea-launch-december-2026"
+      ],
+      "sources": [
+        "jp-wako-line-guide"
       ],
       "checked": "2026-12-03"
     },
@@ -1168,7 +1310,11 @@ window.MODU_HISTORY = {
       ],
       "related": [
         "korea-brand-december-2026",
-        "korea-rail-agreement-december-2026"
+        "korea-rail-agreement-december-2026",
+        "uk-govuk-chat-2026",
+        "singapore-oneservice-chatbot-2021",
+        "brazil-guria-transactions-2026",
+        "japan-wako-line-ai-2026"
       ],
       "sources": [
         "brand-release",
@@ -1616,6 +1762,90 @@ window.MODU_HISTORY = {
       "publisher": "ZDNet Korea · 네이버클라우드 관계자 직접 취재",
       "url": "https://zdnet.co.kr/view/?no=20260818174532",
       "locator": "8월 18일. 네이버클라우드 관계자가 내부 검토 후 기존 사업에 집중하기로 했다고 설명한 문단."
+    },
+    {
+      "id": "de-ki-campus-launch",
+      "title": "KI-Campus: 디지털 학습 플랫폼 베타 공개",
+      "publisher": "KI-Campus 운영진",
+      "url": "https://ki-campus.org/press/betalaunch",
+      "locator": "2020년 7월 30일. 베타 공개, 독일 연방교육연구부 지원, 학생·직장인·평생학습자를 위한 무료 자료와 외부 강좌 소개."
+    },
+    {
+      "id": "de-ki-campus-report",
+      "title": "KI-Campus 1.0 종료보고서 2019–2022",
+      "publisher": "KI-Campus 운영진",
+      "url": "https://ki-campus.org/sites/default/files/2023-06/2023-06_KI-Campus_1.0_%20Abschlussbericht.pdf#page=6",
+      "locator": "PDF 6쪽. 2020년 7월 베타 공개와 초기에 무료로 제공한 학습 자료."
+    },
+    {
+      "id": "sg-oneservice-launch",
+      "title": "OneService 메신저 생활민원 챗봇 공개",
+      "publisher": "싱가포르 MSO·SNDGG",
+      "url": "https://www.mddi.gov.sg/newsroom/new-ai-powered-oneservice/",
+      "locator": "2021년 7월 15일. ‘Bringing more convenience to residents through AI’와 각주 1의 분류, 담당기관 전달, 상담원 연결."
+    },
+    {
+      "id": "sg-oneservice-faq",
+      "title": "OneService Chatbot 이용안내",
+      "publisher": "싱가포르 OneService",
+      "url": "https://www.oneservice.gov.sg/oschatbot-faqs/",
+      "locator": "생활민원 신고에 쓰는 WhatsApp·텔레그램 링크, 신고 범위와 이용 안내."
+    },
+    {
+      "id": "nyc-mycity-mayor",
+      "title": "뉴욕시 AI 실행계획과 MyCity 챗봇 시범 공개",
+      "publisher": "뉴욕시 시장실",
+      "url": "https://www.nyc.gov/mayors-office/news/2023/10/mayor-adams-releases-first-of-its-kind-plan-responsible-artificial-intelligence-use-nyc",
+      "locator": "2023년 10월 16일 발표. 사업자를 위한 MyCity AI 챗봇의 시범 서비스 부분."
+    },
+    {
+      "id": "nyc-mycity-audit",
+      "title": "뉴욕시 MyCity 시스템 감사 보고서",
+      "publisher": "뉴욕시 감사원",
+      "url": "https://comptroller.nyc.gov/reports/audit-report-on-the-new-york-city-office-of-technology-and-innovations-mycity-system/",
+      "locator": "2025년 12월 30일 IT25PAR20028. ‘MyCity Chatbot Provides Inaccurate Information and Inconsistent Responses’와 운영기관 답변에 대한 감사원의 검토."
+    },
+    {
+      "id": "uk-chat-dsit",
+      "title": "GOV.UK Chat 출시 발표",
+      "publisher": "영국 과학혁신기술부",
+      "url": "https://www.gov.uk/government/news/millions-to-get-faster-easier-access-to-government-support-with-new-ai-tool",
+      "locator": "2026년 5월 14일. GOV.UK 앱 정식 출시와 보육·주택·견습·연금 안내."
+    },
+    {
+      "id": "uk-chat-gds",
+      "title": "GOV.UK 앱에 Chat 정식 출시",
+      "publisher": "영국 정부 디지털 서비스",
+      "url": "https://gds.blog.gov.uk/2026/05/14/gov-uk-chat-launches/",
+      "locator": "‘Why we’re launching’의 3월 26일 소프트 론칭과 두 집계 수치, ‘What’s next’의 출시 당시 기능 범위."
+    },
+    {
+      "id": "br-guria-launch",
+      "title": "히우그란지두술주 포털 개편과 GurIA 출시",
+      "publisher": "히우그란지두술주 정부",
+      "url": "https://estado.rs.gov.br/governo-lanca-nova-fase-do-portal-rs-gov-br-com-foco-na-experiencia-do-cidadao-e-no-uso-de-inteligencia-artificial",
+      "locator": "2025년 6월 5일. GurIA의 포털·WhatsApp 안내 서비스 공개."
+    },
+    {
+      "id": "br-guria-pix",
+      "title": "GurIA의 차량세 조회 및 Pix 코드 발급",
+      "publisher": "히우그란지두술주 세무 당국",
+      "url": "https://receita.fazenda.rs.gov.br/25-05-2026-pagamento-de-ipva-via-pix-guria",
+      "locator": "2026년 5월 25일부터 WhatsApp을 통한 항목별 차량세·비용 조회 및 Pix 결제 코드 발급 안내."
+    },
+    {
+      "id": "br-guria-id",
+      "title": "WhatsApp의 GurIA에서 신분증 신청",
+      "publisher": "히우그란지두술주 사업개발실",
+      "url": "https://edp.rs.gov.br/solicitacao-da-carteira-de-identidade-ja-pode-ser-feita-pelo-whatsapp-da-guria",
+      "locator": "2026년 6월 5일. 5월 25일 확장 발표와 신분증 신청·차량세 등 당시 제공한 서비스."
+    },
+    {
+      "id": "jp-wako-line-guide",
+      "title": "와코시 공식 LINE 시청 AI 안내",
+      "publisher": "와코시",
+      "url": "https://www.city.wako.lg.jp/shisei/koho/1001641/1011672.html",
+      "locator": "2026년 6월 4일 갱신. ‘사용법’, ‘주의 사항’, ‘시작일’ 절에서 6월 10일, 공식 LINE 메뉴, 연령과 보호자 허락을 확인."
     }
   ]
 };

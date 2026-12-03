@@ -98,7 +98,7 @@
   </div></header>
   <main id="main" class="wrap" tabindex="-1"><noscript>연표와 사건 원문을 읽으려면 브라우저에서 자바스크립트를 켜 주세요.</noscript></main>
   <footer class="foot"><div class="wrap"><a href="#timeline">모두의 AI 역사관 연표</a></div></footer>
-  <script src="./data/catalog.js?v=20261203-launch"></script>
+  <script src="./data/catalog.js?v=20261203-overseas"></script>
   <script src="./journey.js"></script>
   <script>
   (() => {
@@ -209,7 +209,11 @@
       const readingPaths = [
         ['한국 · 공약에서 국정과제로', [byId.get('korea-pledge-april-2025'), byId.get('korea-agenda-september-2025')]],
         ['누가 어떻게 선정됐나?', [byId.get('korea-selection-august-2026'), byId.get('korea-naver-foundation-2026')]],
-        ['해외 비교 · 핀란드의 시민 교육', [byId.get('helsinki-elements-2018')]],
+        ['해외 비교 · 시민 교육과 공공서비스', [
+          byId.get('helsinki-elements-2018'), byId.get('germany-ki-campus-2020'),
+          byId.get('singapore-oneservice-chatbot-2021'), byId.get('brazil-guria-transactions-2026'),
+          byId.get('uk-govuk-chat-2026'), byId.get('japan-wako-line-ai-2026'), byId.get('nyc-mycity-audit-2025')
+        ]],
         ['출시 발표 · 이용 경로와 기능', [...announcedDates, currentRecord]]
       ];
       for (const [label, items] of readingPaths) {
