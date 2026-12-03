@@ -799,7 +799,7 @@ window.MODU_HISTORY = {
             },
             {
               "name": "딥서치",
-              "role": "생활 서비스 협력 명단에 포함. 세부 담당은 확인하지 못했다."
+              "role": "AI 서비스 분야 협력사. 맡은 기능의 세부 범위는 확인하지 못했다."
             },
             {
               "name": "래블업",
@@ -827,7 +827,7 @@ window.MODU_HISTORY = {
             },
             {
               "name": "비씨카드",
-              "role": "생활 서비스 협력 명단에 포함. 세부 담당은 확인하지 못했다."
+              "role": "AI 서비스 분야 협력사. 맡은 기능의 세부 범위는 확인하지 못했다."
             },
             {
               "name": "솔트룩스",
@@ -835,7 +835,7 @@ window.MODU_HISTORY = {
             },
             {
               "name": "액션파워",
-              "role": "참여 명단에 포함. 세부 담당은 확인하지 못했다."
+              "role": "독자 AI 모델 분야 협력사. 이 사업에 적용할 모델명과 기능 범위는 확인하지 못했다."
             },
             {
               "name": "업스테이지",
@@ -864,6 +864,7 @@ window.MODU_HISTORY = {
             "kt-blueprint",
             "kt-kickoff",
             "kt-connect-summit",
+            "kt-actionpower-roles",
             "brand-details"
           ]
         }
@@ -1551,6 +1552,13 @@ window.MODU_HISTORY = {
       "publisher": "KT",
       "url": "https://ax.kt.com/insights/ai-kt-ai",
       "locator": "9월 4일. 토큰팩토리에 연계하는 AI 모델, NPU, 운영 최적화 기술."
+    },
+    {
+      "id": "kt-actionpower-roles",
+      "title": "액션파워가 공유한 KT 컨소시엄 참여 분야",
+      "publisher": "액션파워 · 공식 LinkedIn에서 공유한 참여사 관계자 설명",
+      "url": "https://kr.linkedin.com/company/actionpower",
+      "locator": "업데이트의 ‘액션파워가 속한 KT 컨소시엄’으로 시작하는 게시물. 액션파워는 독자 AI 모델, 비씨카드와 딥서치는 AI 서비스 분야로 소개했다."
     },
     {
       "id": "foundation-five-teams",
