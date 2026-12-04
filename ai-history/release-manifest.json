@@ -1,6 +1,6 @@
 {
-  "version": "0.79-public.1",
-  "sourceVersion": "0.79",
+  "version": "0.80-public.1",
+  "sourceVersion": "0.80-local.2",
   "events": 61,
   "tracks": {
     "neural": 39,
@@ -27,7 +27,7 @@
     "amazon-research-links.js": "b81040876f0ac4fb1252cd1a132a391456b0adcf8d7c85ebd76830d4081e312b",
     "amodei-data.js": "1132ed252ac692ec2706f473e39cead17f700ff7fcf2e06b036fa4ab018df8ca",
     "andrew-ng-lda-2003-detail-data.js": "2785edf15304e44cb452c29ff128fc7f198b3abc6eea00192911e64258335ace",
-    "app.js": "5d87e314a8066f3e7f7fe258d71a602b10d3a45f9e60ac0882a09023369fb9fe",
+    "app.js": "abc33e0b13e7dab346e3320d4a6a096f007c12e46e65fba0d6d8e03e1dc1cf27",
     "art.js": "af2f9bd086f985cbace266443269eff370bcc1a891285f06c68fe0ae3536447a",
     "article-view.css": "8e210b627eea2590dcda675efd7e974f9f2baef49a23535d0a64a6c9cace0662",
     "article-view.js": "6086f81e47b674714fd4d8a57f9eee2893a1d1c6094ced44b1ba00823ec33193",
@@ -281,7 +281,7 @@
     "huang-gtc-2025-detail-data.js": "5f29d27cbc02c67eb115f79fdce6a272d71c69b71ebef96ffb8c8d8ae77b5b4e",
     "huang-nvidia-1993-detail-data.js": "01a3055f032103ab4f90cbd9c9db14613ae5ea73d796fac158fd1a9f59e58510",
     "icon.svg": "308792f9b1a100adae20a63ac10fb0f464a7687b976c597b2c7a6e113b4ccbd7",
-    "index.html": "bc858a409542e97db325fe9e71028edcdb7d1a86daa562162557c9a778344050",
+    "index.html": "35660cf5ddb2256f99cb5f49edf410e7bf05f96f3d7c6e1d6046135e3aa6ca6c",
     "industry-profiles.js": "1432cc1875c0bc95e547634d37da459a01407759e931d46ffa5be6ba2d18ef2c",
     "instructgpt-data.js": "d96522a8c7960567b020f4fb77b19cab52ed9086a0a418e5e8a50a26921de684",
     "karp-aip-2023-detail-data.js": "9e63446555a6fb8d430dd26a7612ec9af20cf5498e5a13a9d78db92d63fb2c16",
@@ -349,7 +349,7 @@
     "PUBLIC-ASSETS.json": "8604dcbd632c16e72d772ecdeb74bb727700d11ee20768bcc3c0f4d947e794ef",
     "public-images.css": "03ffc97d8fa67855edc0649002ab4de06431b203eece9366c9e85db82df61a32",
     "public-images.js": "2574e3ee4d839e811bab4afb4ca490307329718f9d409ee50f7cc8189a66fda3",
-    "README.md": "9b49fe291a52b8778ae6a4373aecf37cd34228eac3f8d0bdd1c0b8d83c71ebf0",
+    "README.md": "05139759c6c863c544e1af3b8d76acd771d0ccbd130c14712c951e97805ba8d1",
     "recent-profiles/bengio-2026.js": "2b32cfd49a55730578fdf769dc631cc20bbbf6101b9c2e27b4af06ea7b24d328",
     "recent-profiles/fei-2026.js": "be7a972423d67d7a972f9b5a9d4c963fef6013313b99d8e27ddb3438891e07f0",
     "recent-profiles/finn-2026.js": "80a325381a85d12778081ef418034e057cc507f589965c330caffee302e97137",
@@ -383,7 +383,7 @@
     "source-figures/yolo-v1.js": "88c5156db308a266a0fac30230c3d8dfe40d6d5b71c2f618a675d59338993b84",
     "study.css": "dde00e26ddaf12a10214a962c88d6b2d2fecc7d597c54443053a6a61bfc96997",
     "study.js": "cc9a730b28f50d1eb55687c9d2259facdc1d389a4699d7e8ffe8cbcfbc123500",
-    "style.css": "4d43d7957a5c56deab9ae38d840a99b853f4e9d370432224e05aae37781b8bd8",
+    "style.css": "dce7471187cf7abd67cdfdf280b483df7425fa4f1599e94f77a7b3855f5882d5",
     "sutskever-data.js": "5a92df2b27beec67d6590eb55d118d1e2e80db20fec5ce9ef9293a53bd3b38ee",
     "tesla-research-links.js": "ab0225cea05297e49a27595754927108694da962829c4c4c2e885be6870409af",
     "thiel-data.js": "aa2e89f7522e71800d1c087260f27177ba55dbe210777df381c471f2ac2c29de",
@@ -708,7 +708,11 @@
     "wang-meta-2025-detail-data.js": "5beb641423160207e746f6c3c28b5f13235cb490ba16cb3eb0f777950f504697",
     "WORDNET-LICENSE.txt": "5ca4b588e9c831d4d81bc83058caaddb74a68d329063d2af2512b734bfdb9641",
     "yang-data.js": "921dcfa8627802b29d90a2fe451e64147a93922698b17e76b8d7047c61b9af9a",
-    "yolo-reference-data.js": "080a42146d1f30a150d5076c2b1e43c9cd1ea18c0edf27f4cb15f355dfef88d7"
+    "yolo-reference-data.js": "080a42146d1f30a150d5076c2b1e43c9cd1ea18c0edf27f4cb15f355dfef88d7",
+    "theme-map-core.js": "92cbed2840a875af59b40d86e23fe0afb3095d0e652d8b849e305ecab054cdb8",
+    "theme-maps.js": "e30621e08a56f4355df3c3207c59688095641f6df9e8f6b7187c399d1ae099ee",
+    "theme-maps.css": "6369731059d2f38e4360c8c2d2d931238260713e55ee6e418052a01c3e33be66",
+    "themes.html": "86dfb0cd05756737836c6c7ede0f8a6951a93bb5ae5c5f34d3e1d1e3190c86f4"
   },
   "industryPeople": 18,
   "industryVisibleWorks": 45,
@@ -730,5 +734,18 @@
   },
   "companyGraphPeople": 151,
   "companyGraphCompanies": 16,
-  "companyPersonRelations": 111
+  "companyPersonRelations": 111,
+  "themeMaps": {
+    "entry": "themes.html",
+    "views": [
+      "people",
+      "technology"
+    ],
+    "defaultZoomPercent": 60,
+    "minZoomPercent": 5,
+    "maxZoomPercent": 160,
+    "columns": 6,
+    "source": "existing public people, research and sourced relationship registries"
+  },
+  "releaseScope": "Thematic maps and zoom only; existing research content, portraits, companies, learning pages and home preserved."
 }

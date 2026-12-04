@@ -33,3 +33,7 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);paddin
 /* The AI explorer returns to the main studio home. */
 .header-home-link{display:inline-flex;align-items:center;min-height:36px;white-space:nowrap;font-size:11px;text-decoration:none;color:var(--muted)}.header-home-link:hover{color:var(--accent)}
 @media(max-width:700px){.header-home-link{font-size:10px}.masthead .header-title{display:none}.header-actions{gap:6px}}
+
+/* Theme-map navigation joins the existing reading modes. */
+.browse-mode{flex-wrap:wrap;column-gap:22px;row-gap:4px}.browse-mode button{white-space:nowrap}.browse-mode-hint{flex-basis:100%;margin-left:0}.theme-map-return{display:block;margin:18px 24px;padding:10px 16px;border:1px solid var(--line);border-radius:5px;font-size:14px;color:var(--ink);text-align:left}.theme-map-return:hover{background:var(--soft)}
+@media(max-width:700px){.browse-mode{column-gap:18px;row-gap:2px}.browse-mode button{min-height:44px}.theme-map-return{margin:14px 16px;min-height:44px}}

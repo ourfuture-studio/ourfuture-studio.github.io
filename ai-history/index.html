@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="ko" data-release="0.79-public.1" data-theme="light">
+<html lang="ko" data-release="0.80-public.1" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI의 연구·인물·회사 연대기를 원논문과 공식 출처로 탐색합니다. 86개 회사 기록과 Tesla FSD·Optimus의 공식 기술 기록, 연구자 관계도와 인터랙티브 시각화를 연결합니다.">
+  <meta name="description" content="인물·기술 계보를 테마별 지도로 보고 확대·검색하며 AI의 상세 연구로 이어 읽습니다. AI의 연구·인물·회사 연대기를 원논문과 공식 출처로 탐색합니다. 86개 회사 기록과 Tesla FSD·Optimus의 공식 기술 기록, 연구자 관계도와 인터랙티브 시각화를 연결합니다.">
   <meta name="theme-color" content="#121829">
   <title>AI 과거와 미래 — ourfuture studio</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=079-4d43d7957a5c">
+  <link rel="stylesheet" href="style.css?v=080-dce7471187cf">
   <link rel="stylesheet" href="study.css?v=079-dde00e26ddaf">
   <link rel="stylesheet" href="portraits.css?v=079-498d8bf524a2">
   <link rel="stylesheet" href="person-background.css?v=079-bc7994b1830f">
+  <link rel="stylesheet" href="theme-maps.css?v=080-6369731059d2">
   <link rel="stylesheet" href="person-graph.css?v=079-34c2b81d25a0">
   <link rel="stylesheet" href="visuals/netflix-recommendation.css?v=079-83d63712d5ca">
   <link rel="stylesheet" href="visuals/amazon-deepar.css?v=079-704e4a5da53d">
@@ -530,7 +531,9 @@
   <script src="person-graph.js?v=079-5bfd24fbb97d" defer></script>
   <script src="search-core.js?v=079-c14256cfa2c5" defer></script>
   <script src="company-core.js?v=079-29b4775a5f84" defer></script>
-  <script src="app.js?v=079-5d87e314a806" defer></script>
+  <script src="theme-map-core.js?v=080-92cbed2840a8" defer></script>
+  <script src="theme-maps.js?v=080-e30621e08a56" defer></script>
+  <script src="app.js?v=080-abc33e0b13e7" defer></script>
   <script src="search.js?v=079-79aec3b94087" defer></script>
   <script src="companies.js?v=079-ad22a9df1dc2" defer></script>
 </head>
@@ -539,7 +542,7 @@
   <header class="masthead">
     <a class="wordmark" href="https://ourfuture-studio.github.io/" aria-label="ourfuture studio 메인 홈으로"><img src="assets/ourfuture-wordmark.png" alt="ourfuture studio"><i></i></a>
     <div class="header-title"><span class="header-line"></span><span class="mono">AI 과거와 미래</span></div>
-    <div class="header-actions"><a class="header-home-link" href="https://ourfuture-studio.github.io/" aria-label="메인 홈으로 이동">홈 ↗</a><span class="prototype"><span></span>VERSION 0.79</span><button class="icon-button theme-button" id="theme-toggle" aria-label="어두운 테마로 전환" title="테마 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.3A8 8 0 0 1 8.7 4.5a8 8 0 1 0 10.8 10.8Z"/></svg></button><button class="icon-button" id="about-open" aria-label="이 타임라인에 관하여" title="이 타임라인에 관하여"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m0-10v1"/></svg></button></div>
+    <div class="header-actions"><a class="header-home-link" href="https://ourfuture-studio.github.io/" aria-label="메인 홈으로 이동">홈 ↗</a><span class="prototype"><span></span>VERSION 0.80</span><button class="icon-button theme-button" id="theme-toggle" aria-label="어두운 테마로 전환" title="테마 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.3A8 8 0 0 1 8.7 4.5a8 8 0 1 0 10.8 10.8Z"/></svg></button><button class="icon-button" id="about-open" aria-label="이 타임라인에 관하여" title="이 타임라인에 관하여"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m0-10v1"/></svg></button></div>
   </header>
 
   <main>
@@ -548,7 +551,7 @@
       <div class="intro-aside"><span class="intro-period mono">1943 <span>—</span> 2025</span><span class="intro-meta">인물과 연구로 읽는 인공지능의 역사</span></div>
     </section>
 
-    <div class="browse-mode" role="group" aria-label="탐색 기준"><button id="research-mode" class="active" aria-pressed="true"><span class="mono">01</span> 연구 흐름</button><button id="people-mode" aria-pressed="false"><span class="mono">02</span> 인물별 기록</button><button id="graph-mode" aria-pressed="false"><span class="mono">03</span> 인물·회사 관계도</button><button id="companies-mode" aria-pressed="false"><span class="mono">04</span> 회사·연구조직</button><span class="browse-mode-hint" id="browse-mode-hint">연도 위에서 세 가지 접근을 비교합니다</span></div>
+    <div class="browse-mode" role="group" aria-label="탐색 기준"><button id="research-mode" class="active" aria-pressed="true"><span class="mono">01</span> 연구 흐름</button><button id="people-mode" aria-pressed="false"><span class="mono">02</span> 인물별 기록</button><button id="graph-mode" aria-pressed="false"><span class="mono">03</span> 인물·회사 관계도</button><button id="companies-mode" aria-pressed="false"><span class="mono">04</span> 회사·연구조직</button><button id="themes-mode" aria-pressed="false"><span class="mono">05</span> 테마별 지도</button><span class="browse-mode-hint" id="browse-mode-hint">연도 위에서 세 가지 접근을 비교합니다</span></div>
     <section id="explorer" class="explorer" aria-label="AI 역사 타임라인">
       <div class="toolbar">
         <div class="track-filters" role="group" aria-label="연구 흐름 필터">
@@ -578,6 +581,7 @@
 
       <div id="flat-shell" class="flat-shell" hidden><div class="flat-labels" aria-hidden="true"><span class="neural-label">연결주의 AI</span><span class="symbolic-label">심볼릭 AI</span><span class="hybrid-label">결합 연구</span></div><div id="flat-scroll" class="flat-scroll" tabindex="0" role="region" aria-label="평면 연표. 가로로 스크롤해 연구를 탐색하세요."><div id="flat-world" class="flat-world"></div></div><div class="flat-controls"><span>사건 간 거리는 연도 차이에 비례합니다</span><div><button class="icon-button" id="zoom-out" aria-label="연표 축소">−</button><span id="zoom-label" class="mono">1×</span><button class="icon-button" id="zoom-in" aria-label="연표 확대">+</button></div></div></div>
 
+      <button class="theme-map-return" id="theme-map-return" type="button" hidden>테마 지도로 돌아가기</button>
       <div class="people-shell" id="people-shell" hidden>
         <aside class="people-catalog" aria-label="인물 목록"><div class="catalog-heading"><span class="mono">PEOPLE INDEX</span><span id="people-count"></span></div><p class="catalog-intro">24명의 주요 인물을 중심으로<br>연구와 산업의 기록을 읽습니다.</p><div class="catalog-scope" role="group" aria-label="인물 목록 범위"><button class="active" data-people-scope="all" aria-pressed="true">전체 인물</button><button data-people-scope="featured" aria-pressed="false">주요 24명</button></div><div id="people-list" class="people-list"></div><p class="catalog-footnote">분류는 연구의 접근을 나타냅니다.<br>한 인물에게 여러 접근이 연결될 수 있습니다.</p></aside>
         <section class="person-panel" id="person-panel" aria-label="선택한 인물의 연구 기록"></section>
@@ -585,6 +589,7 @@
 
       <section id="person-graph-shell" class="person-graph-shell" aria-label="인물·회사 관계도" hidden></section>
       <section id="companies-shell" class="companies-shell" aria-label="회사·연구조직 연대기" hidden></section>
+      <section id="theme-maps-shell" class="theme-maps-shell" aria-label="테마별 지도" hidden></section>
 
       <div class="timeline-nav">
         <div class="minimap-meta"><span class="mono">THE BIG PICTURE</span><span><b id="visible-count">24</b>개의 연구 · <span id="current-track">세 가지 흐름</span></span></div>

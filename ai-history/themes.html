@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>테마별 지도 · AI 과거와 미래</title>
+  <script>
+    const params=new URLSearchParams(location.hash.slice(1));
+    if(!['gallery','people','technology'].includes(params.get('themes')))params.set('themes','gallery');
+    location.replace('./index.html#'+params.toString());
+  </script>
+</head>
+<body><p><a href="./index.html#themes=gallery">AI 역사 테마별 지도 열기</a></p></body>
+</html>
