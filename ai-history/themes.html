@@ -7,7 +7,7 @@
   <title>테마별 지도 · AI 과거와 미래</title>
   <script>
     const params=new URLSearchParams(location.hash.slice(1));
-    if(!['gallery','people','technology'].includes(params.get('themes')))params.set('themes','gallery');
+    if(!['gallery','people','technology','cnn'].includes(params.get('themes')))params.set('themes','gallery');
     location.replace('./index.html#'+params.toString());
   </script>
 </head>

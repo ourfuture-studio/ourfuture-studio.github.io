@@ -76,7 +76,7 @@
       const y=year(record.year),title=text(record.subtitle)||text(record.title)||id;
       const visualId=text(record.visualId)||text(record.content?.article?.visual?.id);
       const ownerEnhanced=owner&&(typeof owner.enhanced==='boolean'?owner.enhanced:arr(owner.works).some(hasArticle));
-      return {id,title,label:title,mapLabel:text(record.mapLabel)||text(record.shortTitle),mapGlyph:record.mapGlyph??null,year:y,dateLabel:text(record.dateLabel),track:track(record.track),
+      return {id,title,label:title,mapLabel:text(record.mapLabel)||text(record.shortTitle),mapGlyph:record.mapGlyph??null,cnnModel:record.cnnModel??null,year:y,dateLabel:text(record.dateLabel),track:track(record.track),
         tags:unique([...arr(record.tags),track(record.track)]),summary:text(record.summary),
         people:unique(arr(record.people)),personIds:[],aliases:arr(record.aliases).slice(),
         visualId,visual:record.visual??null,content:record.content||null,sources:arr(record.sources).slice(),

@@ -2,8 +2,8 @@
 (function(){
   'use strict';
   const labels={neural:'연결주의 AI',symbolic:'심볼릭 AI',hybrid:'결합 연구',foundations:'기초·다른 연구',industry:'기업·인프라',unknown:'다른 연구'};
-  const relationLabels={advisor:'지도 관계',collaboration:'공동연구',influence:'영향',cofounder:'공동창업',debate:'논쟁',institution:'기관 인연',related:'함께 읽을 연구'};
-  const relationColors={advisor:'#2c6fb7',collaboration:'#697586',influence:'#739b9b',cofounder:'#8b739f',debate:'#b5785a',institution:'#7b8d70',related:'#9baabd'};
+  const relationLabels={advisor:'지도 관계',collaboration:'공동연구',influence:'영향',cofounder:'공동창업',debate:'논쟁',institution:'기관 인연',related:'함께 읽을 연구','cnn-citation':'원문에 명시된 설계 배경','cnn-comparison':'구조 아이디어 비교'};
+  const relationColors={advisor:'#2c6fb7',collaboration:'#697586',influence:'#739b9b',cofounder:'#8b739f',debate:'#b5785a',institution:'#7b8d70',related:'#9baabd','cnn-citation':'#2c6fb7','cnn-comparison':'#9baabd'};
   // Presentation aliases never decide which records exist or where a card opens.
   const shortTitles={
     'turing-computable-numbers':'튜링 계산 모형','turing-ace-proposal':'ACE · 범용 계산기 설계','turing-intelligent-machinery':'비조직 기계와 학습','turing-computing-machinery':'튜링 테스트',
@@ -30,7 +30,7 @@
     return row.label||row.nameKo||row.name||row.title;
   }
   const DEFAULT_ZOOM=.6,MIN_ZOOM=.05,MAX_ZOOM=1.6;
-  const state={map:'gallery',query:'',track:'all',fromYear:'',toYear:'',scope:'enhanced',edge:'',zoom:DEFAULT_ZOOM,active:false};
+  const state={map:'gallery',query:'',track:'all',fromYear:'',toYear:'',scope:'enhanced',edge:'',cnnModel:'',zoom:DEFAULT_ZOOM,active:false};
   let config=null,ui=null,model=null,disposers=[];
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const svg=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
@@ -47,21 +47,23 @@
       if(state.fromYear)p.set('from',state.fromYear);if(state.toYear)p.set('to',state.toYear);
       const defaultScope=state.map==='people'?'enhanced':'all';if(state.scope!==defaultScope)p.set('scope',state.scope);
       if(state.zoom!==DEFAULT_ZOOM)p.set('zoom',String(Math.round(state.zoom*100)));
+      if(state.map==='cnn'&&state.cnnModel)p.set('model',state.cnnModel);
     }
     try{if(location.hash!=='#'+p)history[push?'pushState':'replaceState'](null,'','#'+p);}catch{}
   }
   function setMap(kind,write=true){
-    state.map=['people','technology'].includes(kind)?kind:'gallery';state.edge='';
+    state.map=['people','technology','cnn'].includes(kind)?kind:'gallery';state.edge='';
     state.scope=state.map==='people'?'enhanced':'all';state.query='';state.track='all';state.fromYear='';state.toYear='';
     sync();render();if(write)updateRoute(true);
     if(kind!=='gallery')ui.panelHeading.focus({preventScroll:true});
   }
   function openRoute(params){
     if(!config)return;
-    state.map=['people','technology'].includes(params.get('themes'))?params.get('themes'):'gallery';
+    state.map=['people','technology','cnn'].includes(params.get('themes'))?params.get('themes'):'gallery';
     state.query=params.get('mq')||'';state.track=Object.hasOwn(labels,params.get('track'))?params.get('track'):'all';
     state.fromYear=safeYear(params.get('from'));state.toYear=safeYear(params.get('to'));
-    state.scope=['all','enhanced','connected','featured'].includes(params.get('scope'))?params.get('scope'):state.map==='people'?'enhanced':'all';
+    state.scope=['all','enhanced','connected','featured','classification','detection','linked'].includes(params.get('scope'))?params.get('scope'):state.map==='people'?'enhanced':'all';
+    state.cnnModel=params.get('model')||'';
     const zoom=Number(params.get('zoom'));state.zoom=Number.isFinite(zoom)&&zoom>0?Math.min(MAX_ZOOM,Math.max(MIN_ZOOM,zoom/100)):DEFAULT_ZOOM;
     state.edge='';sync();render();
   }
@@ -93,17 +95,21 @@
   }
   function scopeOptions(){
     const current=state.scope;ui.scope.replaceChildren();
-    const opts=state.map==='people'?[['enhanced','상세 인물'],['all','전체 인물'],['connected','관계가 있는 인물']]:[['all','모든 연구 기록'],['featured','전체 연표의 연구']];
+    const opts=state.map==='people'?[['enhanced','상세 인물'],['all','전체 인물'],['connected','관계가 있는 인물']]:state.map==='cnn'?[['all','모든 CNN 모델'],['classification','이미지 분류'],['detection','물체 탐지'],['linked','기존 상세 카드가 있는 모델']]:[['all','모든 연구 기록'],['featured','전체 연표의 연구']];
     for(const[v,t]of opts){const o=el('option','',t);o.value=v;ui.scope.append(o);}
     if(!opts.some(x=>x[0]===current))state.scope=state.map==='people'?'enhanced':'all';ui.scope.value=state.scope;
   }
   function sync(){
     if(!ui)return;scopeOptions();ui.query.value=state.query;ui.track.value=state.track;ui.from.value=state.fromYear;ui.to.value=state.toYear;
     ui.validation.hidden=true;ui.from.setCustomValidity('');
-    ui.query.placeholder=state.map==='people'?'예: 튜링, 힌턴, 논리':'예: 어텐션, LSTM, 1986';
+    ui.trackField.hidden=state.map==='cnn';if(state.map==='cnn'){state.track='all';ui.track.value='all';}
+    const presets=state.map==='cnn'?[['전체 시대','',''],['1980–1999','1980','1999'],['2000–2014','2000','2014'],['2015–2017','2015','2017'],['2018년 이후','2018','']]:[['전체 시대','',''],['1930–1969','1930','1969'],['1970–1999','1970','1999'],['2000–2017','2000','2017'],['2018년 이후','2018','']];
+    ui.eras.querySelectorAll('button').forEach((b,i)=>{b.textContent=presets[i][0];b.dataset.from=presets[i][1];b.dataset.to=presets[i][2];});
+    ui.query.placeholder=state.map==='people'?'예: 튜링, 힌턴, 논리':state.map==='cnn'?'예: LeNet, ResNet, 잔차, 2016':'예: 어텐션, LSTM, 1986';
     for(const b of ui.mapTabs){const on=b.dataset.map===state.map;b.setAttribute('aria-pressed',String(on));b.classList.toggle('active',on);}
   }
   function makePreview(kind){
+    if(kind==='cnn'&&window.AtlasCnnView)return window.AtlasCnnView.preview();
     const preview=el('div','tm-preview tm-preview-'+kind);preview.setAttribute('aria-hidden','true');
     const graphic=svg('svg',{viewBox:'0 0 360 156',focusable:'false'});
     const line=(x1,y1,x2,y2)=>graphic.append(svg('path',{d:`M${x1} ${y1} V${(y1+y2)/2} H${x2} V${y2}`,stroke:'#a6b7ca','stroke-width':2,fill:'none'}));
@@ -111,7 +117,7 @@
     const entries=kind==='people'?[['geoffrey-hinton','힌턴'],['ilya-sutskever','수츠케버'],['alex-krizhevsky','크리제프스키']]:[['transformer','Attention'],['backprop','Gradient'],['deepproblog','Logic']];
     const locs=[[31,14],[235,14],[133,88]];
     for(let i=0;i<entries.length;i++){
-      const item=el('span','tm-preview-chip');item.style.left=locs[i][0]+'px';item.style.top=locs[i][1]+'px';
+      const item=el('span','tm-preview-chip');item.style.left=(locs[i][0]/360*100)+'%';item.style.top=locs[i][1]+'px';
       if(kind==='people'){
         const p=(source(config.profiles)||window.AtlasPeople?.profiles||[]).find(p=>p.id===entries[i][0]);
         if(p&&window.AtlasPortraits){const face=window.AtlasPortraits.createAvatar(p,{className:'tm-preview-face'});item.append(face);}
@@ -128,7 +134,7 @@
     config={...options,root};root.classList.add('theme-maps-shell');root.setAttribute('aria-label','테마별 지도');
     const heading=el('header','tm-heading');heading.append(el('span','tm-eyebrow','AI 과거와 미래 · 테마별 지도'),el('h2','','테마별로 보는 AI 역사'),el('p','','얼굴과 관계로 인물을 찾고, 구조와 아이디어로 기술을 따라갑니다.'));
     const gallery=el('div','tm-gallery');const counts={};
-    for(const[kind,title,copy]of [['people','인물의 계보','누가 누구를 가르쳤고, 함께 연구했을까요?'],['technology','기술과 아이디어의 계보','계산·논리·학습은 어떻게 이어졌을까요?']]){
+    for(const[kind,title,copy]of [['people','인물의 계보','누가 누구를 가르쳤고, 함께 연구했을까요?'],['technology','기술과 아이디어의 계보','계산·논리·학습은 어떻게 이어졌을까요?'],['cnn','CNN 모델의 계보','층을 쌓고, 나누고, 건너뛰며 무엇이 달라졌을까요?']]){
       const b=btn('','tm-gallery-card',()=>setMap(kind));b.setAttribute('aria-label',title+' 열기');b.append(makePreview(kind),el('h3','',title),el('p','',copy));
       counts[kind]=el('span','tm-gallery-count');b.append(counts[kind],el('span','tm-gallery-action','지도 열기'));gallery.append(b);
     }
@@ -136,7 +142,7 @@
     const panelTop=el('div','tm-panel-top'),panelHeading=el('h3');panelHeading.tabIndex=-1;
     panelTop.append(panelHeading,btn('테마 목록','tm-back',()=>setMap('gallery')));
     const tabs=el('div','tm-map-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','지도 선택');const mapTabs=[];
-    for(const[kind,title]of [['people','인물 계보'],['technology','기술 계보']]){const b=btn(title,'',()=>setMap(kind));b.dataset.map=kind;tabs.append(b);mapTabs.push(b);}
+    for(const[kind,title]of [['people','인물 계보'],['technology','기술 계보'],['cnn','CNN 모델편']]){const b=btn(title,'',()=>setMap(kind));b.dataset.map=kind;tabs.append(b);mapTabs.push(b);}
     const intro=el('p','tm-intro');
     const controls=el('div','tm-controls');
     const query=el('input');query.type='search';query.setAttribute('aria-label','테마 지도에서 검색');query.autocomplete='off';query.addEventListener('input',change);
@@ -146,11 +152,11 @@
     const to=el('input');to.type='number';to.min='1000';to.max='2099';to.step='1';to.placeholder='현재';to.setAttribute('aria-label','지도 끝 연도');to.addEventListener('input',change);to.addEventListener('change',change);
     const years=el('div','tm-years');years.append(field('시작 연도',from),field('끝 연도',to));
     const clear=btn('조건 초기화','tm-reset',()=>{state.query='';state.track='all';state.fromYear='';state.toYear='';state.scope=state.map==='people'?'enhanced':'all';state.edge='';sync();render();updateRoute();ui.query.focus({preventScroll:true});});
-    controls.append(field('검색',query),field('연구 흐름',track),field('기록 범위',scope),years,clear);
+    const trackField=field('연구 흐름',track);controls.append(field('검색',query),trackField,field('기록 범위',scope),years,clear);
     const validation=el('p','tm-validation');validation.hidden=true;validation.setAttribute('role','alert');
     const eras=el('div','tm-era-options');eras.setAttribute('role','group');eras.setAttribute('aria-label','지도 시대 선택');
     for(const[text,a,b]of [['전체 시대','',''],['1930–1969','1930','1969'],['1970–1999','1970','1999'],['2000–2017','2000','2017'],['2018년 이후','2018','']]){
-      const era=btn(text,'',()=>{state.fromYear=a;state.toYear=b;state.edge='';sync();render();updateRoute();});era.dataset.from=a;era.dataset.to=b;eras.append(era);
+      const era=btn(text,'',()=>{state.fromYear=era.dataset.from;state.toYear=era.dataset.to;state.edge='';sync();render();updateRoute();});era.dataset.from=a;era.dataset.to=b;eras.append(era);
     }
     const bar=el('div','tm-bar'),status=el('p','tm-count');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     const zoomControls=el('div','tm-size-controls');zoomControls.setAttribute('role','group');zoomControls.setAttribute('aria-label','지도 확대와 축소');
@@ -165,12 +171,13 @@
     const canvas=el('div','tm-canvas'),stage=el('div','tm-stage');canvas.append(stage);scroll.append(canvas);
     scroll.addEventListener('keydown',e=>{if(e.target!==scroll)return;if(['+','=','-','0'].includes(e.key)){e.preventDefault();applyZoom(e.key==='0'?1:state.zoom+(e.key==='-'?-.1:.1));}});
     const empty=el('div','tm-empty');empty.hidden=true;empty.append(el('h4','','조건에 맞는 기록이 없습니다'),el('p','','다른 이름·기술을 검색하거나 시대 범위를 넓혀 보세요.'),btn('전체 시대 보기','',()=>{state.fromYear='';state.toYear='';state.query='';state.track='all';sync();render();updateRoute();}));
+    const workspace=el('div','tm-cnn-workspace'),cnnInspector=el('aside','tm-cnn-inspector');cnnInspector.id='tm-cnn-inspector';cnnInspector.hidden=true;cnnInspector.setAttribute('role','region');cnnInspector.setAttribute('aria-label','선택한 CNN 모델');workspace.append(scroll,cnnInspector);
     const reading=el('p','tm-reading');
     const sourceDetails=el('details','tm-source-details'),sourceSummary=el('summary','','지도와 자료를 읽는 방법');
     sourceDetails.append(sourceSummary,el('p','','기존 인물·연구 기록을 같은 자료에서 읽습니다. 새 기록은 해당 상세 자료에 등록한 뒤 이 화면을 다시 열거나 새로고침하면 함께 나타납니다. 사진 촬영 시점과 대표 연구 연도는 다를 수 있습니다. 기호·작은 구조도는 아이디어를 축약한 자체 그림입니다.'));
     const credits=el('div','tm-credits');sourceDetails.append(credits);
-    panel.append(panelTop,tabs,intro,controls,validation,eras,bar,legend,edgeDetail,empty,scroll,reading,sourceDetails);
-    root.replaceChildren(heading,gallery,panel);ui={heading,gallery,panel,panelHeading,intro,query,track,scope,from,to,clear,validation,eras,status,legend,edgeDetail,scroll,canvas,stage,zoomValue,zoomOut,zoomIn,empty,reading,counts,mapTabs,credits};
+    panel.append(panelTop,tabs,intro,controls,validation,eras,bar,legend,edgeDetail,empty,workspace,reading,sourceDetails);
+    root.replaceChildren(heading,gallery,panel);ui={heading,gallery,panel,panelHeading,intro,query,track,trackField,scope,from,to,clear,validation,eras,status,legend,edgeDetail,scroll,canvas,stage,workspace,cnnInspector,zoomValue,zoomOut,zoomIn,empty,reading,counts,mapTabs,credits};
     sync();render();
     window.addEventListener('atlas:catalog-updated',()=>{if(state.active)render();});
     return window.AtlasThemeMaps;
@@ -178,6 +185,7 @@
   function renderGallery(){
     const all=window.AtlasThemeMapCore.build(read());
     ui.counts.people.textContent=(all.allPeople||all.people||[]).length+'명의 인물 기록';ui.counts.technology.textContent=(all.allTechnology||all.technology||[]).length+'개의 연구 기록';
+    ui.counts.cnn.textContent=(window.AtlasCnnView?.build({technology:all.allTechnology}).all.length||0)+'개 모델의 구조 비교';
     return all;
   }
   function markFor(row){
@@ -224,14 +232,14 @@
     const name=n=>n?.label||n?.nameKo||n?.name||n?.title||'';
     const box=ui.edgeDetail;box.replaceChildren();box.hidden=false;
     const top=el('div','tm-edge-detail-top');top.append(el('strong','',(relationLabels[edge.kind]||'연결')+' · '+name(from)+(edge.directed?' → ':' — ')+name(to)),btn('근거 닫기','',()=>{box.hidden=true;state.edge='';ui.stage.querySelectorAll('.tm-edge-hit').forEach(e=>e.classList.remove('selected'));}));box.append(top);
-    box.append(el('p','',edge.kind==='related'?'기존 연구 카드에 함께 읽을 자료로 등록된 연결입니다. 직접 영향이나 구조 계승을 자동으로 뜻하지 않습니다.':'프로젝트에 출처와 함께 기록된 인물 관계입니다. 대표 연구 연도와 이 관계가 맺어진 시기는 다를 수 있습니다.'));
+    box.append(el('p','',edge.kind==='cnn-comparison'?'두 구조의 설계 선택을 비교하는 선입니다. 직접적인 계승·인용·성능 우열을 뜻하지 않습니다.':edge.kind==='cnn-citation'?'후속 논문이 명시한 선행 구조나 설계 배경을 연결합니다. 전체 구조가 그대로 계승되었다는 뜻은 아닙니다.':edge.kind==='related'?'기존 연구 카드에 함께 읽을 자료로 등록된 연결입니다. 직접 영향이나 구조 계승을 자동으로 뜻하지 않습니다.':'프로젝트에 출처와 함께 기록된 인물 관계입니다. 대표 연구 연도와 이 관계가 맺어진 시기는 다를 수 있습니다.'));
     const seen=new Set();for(const item of edge.evidence||[]){const detail=[item.period,item.description].filter(Boolean).join(' · ');if(detail&&!seen.has(detail)){seen.add(detail);box.append(el('p','tm-edge-evidence',detail));}}
     const sources=edge.sources||[];for(const s of sources){if(!/^https?:\/\//i.test(s.url||''))continue;const a=el('a','',s.title||'관계 원문');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);}
     if(!sources.length&&edge.kind==='related')box.append(el('p','', '양쪽 연구 카드를 열어 관련 자료와 원문을 함께 확인하세요.'));
     ui.stage.querySelectorAll('.tm-edge-hit').forEach(e=>e.classList.toggle('selected',e.dataset.edge===edge.id));
   }
   function drawEdges(placed,edges){
-    const map=new Map(placed.nodes.map(n=>[n.id,n]));const layer=svg('svg',{class:'tm-lines',width:placed.width,height:placed.height,'aria-label':state.map==='people'?'인물 관계선':'함께 읽을 연구 연결선',role:'group'});
+    const map=new Map(placed.nodes.map(n=>[n.id,n]));const layer=svg('svg',{class:'tm-lines',width:placed.width,height:placed.height,'aria-label':state.map==='people'?'인물 관계선':state.map==='cnn'?'CNN 모델의 설계 연결선':'함께 읽을 연구 연결선',role:'group'});
     const defs=svg('defs');for(const kind of Object.keys(relationColors)){const marker=svg('marker',{id:'tm-arrow-'+kind,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});marker.append(svg('path',{d:'M0 1 L9 5 L0 9 Z',fill:relationColors[kind]}));defs.append(marker);}layer.append(defs);
     let shown=0;
     for(const edge of edges){
@@ -240,11 +248,18 @@
       if(a.x===b.x){const channel=a.x+a.width+12+(shown%3)*4;points=`${a.x+a.width},${a.y+a.height/2} ${channel},${a.y+a.height/2} ${channel},${b.y+b.height/2} ${b.x+b.width},${b.y+b.height/2}`;}
       else{const right=b.x>a.x,channel=right?a.x+a.width+14:a.x-14,ex=b.x+b.width/2,ey=b.y-13;points=`${right?a.x+a.width:a.x},${a.y+a.height/2} ${channel},${a.y+a.height/2} ${channel},${ey} ${ex},${ey} ${ex},${b.y}`;}
       const visible=svg('polyline',{points,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linejoin':'round',class:'tm-edge-line'});
-      if(edge.directed)visible.setAttribute('marker-end','url(#tm-arrow-'+kind+')');if(kind==='influence'||kind==='related')visible.setAttribute('stroke-dasharray','5 5');
+      if(edge.directed)visible.setAttribute('marker-end','url(#tm-arrow-'+kind+')');if(['influence','related','cnn-comparison'].includes(kind))visible.setAttribute('stroke-dasharray','5 5');
       const hit=svg('polyline',{points,fill:'none',stroke:'transparent','stroke-width':14,'vector-effect':'non-scaling-stroke',class:'tm-edge-hit',tabindex:0,role:'button','aria-label':(relationLabels[kind]||'연결')+': '+(a.label||a.title||a.name)+' '+(edge.directed?'→':'—')+' '+(b.label||b.title||b.name)+' · 근거 보기'});hit.dataset.edge=edge.id;
       const choose=()=>showEdge(edge,map);hit.addEventListener('click',choose);hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
       layer.append(visible,hit);shown++;
     }return {layer,shown};
+  }
+  function selectCnn(row,write=true,reveal=false){
+    state.cnnModel=row?.id||'';
+    ui.stage.querySelectorAll('.tm-cnn-node').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.themeNode===state.cnnModel)));
+    window.AtlasCnnView?.inspector(ui.cnnInspector,row,{onOpenWork:target=>config.onOpenWork?.(target)});
+    if(write)updateRoute();
+    if(reveal&&row&&matchMedia('(max-width:850px)').matches)ui.cnnInspector.scrollIntoView({block:'start',behavior:'instant'});
   }
   function render(){
     if(!ui)return;
@@ -252,23 +267,27 @@
     const isGallery=state.map==='gallery';ui.gallery.hidden=!isGallery;ui.panel.hidden=isGallery;
     config.root.dataset.map=state.map;
     if(isGallery)return;
-    ui.panelHeading.textContent=state.map==='people'?'생각을 잇는 사람들':'지능을 구현한 아이디어들';
+    const isCnn=state.map==='cnn';ui.workspace.classList.toggle('is-cnn',isCnn);ui.cnnInspector.hidden=!isCnn;
+    ui.panelHeading.textContent=state.map==='people'?'생각을 잇는 사람들':isCnn?'CNN · 구조로 보는 모델의 변화':'지능을 구현한 아이디어들';
     ui.intro.textContent=state.map==='people'?'얼굴과 대표 연구 연도를 따라가며 인물 관계를 읽습니다. 인물을 누르면 기존 인물 카드가 열립니다.':'기호와 작은 구조도에서 아이디어의 차이를 찾습니다. 연구를 누르면 기존 원문·시각화 카드가 열립니다.';
     disposers.forEach(fn=>fn());disposers=[];ui.stage.replaceChildren();ui.credits.replaceChildren();ui.edgeDetail.hidden=true;
     const invalid=state.fromYear&&state.toYear&&Number(state.fromYear)>Number(state.toYear);
     ui.validation.textContent=invalid?'시작 연도를 끝 연도보다 작게 입력해 주세요.':'';ui.validation.hidden=!invalid;ui.from.setCustomValidity(invalid?'시작 연도를 끝 연도보다 작게 입력해 주세요.':'');
-    let rows=invalid?[]:(state.map==='people'?model.people:model.technology)||[];
-    const placed=core.layout(rows,{columns:6,width:1640,cardWidth:244,cardHeight:100,gapX:28,gapY:24,paddingX:18,paddingY:14,eraHeader:34});
+    const cnn=isCnn?window.AtlasCnnView?.build({technology:model.allTechnology,filters:filters()}):null;
+    let rows=invalid?[]:(isCnn?cnn?.rows:state.map==='people'?model.people:model.technology)||[];
+    const placed=core.layout(rows,isCnn?{columns:4,width:1128,cardWidth:252,cardHeight:140,gapX:28,gapY:24,paddingX:18,paddingY:14,eraHeader:34,eraSize:20}:{columns:6,width:1640,cardWidth:244,cardHeight:100,gapX:28,gapY:24,paddingX:18,paddingY:14,eraHeader:34});
     ui.stage.style.width=placed.width+'px';ui.stage.style.height=placed.height+'px';ui.empty.hidden=!!rows.length;ui.scroll.hidden=!rows.length;
     ui.bounds={width:placed.width,height:placed.height};
     for(const era of placed.eras){const band=el('div','tm-era-band');band.style.top=era.y+'px';band.style.height=era.height+'px';band.append(el('span','tm-era-label',era.label));ui.stage.append(band);}
-    const edges=state.map==='people'?(model.relations||[]):(model.technologyRelations||[]);const result=drawEdges(placed,edges);ui.stage.append(result.layer);
-    for(const row of placed.nodes)ui.stage.append(renderNode(row));
+    const edges=isCnn?(cnn?.edges||[]):state.map==='people'?(model.relations||[]):(model.technologyRelations||[]);const result=drawEdges(placed,edges);ui.stage.append(result.layer);
+    for(const row of placed.nodes)ui.stage.append(isCnn?window.AtlasCnnView.renderNode(row,{selected:row.id===state.cnnModel,onSelect:selected=>selectCnn(selected,true,true)}):renderNode(row));
+    if(isCnn)selectCnn(rows.find(row=>row.id===state.cnnModel)||rows.find(row=>row.targetId==='lenet')||rows[0],false);
     applyZoom(state.zoom,false,false);
-    const noun=state.map==='people'?'명의 인물':'개의 연구';ui.status.textContent=rows.length+noun+' · '+result.shown+'개 연결';
-    ui.legend.replaceChildren();const legendKinds=state.map==='people'?['advisor','collaboration','influence','cofounder','debate','institution']:['related'];
+    const noun=state.map==='people'?'명의 인물':isCnn?'개 모델':'개의 연구';ui.status.textContent=rows.length+noun+' · '+result.shown+'개 연결';
+    ui.legend.replaceChildren();const legendKinds=isCnn?['cnn-citation','cnn-comparison']:state.map==='people'?['advisor','collaboration','influence','cofounder','debate','institution']:['related'];
     for(const kind of legendKinds){const entry=el('span','tm-legend-item');entry.style.setProperty('--tm-edge-color',relationColors[kind]);entry.dataset.kind=kind;entry.append(el('i'),document.createTextNode(relationLabels[kind]));ui.legend.append(entry);}
     ui.reading.textContent=state.map==='people'?'현재 등록된 첫 연구 연도로 정렬하고 기간을 고릅니다. 생몰연도나 영향력 순위가 아닙니다. 선은 출처가 있는 관계이며, 사진 촬영 연도와 연구 연도는 다를 수 있습니다.':'선은 기존 카드에 등록된 함께 읽을 연구입니다. 직접 영향·최초 발명·성능 우열을 뜻하지 않습니다. 작은 그림은 개념 요약이며 전체 모델 아키텍처는 상세 카드에서 읽습니다.';
+    if(isCnn)ui.reading.textContent='모델을 선택하면 구조와 핵심 아이디어를 비교합니다. 실선은 원문에 명시된 설계 배경, 점선은 구조 아이디어의 비교입니다. 연도는 화면의 논문 판본을 기준으로 하며 초고·학회 차이는 선택 패널에 표시합니다. 합성곱은 파랑, 풀링·서브샘플링은 회색, 완전연결은 보라로 그렸습니다.';
     ui.eras.querySelectorAll('button').forEach(b=>{const on=b.dataset.from===String(state.fromYear)&&b.dataset.to===String(state.toYear);b.setAttribute('aria-pressed',String(on));});
     if(state.map==='people'&&window.AtlasPortraits){
       const used=rows.filter(r=>window.AtlasPortraits.resolve({id:r.id,name:r.name,nameKo:r.nameKo}));
