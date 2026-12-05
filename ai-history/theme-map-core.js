@@ -76,7 +76,7 @@
       const y=year(record.year),title=text(record.subtitle)||text(record.title)||id;
       const visualId=text(record.visualId)||text(record.content?.article?.visual?.id);
       const ownerEnhanced=owner&&(typeof owner.enhanced==='boolean'?owner.enhanced:arr(owner.works).some(hasArticle));
-      return {id,title,label:title,mapLabel:text(record.mapLabel)||text(record.shortTitle),mapGlyph:record.mapGlyph??null,cnnModel:record.cnnModel??null,year:y,dateLabel:text(record.dateLabel),track:track(record.track),
+      return {id,title,label:title,mapLabel:text(record.mapLabel)||text(record.shortTitle),mapGlyph:record.mapGlyph??null,cnnModel:record.cnnModel??null,nlpModel:record.nlpModel??null,year:y,dateLabel:text(record.dateLabel),track:track(record.track),
         tags:unique([...arr(record.tags),track(record.track)]),summary:text(record.summary),
         people:unique(arr(record.people)),personIds:[],aliases:arr(record.aliases).slice(),
         visualId,visual:record.visual??null,content:record.content||null,sources:arr(record.sources).slice(),
@@ -149,14 +149,14 @@
     const positive=(value,fallback)=>{const n=number(value);return Number.isFinite(n)&&n>0?n:fallback;};
     const columns=Math.max(1,Math.floor(positive(options.columns,3))),cardWidth=positive(options.cardWidth,320),cardHeight=positive(options.cardHeight,140);
     const gapX=positive(options.gapX,40),gapY=positive(options.gapY,34),paddingX=positive(options.paddingX,80),paddingY=positive(options.paddingY,24),eraHeader=positive(options.eraHeader,52),eraSize=Math.max(1,Math.floor(positive(options.eraSize,10)));
-    const width=Math.max(positive(options.width,1200),paddingX*2+columns*cardWidth+(columns-1)*gapX),groups=new Map();
+    const width=Math.max(positive(options.width,1200),paddingX*2+columns*cardWidth+(columns-1)*gapX),groups=new Map(),groupBy=text(options.groupBy),groupOrder=new Map(arr(options.groupOrder).map((key,i)=>[key,i]));
     for(const node of arr(nodes).slice().sort(compare)){
-      const y=year(node.year),start=y===null?null:Math.floor(y/eraSize)*eraSize,key=start===null?'undated':String(start);
-      if(!groups.has(key))groups.set(key,{id:key,label:start===null?'연도 미상':eraSize===10?start+'년대':start+'–'+(start+eraSize-1),fromYear:start,toYear:start===null?null:start+eraSize-1,nodes:[]});
-      groups.get(key).nodes.push(node);
+      const y=year(node.year),start=y===null?null:Math.floor(y/eraSize)*eraSize,key=groupBy?text(node[groupBy])||'other':start===null?'undated':String(start);
+      if(!groups.has(key))groups.set(key,{id:key,label:groupBy?(options.groupLabels?.[key]||key):start===null?'연도 미상':eraSize===10?start+'년대':start+'–'+(start+eraSize-1),fromYear:groupBy?null:start,toYear:groupBy?null:start===null?null:start+eraSize-1,nodes:[]});
+      const group=groups.get(key);group.nodes.push(node);if(groupBy&&y!==null){group.fromYear=group.fromYear===null?y:Math.min(group.fromYear,y);group.toYear=group.toYear===null?y:Math.max(group.toYear,y);}
     }
     const placed=[],eras=[];let atY=paddingY;
-    for(const group of [...groups.values()].sort((a,b)=>(a.fromYear??Infinity)-(b.fromYear??Infinity))){
+    for(const group of [...groups.values()].sort((a,b)=>(groupBy?(groupOrder.get(a.id)??Infinity)-(groupOrder.get(b.id)??Infinity):0)||((a.fromYear??Infinity)-(b.fromYear??Infinity))||a.id.localeCompare(b.id))){
       const positions=[];
       if(options.laneByTrack){
         const laneCounts=Array(columns).fill(0);

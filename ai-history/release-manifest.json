@@ -1,6 +1,6 @@
 {
-  "version": "0.81-public.1",
-  "sourceVersion": "0.81-local.1",
+  "version": "0.82-public.1",
+  "sourceVersion": "0.82-local.1",
   "events": 61,
   "tracks": {
     "neural": 39,
@@ -281,7 +281,7 @@
     "huang-gtc-2025-detail-data.js": "5f29d27cbc02c67eb115f79fdce6a272d71c69b71ebef96ffb8c8d8ae77b5b4e",
     "huang-nvidia-1993-detail-data.js": "01a3055f032103ab4f90cbd9c9db14613ae5ea73d796fac158fd1a9f59e58510",
     "icon.svg": "308792f9b1a100adae20a63ac10fb0f464a7687b976c597b2c7a6e113b4ccbd7",
-    "index.html": "ebaf2495988fe4c515a45150ba1d9aac18f35010e2d4662302ae76303791770a",
+    "index.html": "c9a248ba8dbbd378f059621af26066a2ba28eaa7d1ca76020b8c1cf6fde3995e",
     "industry-profiles.js": "1432cc1875c0bc95e547634d37da459a01407759e931d46ffa5be6ba2d18ef2c",
     "instructgpt-data.js": "d96522a8c7960567b020f4fb77b19cab52ed9086a0a418e5e8a50a26921de684",
     "karp-aip-2023-detail-data.js": "9e63446555a6fb8d430dd26a7612ec9af20cf5498e5a13a9d78db92d63fb2c16",
@@ -349,7 +349,7 @@
     "PUBLIC-ASSETS.json": "8604dcbd632c16e72d772ecdeb74bb727700d11ee20768bcc3c0f4d947e794ef",
     "public-images.css": "03ffc97d8fa67855edc0649002ab4de06431b203eece9366c9e85db82df61a32",
     "public-images.js": "2574e3ee4d839e811bab4afb4ca490307329718f9d409ee50f7cc8189a66fda3",
-    "README.md": "ed6f23eb2a8bb01d69db40d5c3dc010ea2cfdb9099464d0202a9e617d733fb45",
+    "README.md": "0083fed384bc840f89eee2734c41473542d27c04151df1afd2ec3a2097260da2",
     "recent-profiles/bengio-2026.js": "2b32cfd49a55730578fdf769dc631cc20bbbf6101b9c2e27b4af06ea7b24d328",
     "recent-profiles/fei-2026.js": "be7a972423d67d7a972f9b5a9d4c963fef6013313b99d8e27ddb3438891e07f0",
     "recent-profiles/finn-2026.js": "80a325381a85d12778081ef418034e057cc507f589965c330caffee302e97137",
@@ -709,13 +709,17 @@
     "WORDNET-LICENSE.txt": "5ca4b588e9c831d4d81bc83058caaddb74a68d329063d2af2512b734bfdb9641",
     "yang-data.js": "921dcfa8627802b29d90a2fe451e64147a93922698b17e76b8d7047c61b9af9a",
     "yolo-reference-data.js": "080a42146d1f30a150d5076c2b1e43c9cd1ea18c0edf27f4cb15f355dfef88d7",
-    "theme-map-core.js": "6363f050e92f9bf013fc89e3bab89233f4852ac10bd230d3737cce3d3c067a44",
-    "theme-maps.js": "0ae8cb751dc77657779aa1136bfd4eb829edf2119dcee453a45305cfaf0bea48",
+    "theme-map-core.js": "58800cdcf924b5e74e1f33a425a52f0e4d4d59633374b8a977ffd0e407f8ef3a",
+    "theme-maps.js": "744cc16a1a64977987b0e104ba1d7b0d7408aec80ce8b59537411fcb2b4a0cf4",
     "theme-maps.css": "6369731059d2f38e4360c8c2d2d931238260713e55ee6e418052a01c3e33be66",
-    "themes.html": "a3c5b5b2394f0a2503516e13844ab77d449aff84837daa94bbda2ba34ff555c3",
+    "themes.html": "6cdac7f2d935937a11e76b0ee2ac01e8f376f7b7f8f5197e2f0b3c430b42640e",
     "theme-cnn-data.js": "e915a70d65ee4496517fd0212ef71ad3090478a931dc8bcae6a2b4098976995b",
-    "theme-cnn-view.js": "681883c3bc70795ecea1858ce551209aefe4cb1000fb9f172ba5a7ffe597d2ec",
-    "theme-cnn.css": "e32b07e946bf08eec4d3576d2c78e708c258e3240d3e95dabc320740e936d2fc"
+    "theme-cnn-view.js": "a7c44baa4f78db7e5daff012c468d06d3b7325fb9cc06cee48cd41ea188c5ebe",
+    "theme-cnn.css": "72e17dd294da423ade36e569c5c0511e0fe0a1bdf37826964407f97da96cff3d",
+    "theme-structure-view.js": "334a8b3e6e725f4d6e31060a1a6980318597f7968accc941bba5a8f2ab76ecca",
+    "theme-nlp-data.js": "c14e76ac8c46b76519db1347c3d66517daf79d374ab8081f79f81bbe13f86e70",
+    "theme-nlp-view.js": "a544dc724f498d796418d12a98441e29db077ac56d96b29204351b256f0e6311",
+    "theme-nlp.css": "5714b9d73df7d854e95aaaf18031dd36ac9a9a6cd15930ab663dc6d208e7d3c0"
   },
   "industryPeople": 18,
   "industryVisibleWorks": 45,
@@ -743,7 +747,8 @@
     "views": [
       "people",
       "technology",
-      "cnn"
+      "cnn",
+      "nlp"
     ],
     "defaultZoomPercent": 60,
     "minZoomPercent": 5,
@@ -753,7 +758,12 @@
     "cnnModels": 11,
     "cnnDetailedTargets": 4,
     "cnnDesignConnections": 10,
-    "cnnMetadata": "theme-cnn-data.js; future registered cnnModel records also appear"
+    "cnnMetadata": "theme-cnn-data.js; future registered cnnModel records also appear",
+    "nlpConceptsAndModels": 16,
+    "nlpFoundations": 4,
+    "nlpDetailedTargets": 9,
+    "nlpConnections": 19,
+    "nlpMetadata": "theme-nlp-data.js; future registered nlpModel records also appear"
   },
-  "releaseScope": "CNN theme only. Existing research cards, figures, portraits, companies, learning pages, app defaults and home preserved."
+  "releaseScope": "NLP theme and shared model-selection UI. Existing research cards, figures, portraits, companies, learning pages, app defaults and home preserved."
 }
