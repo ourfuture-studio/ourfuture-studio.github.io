@@ -195,6 +195,7 @@
     return all;
   }
   function markFor(row){
+    if(row.nlpModel?.glyph&&window.AtlasNlpView)return window.AtlasNlpView.glyph({...row.nlpModel,id:row.id});
     const k=[row.id,row.title,row.visualId,row.visual].filter(Boolean).join(' ').toLowerCase();
     const supported=new Set(['lambda','tape','threshold','gradient','conv','attention','memory','graph','logic','reward','network','hybrid']);
     let kind=supported.has(row.mapGlyph)?row.mapGlyph:/deep.*problog|nscl|hybrid|ltn|kbann|cilp/.test(k)?'hybrid':/church|lambda/.test(k)?'lambda':/turing|comput|계산모형/.test(k)?'tape':/backprop|gradient/.test(k)?'gradient':/perceptron|mcculloch/.test(k)?'threshold':/lenet|alexnet|conv|cnn|yolo|시각/.test(k)?'conv':/reinforce|rlhf|instruct|constitutional|feedback|보상/.test(k)?'reward':/transformer|attention|bert|gpt|qwen|어텐션/.test(k)?'attention':/lstm|seq2seq|recurrent|기억/.test(k)?'memory':/ontology|rdf|sparql|semantic|owl|온톨로지/.test(k)?'graph':/logic|prolog|resolution|strips|advice|논리|증명/.test(k)?'logic':'network';

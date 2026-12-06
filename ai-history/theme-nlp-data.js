@@ -46,7 +46,8 @@
         "분포가설",
         "Harris"
       ],
-      "mapLabel": "분포 가설"
+      "mapLabel": "분포 가설",
+      "targetId": "distributional-hypothesis"
     },
     {
       "id": "tf-idf",
@@ -143,7 +144,8 @@
         "벡터스페이스모델",
         "문서 벡터"
       ],
-      "mapLabel": "벡터 공간 모델"
+      "mapLabel": "벡터 공간 모델",
+      "targetId": "vector-space-model"
     },
     {
       "id": "latent-semantic-analysis",

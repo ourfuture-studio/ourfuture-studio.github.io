@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-release="0.82-public.1" data-theme="light">
+<html lang="ko" data-release="0.83-public.1" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="theme-maps.css?v=080-6369731059d2">
   <link rel="stylesheet" href="theme-cnn.css?v=082-72e17dd294da">
   <link rel="stylesheet" href="theme-nlp.css?v=082-5714b9d73df7">
+  <link rel="stylesheet" href="visuals/distributional-environments.css?v=083-40e9d4fafea8">
+  <link rel="stylesheet" href="visuals/document-vector-space.css?v=083-2b555f9de535">
   <link rel="stylesheet" href="person-graph.css?v=079-34c2b81d25a0">
   <link rel="stylesheet" href="visuals/netflix-recommendation.css?v=079-83d63712d5ca">
   <link rel="stylesheet" href="visuals/amazon-deepar.css?v=079-704e4a5da53d">
@@ -527,6 +529,13 @@
   <script src="amazon-research-links.js?v=079-b81040876f0a" defer></script>
   <script src="profiles-stage3/tesla-researchers.js?v=079-39894861a0c7" defer></script>
   <script src="tesla-research-links.js?v=079-ab0225cea052" defer></script>
+  <script src="distributional-hypothesis-card.js?v=083-886a02369883" defer></script>
+  <script src="vector-space-model-card.js?v=083-677d5413c2ac" defer></script>
+  <script src="visuals/distributional-environments-core.js?v=083-55777476d337" defer></script>
+  <script src="visuals/distributional-environments.js?v=083-48af6b9a1394" defer></script>
+  <script src="visuals/document-vector-space-core.js?v=083-aa3883542e5b" defer></script>
+  <script src="visuals/document-vector-space.js?v=083-7471f31bd0fa" defer></script>
+  <script src="nlp-foundation-records.js?v=083-49d00f0493d1" defer></script>
   <script src="person-background.js?v=079-b1e121dc9923" defer></script>
   <script src="people.js?v=079-3101ca7cf778" defer></script>
   <script src="person-graph-core.js?v=079-2d1506b6c20a" defer></script>
@@ -537,9 +546,9 @@
   <script src="theme-cnn-data.js?v=081-e915a70d65ee" defer></script>
   <script src="theme-structure-view.js?v=082-334a8b3e6e72" defer></script>
   <script src="theme-cnn-view.js?v=082-a7c44baa4f78" defer></script>
-  <script src="theme-nlp-data.js?v=082-c14e76ac8c46" defer></script>
+  <script src="theme-nlp-data.js?v=083-20ab42eaa8c2" defer></script>
   <script src="theme-nlp-view.js?v=082-a544dc724f49" defer></script>
-  <script src="theme-maps.js?v=082-744cc16a1a64" defer></script>
+  <script src="theme-maps.js?v=083-cd5d8e0c2f30" defer></script>
   <script src="app.js?v=080-abc33e0b13e7" defer></script>
   <script src="search.js?v=079-79aec3b94087" defer></script>
   <script src="companies.js?v=079-ad22a9df1dc2" defer></script>
@@ -552,7 +561,7 @@
   <header class="masthead">
     <a class="wordmark" href="https://ourfuture-studio.github.io/" aria-label="ourfuture studio 메인 홈으로"><img src="assets/ourfuture-wordmark.png" alt="ourfuture studio"><i></i></a>
     <div class="header-title"><span class="header-line"></span><span class="mono">AI 과거와 미래</span></div>
-    <div class="header-actions"><a class="header-home-link" href="https://ourfuture-studio.github.io/" aria-label="메인 홈으로 이동">홈 ↗</a><span class="prototype"><span></span>VERSION 0.82</span><button class="icon-button theme-button" id="theme-toggle" aria-label="어두운 테마로 전환" title="테마 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.3A8 8 0 0 1 8.7 4.5a8 8 0 1 0 10.8 10.8Z"/></svg></button><button class="icon-button" id="about-open" aria-label="이 타임라인에 관하여" title="이 타임라인에 관하여"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m0-10v1"/></svg></button></div>
+    <div class="header-actions"><a class="header-home-link" href="https://ourfuture-studio.github.io/" aria-label="메인 홈으로 이동">홈 ↗</a><span class="prototype"><span></span>VERSION 0.83</span><button class="icon-button theme-button" id="theme-toggle" aria-label="어두운 테마로 전환" title="테마 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.3A8 8 0 0 1 8.7 4.5a8 8 0 1 0 10.8 10.8Z"/></svg></button><button class="icon-button" id="about-open" aria-label="이 타임라인에 관하여" title="이 타임라인에 관하여"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m0-10v1"/></svg></button></div>
   </header>
 
   <main>
