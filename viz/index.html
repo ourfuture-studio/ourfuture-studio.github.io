@@ -1,44 +1,274 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>기계와 생각 시각화</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#FFFFFF;--ink:#1B2340;--ink2:#3E424A;--label:#5B5F67;--rule:#E4E4E0;--accent:#7A1F2E}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121829;--ink:#ECECE8;--ink2:#C3C6CF;--label:#9AA0AD;--rule:#2A3249;--accent:#E06A7C}}
-:root[data-theme="dark"]{--bg:#121829;--ink:#ECECE8;--ink2:#C3C6CF;--label:#9AA0AD;--rule:#2A3249;--accent:#E06A7C}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:17px;line-height:1.85;word-break:keep-all;padding:48px 16px 64px}
-.wrap{max-width:760px;margin:0 auto}
-.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--label)}
-h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:36px;line-height:1.35;margin:6px 0 10px}
-.d{color:var(--accent)}
-.lede{color:var(--ink2);margin:0 0 8px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
-section{padding:28px 0 8px;border-bottom:1px solid var(--rule)}
-.gnum{margin:0;color:var(--accent);font-size:14px}
-h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:24px;margin:0 0 10px}
-ol{list-style:none;margin:0;padding:0}
-li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 0;border-top:1px solid var(--rule)}
-li:first-child{border-top:0}
-a{color:var(--ink);text-decoration:none;flex:1 1 300px}
-a:hover{text-decoration:underline;text-underline-offset:4px}
-a .mono{display:inline-block;width:68px}
-.cnt{font-size:11px}
-.notes{font-size:14px;color:var(--label);margin-top:28px}
-.notes p{margin:0 0 6px}
-code{font-family:'IBM Plex Mono',monospace;font-size:13px}
-</style><style data-site-rights-style="1">.of-rights{box-sizing:border-box;max-width:1100px;margin:24px auto 0;padding:20px 24px 24px;border-top:1px solid #d7d7d2;font-family:inherit;font-size:12px;line-height:1.8;letter-spacing:normal;color:inherit;overflow-wrap:anywhere}.of-rights p{margin:0 0 4px;font-size:12px;line-height:1.8}.of-rights a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.of-rights{padding:18px 20px}}@media print{.of-rights{break-inside:avoid}}</style>
-
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기계와 생각 시각화 모음 | ourfuture studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #fcfbf7; --sheet: #fff; --ink: #1b2340; --muted: #535b68;
+  --line: #d8d7ce; --accent: #7a1f2e; --teal: #196568;
+  --serif: 'Noto Serif KR', Batang, serif;
+  --sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark; --paper: #151b29; --sheet: #1b2334; --ink: #efede7;
+    --muted: #bbc0cb; --line: #444a58; --accent: #f0a5a5; --teal: #86cabe;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark; --paper: #151b29; --sheet: #1b2334; --ink: #efede7;
+  --muted: #bbc0cb; --line: #444a58; --accent: #f0a5a5; --teal: #86cabe;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 clamp(16px, 4vw, 64px) 36px; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
+.wrap { max-width: 1240px; margin-inline: auto; }
+h1, h2, h3, p, figure, ol { margin: 0; }
+a { color: inherit; text-underline-offset: .25em; }
+button, select, input { font: inherit; }
+:where(a, button, select, input):focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 15px 13px; border-bottom: 1px solid var(--ink); }
+.brand { color: var(--ink); font: 600 1.35rem/1.3 var(--sans); letter-spacing: -.065em; text-decoration: none; }
+.brand span, .d { color: var(--accent); }
+.masthead > span { color: var(--muted); font-size: .88rem; }
+.opening { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(24px, 5vw, 84px); align-items: center; padding-block: clamp(26px, 3.6vw, 52px); }
+.eyebrow { color: var(--teal); font-weight: 600; font-size: .9rem; }
+h1 { margin: 10px 0 16px; font: 600 clamp(2.25rem, 4.4vw, 4rem)/1.23 var(--serif); letter-spacing: -.08em; }
+.lede { max-width: 35em; color: var(--muted); font-size: clamp(1rem, 1.23vw, 1.12rem); }
+.browse { display: inline-block; margin-top: 18px; padding: 8px 15px; border: 1px solid var(--accent); border-radius: 3px; color: var(--paper); background: var(--accent); font-weight: 600; text-decoration: none; }
+.browse:hover { text-decoration: underline; }
+.feature { display: block; min-width: 0; padding: clamp(17px, 2vw, 27px); background: #202c41; color: #f3f2e8; border: 1px solid #384659; border-radius: 4px; text-decoration: none; }
+.feature:hover .feature-link { text-decoration-thickness: 2px; }
+.feature-head, .feature-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.feature-head { color: #d0dddd; font-size: .85rem; }
+.feature-head b { color: #f7f3e5; font: 500 1.02rem/1.4 var(--sans); }
+.feature-art { margin-block: 15px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.window { display: grid; justify-items: center; gap: 6px; }
+.matrix { width: clamp(74px, 6.5vw, 100px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 2px; border: 1px solid #a2abba; background: #85909e; }
+.matrix > span { display: grid; place-items: center; color: var(--ink); background: var(--sheet); aspect-ratio: 1; font: 500 .82rem var(--mono); }
+.matrix .on { color: var(--sheet); background: var(--ink); }
+.output { color: #d8e3e1; font: .95rem/1.5 var(--mono); }
+.output strong { color: #fff3c6; font-size: 1.25rem; }
+.motion { color: #cee0df; text-align: center; font-size: .85rem; }
+.motion span { display: block; font: 1.45rem/1.2 var(--mono); }
+.feature-foot { border-top: 1px solid #637084; padding-top: 10px; font-size: .9rem; }
+.feature-link { color: #faf4df; text-decoration: underline; text-underline-offset: .26em; }
+.rule { color: #d2dfde; }
+.library { padding-top: 22px; border-top: 1px solid var(--ink); scroll-margin-top: 12px; }
+.library-head, .filter-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.filter-tools { display: grid; grid-template-columns: auto minmax(0, 17rem); }
+.library-head { justify-content: space-between; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.library h2 { font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.4 var(--serif); letter-spacing: -.055em; }
+input, select { padding: 6px 9px; min-height: 39px; border: 1px solid var(--line); border-radius: 3px; background: var(--sheet); color: var(--ink); font-size: .94rem; }
+input { width: min(100%, 17rem); }
+input::placeholder { color: var(--muted); }
+select { max-width: 100%; }
+.coverage { display: flex; align-items: baseline; gap: 12px; }
+#match-count { font-size: .9rem; color: var(--teal); }
+.groups { columns: 2; column-gap: clamp(28px, 5vw, 78px); }
+.group { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; margin: 25px 0 5px; }
+.group h3 { display: flex; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font: 600 1.23rem/1.45 var(--serif); letter-spacing: -.035em; }
+.group-id, .lesson .mono, .cnt { font-family: var(--mono); }
+.group-id { color: var(--accent); font-size: .8rem; letter-spacing: .04em; }
+ol { list-style: none; padding: 0; }
+li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; border-bottom: 1px solid var(--line); }
+.lesson { display: grid; flex: 1 1 220px; grid-template-columns: 4.1rem minmax(0, 1fr); gap: .3rem; align-items: baseline; padding: 10px 0; text-decoration: none; }
+.lesson:hover .lesson-name { color: var(--accent); text-decoration: underline; }
+.lesson .mono { color: var(--teal); font-size: .8rem; }
+.cnt { font: .78rem/1.5 var(--sans); color: var(--muted); }
+.notes { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.notes p + p { margin-top: 6px; }
+.empty { padding-block: 25px; }
+.empty button { margin-top: 10px; border: 1px solid var(--line); border-radius: 2px; padding: 5px 12px; color: var(--ink); background: var(--sheet); cursor: pointer; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 770px) {
+  .opening { grid-template-columns: 1fr; gap: 20px; }
+  .feature { max-width: 620px; }
+  .groups { column-gap: 28px; }
+}
+@media (max-width: 620px) {
+  .groups { columns: 1; }
+  .library-head { align-items: flex-start; gap: 9px; }
+  .filter-tools { width: 100%; gap: 8px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .filter-tools input, .filter-tools select { width: 100%; min-width: 0; }
+  .group { margin-top: 20px; }
+}
+@media (max-width: 400px) {
+  .opening { padding-block: 20px; }
+  .feature { padding: 14px; }
+  .feature-foot { align-items: flex-start; }
+  .output { font-size: .82rem; }
+  li { gap: 0 6px; }
+  .cnt { margin: -5px 0 6px 4.4rem; }
+}
+  </style>
+<style data-site-rights-style="1">.of-rights{box-sizing:border-box;max-width:1100px;margin:24px auto 0;padding:20px 24px 24px;border-top:1px solid #d7d7d2;font-family:inherit;font-size:12px;line-height:1.8;letter-spacing:normal;color:inherit;overflow-wrap:anywhere}.of-rights p{margin:0 0 4px;font-size:12px;line-height:1.8}.of-rights a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.of-rights{padding:18px 20px}}@media print{.of-rights{break-inside:avoid}}</style>
 <link rel="describedby" href="/llms.txt" type="text/plain">
 <link rel="canonical" href="https://ourfuture-studio.github.io/viz/">
 <meta name="description" content="머신러닝·신경망·통계의 원리를 입력과 조건을 바꿔 살펴보는 인터랙티브 시각화 학습실입니다.">
-</head><body><div class="wrap">
-<div class="mono">기계와 생각 · 시각화 모음 · v1</div>
-<h1>머신러닝을 손으로 만져 보기<span class="d">.</span></h1>
-<p class="lede">시리즈 지도의 그룹 순서로 정리한 인터랙티브 그래프 29개와, 블로그 기술 노트에 딸린 2개입니다. 데이터는 모두 직접 만든 가상 데이터이고, 화면의 수치는 브라우저가 직접 계산한 값입니다.</p>
-<section><p class="mono gnum">02</p><h2>데이터 준비</h2><ol><li><a href="07-scaling-leakage.html"><span class="mono">VIZ-07</span>스케일링은 언제 해야 할까<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">03</p><h2>거리·K-NN·SVM</h2><ol><li><a href="01-scaling-knn.html"><span class="mono">VIZ-01</span>단위를 바꾸면 이웃도 바뀔까<span class="d">.</span></a></li><li><a href="02-distance-shapes.html"><span class="mono">VIZ-02</span>같은 거리 1은 어떤 모양일까<span class="d">.</span></a></li><li><a href="03-knn-k-boundary.html"><span class="mono">VIZ-03</span>K를 키우면 경계는 어떻게 변할까<span class="d">.</span></a></li><li><a href="04-knn-vote-vs-mean.html"><span class="mono">VIZ-04</span>이웃의 답은 어떻게 모을까<span class="d">.</span></a></li><li><a href="05-knn-predict-cost.html"><span class="mono">VIZ-05</span>K-NN은 정말 학습하지 않을까<span class="d">.</span></a></li><li><a href="06-k-in-knn-vs-kmeans.html"><span class="mono">VIZ-06</span>K-NN의 K와 K-means의 K는 같을까<span class="d">.</span></a></li><li><a href="13-svm-margin.html"><span class="mono">VIZ-13</span>경계를 정하는 건 어떤 점들일까<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">04</p><h2>회귀·확률</h2><ol><li><a href="08-least-squares-squares.html"><span class="mono">VIZ-08</span>왜 오차를 제곱할까<span class="d">.</span></a></li><li><a href="09-gradient-descent-lr.html"><span class="mono">VIZ-09</span>학습률이 크면 무슨 일이 생길까<span class="d">.</span></a></li><li><a href="10-polynomial-overfit.html"><span class="mono">VIZ-10</span>차수를 올리면 더 잘 맞을까<span class="d">.</span></a></li><li><a href="11-sigmoid-threshold.html"><span class="mono">VIZ-11</span>확률 0.5가 늘 기준일까<span class="d">.</span></a></li><li><a href="12-bayes-1000-grid.html"><span class="mono">VIZ-12</span>양성이면 정말 병에 걸린 걸까<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">05</p><h2>나무·앙상블</h2><ol><li><a href="14-tree-gini-split.html"><span class="mono">VIZ-14</span>나무는 어디를 자를까<span class="d">.</span></a></li><li><a href="15-bagging-vs-boosting.html"><span class="mono">VIZ-15</span>여러 모델은 어떻게 힘을 합칠까<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">06</p><h2>군집·연관·차원축소</h2><ol><li><a href="16-kmeans-steps.html"><span class="mono">VIZ-16</span>K-means는 어떻게 군집을 찾을까<span class="d">.</span></a></li><li><a href="17-pca-rotate.html"><span class="mono">VIZ-17</span>주성분은 어느 방향일까<span class="d">.</span></a></li><li><a href="18-association-rules.html"><span class="mono">VIZ-18</span>‘같이 산다’를 숫자로 말하면<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">07</p><h2>신경망·심화 기법</h2><ol><li><a href="19-neuron-is-logistic.html"><span class="mono">VIZ-19</span>뉴런 하나는 무엇을 계산할까<span class="d">.</span></a></li><li><a href="20-hidden-layer-boundary.html"><span class="mono">VIZ-20</span>은닉층은 경계를 어떻게 구부릴까<span class="d">.</span></a></li><li><a href="21-vanishing-gradient.html"><span class="mono">VIZ-21</span>층이 깊어지면 기울기는 어디로 갈까<span class="d">.</span></a></li><li><a href="22-backprop-graph.html"><span class="mono">VIZ-22</span>역전파는 무엇을 거꾸로 전할까<span class="d">.</span></a></li><li><a href="23-convolution-slide.html"><span class="mono">VIZ-23</span>작은 계산이, 특징 지도가 된다<span class="d">.</span></a></li><li><a href="31-shift-filter-pool.html"><span class="mono">VIZ-31</span>같은 세로획을 옮기면 무엇이 남을까<span class="d">.</span></a><span class="mono cnt">시즌 14·17·18편</span></li><li><a href="24-attention-heatmap.html"><span class="mono">VIZ-24</span>어텐션은 정보를 어떻게 모을까<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">08</p><h2>검증·성능평가</h2><ol><li><a href="25-metric-denominator.html"><span class="mono">VIZ-25</span>이 지표의 분모는 무엇일까<span class="d">.</span></a></li><li><a href="26-roc-draw.html"><span class="mono">VIZ-26</span>ROC 곡선은 어떻게 그려질까<span class="d">.</span></a></li><li><a href="27-kfold-blocks.html"><span class="mono">VIZ-27</span>교차검증은 왜 여러 번 나눌까<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">09</p><h2>과적합·튜닝·활용</h2><ol><li><a href="28-data-drift.html"><span class="mono">VIZ-28</span>작년 모델이 올해 틀리는 이유는<span class="d">.</span></a></li></ol></section><section><p class="mono gnum">+</p><h2>기술 노트와 함께 보기</h2><ol><li><a href="29-scoring-guess.html"><span class="mono">VIZ-29</span>모르면 찍는 게 이득일까<span class="d">.</span></a><span class="mono cnt">기술 노트 01</span></li><li><a href="30-tam-self-check.html"><span class="mono">VIZ-30</span>쉬운데 왜 안 쓸까<span class="d">.</span></a><span class="mono cnt">기술 노트 02</span></li></ol></section>
-<div class="notes">
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead"><a class="brand" href="https://ourfuture-studio.github.io/">ourfuture studio<span>.</span></a><span>시각화 모음</span></header>
+    <main>
+      <div class="opening">
+        <div>
+          <p class="eyebrow">기계와 생각</p>
+          <h1>머신러닝을<br>손으로 만져 보기<span class="d">.</span></h1>
+          <p class="lede">점 하나를 옮기거나 입력값 하나를 바꿔 보세요. 이웃의 선택부터 신경망의 출력까지, 그래프와 계산값을 함께 읽는 31개 실습입니다.</p>
+          <a class="browse" href="#library">주제별 실습 찾기</a>
+        </div>
+        <a class="feature" href="23-convolution-slide.html" aria-label="같은 필터를 옮기면 무엇이 달라질까? 합성곱 실습 열기">
+          <div class="feature-head"><b>같은 필터, 이웃한 두 창</b><span>VIZ-23 · CNN 합성곱</span></div>
+          <div class="feature-art" aria-hidden="true">
+            <span class="window"><span class="matrix" aria-hidden="true"><span>0</span><span class="on">1</span><span class="on">1</span><span>0</span><span class="on">1</span><span>0</span><span>0</span><span class="on">1</span><span>0</span></span><span class="output">6 − 1 = <strong>5</strong></span></span>
+            <span class="motion">한 칸 이동<span>→</span></span>
+            <span class="window"><span class="matrix" aria-hidden="true"><span class="on">1</span><span class="on">1</span><span class="on">1</span><span class="on">1</span><span>0</span><span>0</span><span class="on">1</span><span>0</span><span>0</span></span><span class="output">2 − 4 = <strong>−2</strong></span></span>
+          </div>
+          <div class="feature-foot"><span class="rule">가운데 열의 합 × 2 − 양옆 열의 합</span><span class="feature-link">실습 열기</span></div>
+        </a>
+      </div>
+      <section id="library" class="library" aria-labelledby="library-title">
+        <div class="library-head">
+          <div class="coverage"><h2 id="library-title">주제별 실습</h2><span id="match-count" role="status">31개</span></div>
+          <div id="filter-tools" class="filter-tools" hidden>
+            <label for="topic" class="visually-hidden">실습 주제</label>
+            <select id="topic"><option value="">모든 주제</option><option value="topic-data">데이터 준비</option><option value="topic-distance">거리·K-NN·SVM</option><option value="topic-regression">회귀·확률</option><option value="topic-trees">나무·앙상블</option><option value="topic-clusters">군집·연관·차원축소</option><option value="topic-neural">신경망·심화 기법</option><option value="topic-evaluation">검증·성능평가</option><option value="topic-drift">과적합·튜닝·활용</option><option value="topic-notes">기술 노트와 함께 보기</option></select>
+            <label for="lesson-search" class="visually-hidden">실습 검색</label>
+            <input id="lesson-search" type="search" placeholder="개념·제목·번호 검색" autocomplete="off">
+          </div>
+        </div>
+        <div class="groups">
+        <section class="group" id="topic-data" aria-labelledby="heading-data">
+          <h3 id="heading-data"><span class="group-id">02</span> 데이터 준비</h3>
+          <ol>
+          <li data-keywords="정보 누수 훈련 테스트 표준화"><a class="lesson" href="07-scaling-leakage.html"><span class="mono">VIZ-07</span><span class="lesson-name">스케일링은 언제 해야 할까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-distance" aria-labelledby="heading-distance">
+          <h3 id="heading-distance"><span class="group-id">03</span> 거리·K-NN·SVM</h3>
+          <ol>
+          <li data-keywords="정규화 표준화 거리 knn 최근접 이웃"><a class="lesson" href="01-scaling-knn.html"><span class="mono">VIZ-01</span><span class="lesson-name">단위를 바꾸면 이웃도 바뀔까?</span></a></li>
+          <li data-keywords="유클리드 맨해튼 민코프스키 거리"><a class="lesson" href="02-distance-shapes.html"><span class="mono">VIZ-02</span><span class="lesson-name">같은 거리 1은 어떤 모양일까?</span></a></li>
+          <li data-keywords="최근접 이웃 결정 경계 knn"><a class="lesson" href="03-knn-k-boundary.html"><span class="mono">VIZ-03</span><span class="lesson-name">K를 키우면 경계는 어떻게 변할까?</span></a></li>
+          <li data-keywords="회귀 분류 평균 투표 knn"><a class="lesson" href="04-knn-vote-vs-mean.html"><span class="mono">VIZ-04</span><span class="lesson-name">이웃의 답은 어떻게 모을까?</span></a></li>
+          <li data-keywords="계산 비용 거리 knn"><a class="lesson" href="05-knn-predict-cost.html"><span class="mono">VIZ-05</span><span class="lesson-name">K-NN은 정말 학습하지 않을까?</span></a></li>
+          <li data-keywords="군집 분류 최근접 이웃 kmeans"><a class="lesson" href="06-k-in-knn-vs-kmeans.html"><span class="mono">VIZ-06</span><span class="lesson-name">K-NN의 K와 K-means의 K는 같을까?</span></a></li>
+          <li data-keywords="서포트 벡터 마진 분류"><a class="lesson" href="13-svm-margin.html"><span class="mono">VIZ-13</span><span class="lesson-name">경계를 정하는 건 어떤 점들일까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-regression" aria-labelledby="heading-regression">
+          <h3 id="heading-regression"><span class="group-id">04</span> 회귀·확률</h3>
+          <ol>
+          <li data-keywords="최소제곱 선형 회귀 손실 잔차"><a class="lesson" href="08-least-squares-squares.html"><span class="mono">VIZ-08</span><span class="lesson-name">왜 오차를 제곱할까?</span></a></li>
+          <li data-keywords="경사하강법 학습률"><a class="lesson" href="09-gradient-descent-lr.html"><span class="mono">VIZ-09</span><span class="lesson-name">학습률이 크면 무슨 일이 생길까?</span></a></li>
+          <li data-keywords="다항 회귀 과적합"><a class="lesson" href="10-polynomial-overfit.html"><span class="mono">VIZ-10</span><span class="lesson-name">차수를 올리면 더 잘 맞을까?</span></a></li>
+          <li data-keywords="분류 임계값 시그모이드"><a class="lesson" href="11-sigmoid-threshold.html"><span class="mono">VIZ-11</span><span class="lesson-name">확률 0.5가 늘 기준일까?</span></a></li>
+          <li data-keywords="베이즈 기저율 조건부 확률"><a class="lesson" href="12-bayes-1000-grid.html"><span class="mono">VIZ-12</span><span class="lesson-name">양성이면 정말 병에 걸린 걸까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-trees" aria-labelledby="heading-trees">
+          <h3 id="heading-trees"><span class="group-id">05</span> 나무·앙상블</h3>
+          <ol>
+          <li data-keywords="결정트리 지니 불순도"><a class="lesson" href="14-tree-gini-split.html"><span class="mono">VIZ-14</span><span class="lesson-name">나무는 어디를 자를까?</span></a></li>
+          <li data-keywords="배깅 부스팅 앙상블"><a class="lesson" href="15-bagging-vs-boosting.html"><span class="mono">VIZ-15</span><span class="lesson-name">여러 모델은 어떻게 힘을 합칠까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-clusters" aria-labelledby="heading-clusters">
+          <h3 id="heading-clusters"><span class="group-id">06</span> 군집·연관·차원축소</h3>
+          <ol>
+          <li data-keywords="군집 중심 kmeans"><a class="lesson" href="16-kmeans-steps.html"><span class="mono">VIZ-16</span><span class="lesson-name">K-means는 어떻게 군집을 찾을까?</span></a></li>
+          <li data-keywords="주성분 분석 PCA 차원 축소"><a class="lesson" href="17-pca-rotate.html"><span class="mono">VIZ-17</span><span class="lesson-name">주성분은 어느 방향일까?</span></a></li>
+          <li data-keywords="장바구니 연관 분석 지지도 신뢰도 향상도"><a class="lesson" href="18-association-rules.html"><span class="mono">VIZ-18</span><span class="lesson-name">‘같이 산다’를 어떻게 수치로 나타낼까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-neural" aria-labelledby="heading-neural">
+          <h3 id="heading-neural"><span class="group-id">07</span> 신경망·심화 기법</h3>
+          <ol>
+          <li data-keywords="로지스틱 뉴런 가중합"><a class="lesson" href="19-neuron-is-logistic.html"><span class="mono">VIZ-19</span><span class="lesson-name">뉴런 하나는 무엇을 계산할까?</span></a></li>
+          <li data-keywords="신경망 은닉층 결정 경계"><a class="lesson" href="20-hidden-layer-boundary.html"><span class="mono">VIZ-20</span><span class="lesson-name">은닉층은 경계를 어떻게 구부릴까?</span></a></li>
+          <li data-keywords="기울기 소실 활성화"><a class="lesson" href="21-vanishing-gradient.html"><span class="mono">VIZ-21</span><span class="lesson-name">층이 깊어지면 기울기는 어디로 갈까?</span></a></li>
+          <li data-keywords="역전파 미분 그래디언트"><a class="lesson" href="22-backprop-graph.html"><span class="mono">VIZ-22</span><span class="lesson-name">역전파는 무엇을 거꾸로 전할까?</span></a></li>
+          <li data-keywords="CNN 합성곱 컨볼루션 필터 특징 지도"><a class="lesson" href="23-convolution-slide.html"><span class="mono">VIZ-23</span><span class="lesson-name">같은 필터를 옮기면 무엇이 달라질까?</span></a></li>
+          <li data-keywords="CNN 합성곱 필터 풀링 LeNet"><a class="lesson" href="31-shift-filter-pool.html"><span class="mono">VIZ-31</span><span class="lesson-name">같은 세로획을 옮기면 무엇이 남을까?</span></a><span class="mono cnt">시즌 14·17·18편</span></li>
+          <li data-keywords="어텐션 트랜스포머 가중합 softmax"><a class="lesson" href="24-attention-heatmap.html"><span class="mono">VIZ-24</span><span class="lesson-name">어텐션은 정보를 어떻게 모을까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-evaluation" aria-labelledby="heading-evaluation">
+          <h3 id="heading-evaluation"><span class="group-id">08</span> 검증·성능평가</h3>
+          <ol>
+          <li data-keywords="혼동행렬 정밀도 재현율 분류 지표"><a class="lesson" href="25-metric-denominator.html"><span class="mono">VIZ-25</span><span class="lesson-name">이 지표의 분모는 무엇일까?</span></a></li>
+          <li data-keywords="ROC 곡선 AUC 임계값"><a class="lesson" href="26-roc-draw.html"><span class="mono">VIZ-26</span><span class="lesson-name">ROC 곡선은 어떻게 그려질까?</span></a></li>
+          <li data-keywords="교차검증 kfold 데이터 분할"><a class="lesson" href="27-kfold-blocks.html"><span class="mono">VIZ-27</span><span class="lesson-name">교차검증은 왜 여러 번 나눌까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-drift" aria-labelledby="heading-drift">
+          <h3 id="heading-drift"><span class="group-id">09</span> 과적합·튜닝·활용</h3>
+          <ol>
+          <li data-keywords="데이터 드리프트 분포 변화"><a class="lesson" href="28-data-drift.html"><span class="mono">VIZ-28</span><span class="lesson-name">작년 모델이 올해 틀리는 이유는 무엇일까?</span></a></li>
+          </ol>
+        </section>
+        <section class="group" id="topic-notes" aria-labelledby="heading-notes">
+          <h3 id="heading-notes"><span class="group-id">+</span> 기술 노트와 함께 보기</h3>
+          <ol>
+          <li data-keywords="기댓값 감점 채점"><a class="lesson" href="29-scoring-guess.html"><span class="mono">VIZ-29</span><span class="lesson-name">모르면 찍는 게 이득일까?</span></a><span class="mono cnt">기술 노트 01</span></li>
+          <li data-keywords="기술수용모델 TAM 유용성 용이성"><a class="lesson" href="30-tam-self-check.html"><span class="mono">VIZ-30</span><span class="lesson-name">쉬운데 왜 안 쓸까?</span></a><span class="mono cnt">기술 노트 02</span></li>
+          </ol>
+        </section>
+        </div>
+        <div class="empty" id="no-results" hidden><p>조건에 맞는 실습을 찾지 못했습니다.</p><button type="button" id="reset-filter">전체 실습 보기</button></div>
+      </section>
+    </main>
+    <div class="notes">
 
 <p>ourfuture studio · 새로운 지식, 뜻밖의 연결<span class="d">.</span></p>
-</div></div><aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
-</body></html>
+</div>
+  </div>
+
+<script>
+  const filterTools = document.getElementById('filter-tools');
+  const topic = document.getElementById('topic');
+  const search = document.getElementById('lesson-search');
+  const groups = [...document.querySelectorAll('.group')];
+  const counter = document.getElementById('match-count');
+  const empty = document.getElementById('no-results');
+
+  function filterLessons() {
+    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visibleLessons = 0;
+    for (const group of groups) {
+      const heading = group.querySelector('h3').textContent.toLowerCase();
+      let count = 0;
+      for (const row of group.querySelectorAll('li')) {
+        const link = row.querySelector('a');
+        const terms = [heading, link.textContent, link.getAttribute('href'), row.dataset.keywords].join(' ').toLowerCase();
+        row.hidden = (topic.value !== '' && topic.value !== group.id) || !words.every(word => terms.includes(word));
+        if (!row.hidden) count++;
+      }
+      group.hidden = count === 0;
+      visibleLessons += count;
+    }
+    counter.textContent = visibleLessons + '개';
+    empty.hidden = visibleLessons !== 0;
+  }
+
+  filterTools.hidden = false;
+  search.addEventListener('input', filterLessons);
+  topic.addEventListener('change', filterLessons);
+  document.getElementById('reset-filter').addEventListener('click', () => {
+    search.value = '';
+    topic.value = '';
+    filterLessons();
+    search.focus();
+  });
+</script>
+<aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
+</body>
+</html>

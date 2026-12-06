@@ -90,7 +90,7 @@ body.shorts .insight{padding:14px 16px;margin:16px 0}
 
   <figure>
     <svg id="plot" viewBox="0 0 690 590" role="img" aria-label="선형 SVM 결정 경계와 마진"></svg>
-    <figcaption class="mono">● 범주 A(+1) · ○ 범주 B(−1) · 실선 = 결정 경계 · 점선 = 마진(w·x+b = ±1) · 굵은 강조색 테두리 = 서포트 벡터 · 옅은 선 = 마지막 드래그 전 경계</figcaption>
+    <figcaption class="mono">● 범주 A(+1) · ○ 범주 B(−1) · 실선은 결정 경계, 점선은 f(x) = ±1입니다. 양 끝에 눈금이 있는 선분은 두 점선 사이의 수직 거리를 잽니다. 이중 테두리는 서포트 벡터, 옅은 선은 점을 옮기기 전의 경계입니다.</figcaption>
   </figure>
 
   <div class="insight">
@@ -105,9 +105,9 @@ body.shorts .insight{padding:14px 16px;margin:16px 0}
   <p class="formula" id="formula"></p>
 
   <div class="notes">
-    <p>소프트 마진 선형 SVM: ½‖w‖² + C·Σ max(0, 1 − yᵢ(w·xᵢ + b))를 최소화합니다. 이 페이지는 쌍대 문제를 SMO(LIBSVM과 같은 ‘최대 위반 쌍’ 선택, 선형 커널)로 브라우저에서 직접 풉니다. KKT 위반량이 10⁻⁷ 아래가 될 때까지 반복하며, 화면의 수치는 그 계산 결과입니다.</p>
-    <p>서포트 벡터는 쌍대 변수 αᵢ &gt; 0인 점, 곧 마진 위(yᵢf(xᵢ) = 1)이거나 마진 안·반대편(yᵢf(xᵢ) &lt; 1)에 있는 점입니다. 마진 폭 2/‖w‖은 두 점선 사이의 거리이며, 좌표 단위로 잽니다.</p>
-    <p>C가 크면 침범에 큰 벌점을 주어 하드 마진에 가까워지고(좁은 길), C가 작으면 침범을 더 봐주는 대신 ‖w‖를 줄여 길이 넓어지고 서포트 벡터가 늘어납니다. C의 효과는 좌표의 척도에 따라 달라집니다.</p>
+    <p>소프트 마진 선형 SVM은 ½‖w‖² + C·Σ max(0, 1 − yᵢ(w·xᵢ + b))를 최소화합니다. 이 실습은 선형 커널에서 최대 위반 쌍을 선택하는 SMO로 쌍대 문제를 풉니다. KKT 위반량의 목표는 10⁻⁷ 미만이며 반복 한도는 200,000회입니다. 실제 반복 횟수와 마지막 위반량은 위 표에 표시합니다.</p>
+    <p>이중 테두리는 학습 결과 αᵢ가 10⁻⁷보다 큰 점에 붙습니다. 점의 위치는 yᵢf(xᵢ)로 따로 판정합니다. 값이 1이면 자기 범주의 마진 선 위에 있고, 1보다 작으면 마진을 침범한 것입니다. 위치 판정에는 10⁻⁶의 수치 오차를 허용합니다.</p>
+    <p>결정 경계에서 각 점선까지 수직 거리는 1/‖w‖입니다. 두 거리를 더하면 그림에 표시한 폭 2/‖w‖이 됩니다. C를 키우면 같은 침범량에 매기는 비용이 커집니다. 현재 18개 점에서 마진 폭과 서포트 벡터 개수가 실제로 달라지는지는 슬라이더로 확인하세요. <a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote09.html">Cornell 강의 노트 · 점과 초평면 사이의 거리 및 소프트 마진</a></p>
     <p>ourfuture studio · 새로운 지식, 뜻밖의 연결<span style="color:var(--accent)">.</span></p>
   </div>
 </div>
@@ -198,6 +198,44 @@ function svmTrain(X, y, C, eps, maxIter){
   }
   const angle = w => Math.atan2(w[1],w[0])*180/Math.PI;
 
+  function drawMarginRuler(parent, w, b, norm) {
+    const normal = w.map(value => value / norm);
+    const tangent = [-normal[1], normal[0]];
+    const middle = normal.map(value => -b * value / norm);
+    const half = normal.map(value => value / norm);
+    // Slide the ruler along f=0 until both ends (f=−1 and f=1) fit inside the axes.
+    let low = -Infinity, high = Infinity;
+    for (const [axis, range] of [XR, YR].entries()) {
+      const inset = Math.abs(half[axis]) + 0.18;
+      const start = range[0] + inset - middle[axis];
+      const end = range[1] - inset - middle[axis];
+      if (start > end) return;
+      const step = tangent[axis];
+      if (Math.abs(step) < 1e-10) {
+        if (start > 0 || end < 0) return;
+      } else {
+        low = Math.max(low, Math.min(start / step, end / step));
+        high = Math.min(high, Math.max(start / step, end / step));
+      }
+    }
+    if (low > high) return;
+    const ideal = (9 - middle[0]) * tangent[0] + (2 - middle[1]) * tangent[1];
+    const along = Math.max(low, Math.min(ideal, high));
+    const [x, y] = middle.map((coord, i) => coord + along * tangent[i]);
+    const color = css('--lining');
+    const width = fmt(2 / norm, 2);
+    const ruler = el('g', {id:'marginRuler', role:'img', 'aria-label':'두 점선의 수직 거리 '+width, 'pointer-events':'none'}, parent);
+    el('line', {x1:px(x-half[0]), y1:py(y-half[1]), x2:px(x+half[0]), y2:py(y+half[1]), stroke:color, 'stroke-width':3}, ruler);
+    for (const sign of [-1,1]) {
+      const cx = x + sign * half[0], cy = y + sign * half[1];
+      el('line', {x1:px(cx-.13*tangent[0]), y1:py(cy-.13*tangent[1]), x2:px(cx+.13*tangent[0]), y2:py(cy+.13*tangent[1]), stroke:color, 'stroke-width':3}, ruler);
+    }
+    const labelX = Math.max(px(XR[0])+38, Math.min(px(XR[1])-38, px(x)+29*tangent[0]));
+    const labelY = Math.max(py(YR[1])+20, Math.min(py(YR[0])-8, py(y)-29*tangent[1]));
+    el('text', {x:labelX, y:labelY, 'text-anchor':'middle', 'font-size':17, 'font-weight':600,
+      fill:color, stroke:css('--bg'), 'stroke-width':4, 'paint-order':'stroke'}, ruler).textContent = '폭 ' + width;
+  }
+
   function draw(){
     svg.innerHTML='';
     const big=document.body.classList.contains('shorts'), F=big?2:1;
@@ -214,18 +252,21 @@ function svmTrain(X, y, C, eps, maxIter){
     }
     const g=el('g',{'clip-path':'url(#clip)'});
     const {w,b}=model;
-    // 마진 띠
-    const up=lineSeg(w,b,1), dn=lineSeg(w,b,-1);
-    el('polygon',{points:[up[0],up[1],dn[1],dn[0]].map(p=>px(p[0])+','+py(p[1])).join(' '),fill:box,opacity:.9},g);
-    // 드래그 전 경계(유령)
-    if(ghost){
-      const s=lineSeg(ghost.w,ghost.b,0);
-      el('line',{x1:px(s[0][0]),y1:py(s[0][1]),x2:px(s[1][0]),y2:py(s[1][1]),stroke:label,'stroke-width':5*F,opacity:.28},g);
+    const nw = Math.hypot(...w);
+    const hasBoundary = nw >= 1e-10;
+    const hadBoundary = ghost && Math.hypot(...ghost.w) >= 1e-10;
+    if (hasBoundary) {
+      const up=lineSeg(w,b,1), dn=lineSeg(w,b,-1);
+      el('polygon',{points:[up[0],up[1],dn[1],dn[0]].map(p=>px(p[0])+','+py(p[1])).join(' '),fill:box,opacity:.9},g);
+      if(hadBoundary){
+        const s=lineSeg(ghost.w,ghost.b,0);
+        el('line',{x1:px(s[0][0]),y1:py(s[0][1]),x2:px(s[1][0]),y2:py(s[1][1]),stroke:label,'stroke-width':5*F,opacity:.28},g);
+      }
+      [up,dn].forEach(s=>el('line',{x1:px(s[0][0]),y1:py(s[0][1]),x2:px(s[1][0]),y2:py(s[1][1]),stroke:ink,'stroke-width':1.3*F,'stroke-dasharray':`${6*F} ${5*F}`},g));
+      const s0=lineSeg(w,b,0);
+      el('line',{x1:px(s0[0][0]),y1:py(s0[0][1]),x2:px(s0[1][0]),y2:py(s0[1][1]),stroke:ink,'stroke-width':2*F},g);
+      if (!big) drawMarginRuler(g, w, b, nw);
     }
-    [up,dn].forEach(s=>el('line',{x1:px(s[0][0]),y1:py(s[0][1]),x2:px(s[1][0]),y2:py(s[1][1]),stroke:ink,'stroke-width':1.3*F,'stroke-dasharray':`${6*F} ${5*F}`},g));
-    const s0=lineSeg(w,b,0);
-    el('line',{x1:px(s0[0][0]),y1:py(s0[0][1]),x2:px(s0[1][0]),y2:py(s0[1][1]),stroke:ink,'stroke-width':2*F},g);
-    // 마진 폭 표시(경계에 수직인 화살표 대신 가는 선)
     // 점
     P.forEach((p,i)=>{
       const sv=model.sv[i], R=(sv?8:6.5)*F;
@@ -249,17 +290,21 @@ function svmTrain(X, y, C, eps, maxIter){
     const t2=el('text',{x:lx2+22*F,y:ly,'font-size':13*F,fill:label}); t2.textContent='서포트 벡터';
 
     // 수치
-    const nw=Math.hypot(w[0],w[1]), width=2/nw;
+    const width = hasBoundary ? 2/nw : null;
+    const widthText = hasBoundary ? fmt(width,2) : '측정 불가';
     const nsv=model.sv.filter(Boolean).length;
-    const nBound=model.alpha.filter(a=>a>=C*(1-1e-6)).length;
     const yf=P.map(p=>p[2]*(w[0]*p[0]+w[1]*p[1]+b));
+    const onMargin=yf.filter(v=>Math.abs(v-1)<=1e-6).length;
     const inside=yf.filter(v=>v<1-1e-6).length, wrong=yf.filter(v=>v<0).length;
     document.getElementById('cOut').textContent=fmtC(C);
-    document.getElementById('params').textContent=`C = ${fmtC(C)} · 마진 폭 ${fmt(width,2)} · 서포트 벡터 ${nsv}개`;
+    document.getElementById('params').textContent=`C = ${fmtC(C)} · 마진 폭 ${widthText} · 서포트 벡터 ${nsv}개`;
 
     let res, ex, exS;
-    res = `마진 폭 2/‖w‖ = <b>${fmt(width,2)}</b> · 서포트 벡터 <b>${nsv}개</b>`;
-    if(lastDrag){
+    res = `마진 폭 2/‖w‖ = <b>${widthText}</b> · 서포트 벡터 <b>${nsv}개</b>`;
+    if (!hasBoundary) {
+      ex = '가중치 벡터가 수치상 0입니다. 모든 위치의 결정 함수 값이 같아 두 마진 선 사이의 거리를 잴 수 없습니다.';
+      exS = ex;
+    } else if(lastDrag && hadBoundary){
       const dAng=Math.abs(((angle(w)-angle(ghost.w)+540)%360)-180);
       const dOff=Math.abs(b/nw - ghost.b/Math.hypot(ghost.w[0],ghost.w[1]));
       const dWid=Math.abs(width-2/Math.hypot(ghost.w[0],ghost.w[1]));
@@ -283,7 +328,7 @@ function svmTrain(X, y, C, eps, maxIter){
         (inside? ` 지금 C에서는 ${inside}개 점이 마진 안으로 들어와 있습니다(침범 허용${wrong?`, 그중 ${wrong}개는 경계 반대편`:''}).`:'');
       exS = `경계를 정하는 건 굵은 테두리의 <b>${nsv}개 점</b>뿐입니다.`;
     }
-    document.getElementById('result').innerHTML = big? `마진 폭 <b>${fmt(width,2)}</b> · 서포트 벡터 <b>${nsv}개</b>` : res;
+    document.getElementById('result').innerHTML = big? `마진 폭 <b>${widthText}</b> · 서포트 벡터 <b>${nsv}개</b>` : res;
     document.getElementById('explain').innerHTML = big?exS:ex;
 
     const obj = 0.5*nw*nw + C*yf.reduce((s,v)=>s+Math.max(0,1-v),0);
@@ -292,13 +337,15 @@ function svmTrain(X, y, C, eps, maxIter){
       ['w = (w₁, w₂)', `(${fmt(w[0],4)}, ${fmt(w[1],4)})`],
       ['b', fmt(b,4)],
       ['‖w‖', fmt(nw,4)],
-      ['서포트 벡터 (마진 위 / 마진 안·반대편)', `${nsv}개 (${nsv-nBound} / ${nBound})`],
-      ['마진 안쪽 점 · 잘못 분류된 점', `${inside}개 · ${wrong}개`],
+      ['서포트 벡터 (αᵢ > 10⁻⁷)', `${nsv}개`],
+      ['자기 범주의 마진 선 위 / 마진 침범', `${onMargin}개 / ${inside}개`],
+      ['침범한 점 중 결정 경계 반대편', `${wrong}개`],
       ['목적함수 ½‖w‖² + CΣξ (쌍대 목적함수)', `${fmt(obj,5)} (${fmt(dual,5)})`],
       ['SMO 반복 · 최종 KKT 위반량', `${model.iter}회 · ${Math.max(0,model.gap).toExponential(1)}`]
     ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
     document.getElementById('formula').textContent =
-      `결정 함수 f(x) = ${fmt(w[0],3)}·x₁ + ${fmt(w[1],3)}·x₂ ${b<0?'−':'+'} ${fmt(Math.abs(b),3)} · 마진 폭 = 2/‖w‖ = 2/${fmt(nw,4)} = ${fmt(width,3)}`;
+      `결정 함수 f(x) = ${fmt(w[0],3)}·x₁ + ${fmt(w[1],3)}·x₂ ${b<0?'−':'+'} ${fmt(Math.abs(b),3)}` +
+      (hasBoundary ? ` · 마진 폭 = 2/‖w‖ = 2/${fmt(nw,4)} = ${fmt(width,3)}` : ' · 마진 폭 측정 불가');
   }
 
   // 슬라이더
@@ -343,6 +390,346 @@ function svmTrain(X, y, C, eps, maxIter){
   draw();
 })();
 </script>
-<aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
+<!-- studio-lesson:start -->
+<style>/* Keep the rights notice below the fixed recording frame when the exporter adds it. */
+body.shorts:has(> .of-rights) { display: block; }
+body.shorts:has(> .of-rights) > .wrap { margin-inline: auto; }
+body.studio-mode {
+  --paper: #fcfbf7;
+  --sheet: #fff;
+  --studio-ink: #1b2340;
+  --soft-ink: #394258;
+  --quiet: #525e69;
+  --hairline: #d9d8cf;
+  --claret: #7a1f2e;
+  --teal: #196568;
+  --wash: #efefe7;
+  background: var(--paper);
+  color: var(--studio-ink);
+  padding: 0 clamp(16px, 4vw, 64px) 48px;
+  font-family: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.studio-mode {
+    --paper: #151b29; --sheet: #1a2234; --studio-ink: #eeeDE8; --soft-ink: #d4d6dc;
+    --quiet: #b5bbca; --hairline: #424959; --claret: #f0a5a5; --teal: #86cabe; --wash: #252e40;
+  }
+}
+:root[data-theme="dark"] body.studio-mode {
+  --paper: #151b29; --sheet: #1a2234; --studio-ink: #eeede8; --soft-ink: #d4d6dc;
+  --quiet: #b5bbca; --hairline: #424959; --claret: #f0a5a5; --teal: #86cabe; --wash: #252e40;
+}
+.wrap.studio-lesson { max-width: 1240px; min-width: 0; margin-inline: auto; }
+.studio-masthead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--studio-ink); padding: 15px 0 13px; margin: 0; }
+.studio-masthead .studio-brand { color: var(--studio-ink); text-decoration: none; font: 600 1.35rem/1.3 'IBM Plex Sans KR',sans-serif; letter-spacing: -.065em; }
+.studio-brand span { color: var(--claret); }
+.studio-collection { font-size: .93rem; color: var(--soft-ink); text-underline-offset: .26em; }
+.studio-opening { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(22px, 4vw, 64px); padding: clamp(22px, 3vw, 42px) 0; border: 0; border-bottom: 1px solid var(--hairline); }
+.studio-intro > :is(.mono, .eyebrow) { color: var(--teal); font: 500 .875rem/1.6 'IBM Plex Sans KR',sans-serif; letter-spacing: .01em; margin: 0; overflow-wrap: anywhere; }
+.studio-intro h1 { margin: 12px 0 16px; color: var(--studio-ink); font: 600 clamp(2.2rem, 3.55vw, 3.4rem)/1.28 'Noto Serif KR',Batang,serif; letter-spacing: -.075em; text-wrap: balance; overflow-wrap: anywhere; }
+.studio-intro h1 span { color: var(--claret); }
+.studio-prompt { margin: 0; max-width: 35em; color: var(--soft-ink); font-size: clamp(1rem, 1.24vw, 1.13rem); line-height: 1.72; }
+.studio-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.studio-preset { color: var(--claret); background: var(--sheet); border: 1px solid var(--claret); border-radius: 3px; padding: 7px 13px; font: 500 .94rem/1.55 'IBM Plex Sans KR',sans-serif; cursor: pointer; }
+.studio-preset[aria-pressed="true"] { color: var(--paper); background: var(--claret); }
+.studio-preset:hover { text-decoration: underline; text-underline-offset: .2em; }
+.studio-lesson :where(button, a, input, select, summary):focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.studio-reading { border-left: 2px solid var(--teal); padding-left: 12px; margin: 18px 0 0; }
+.studio-reading-label { display: block; font-size: .83rem; font-weight: 600; color: var(--teal); }
+.studio-reading-output { margin: 2px 0 0; color: var(--studio-ink); font-size: 1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.studio-stage { align-self: center; min-width: 0; overflow: hidden; border: 1px solid #34435a; border-radius: 4px; background: var(--sheet); }
+.studio-stage-head { margin: 0; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #202c41; color: #f4f3eb; }
+.studio-stage-name { font-size: .92rem; line-height: 1.5; font-weight: 500; }
+.studio-panel-tabs { display: none; }
+.studio-zoom { display: none; flex: none; border: 1px solid #8d9caa; border-radius: 3px; background: transparent; color: #f6f3e9; font: inherit; font-size: .82rem; line-height: 1.4; padding: 4px 7px; cursor: pointer; }
+.studio-viewport { overflow-x: auto; }
+.studio-canvas { width: 100%; min-width: 0; }
+.studio-canvas > figure, .studio-canvas > .panels, .studio-canvas > .figs { margin: 0; }
+.studio-canvas > figure { border: 0; }
+.studio-canvas figcaption { padding: 8px 12px; margin: 0; color: var(--quiet); font: .86rem/1.55 'IBM Plex Sans KR',sans-serif; letter-spacing: normal; }
+.studio-canvas :is(.panel, .matrix-head, #matrixLegend, #ruleBig, #legend, .cap) { margin-inline: 0; padding-inline: 12px; }
+.studio-canvas .matrix { width: calc(100% - 24px); margin: 0 12px; }
+.studio-canvas .matrix-head { margin-top: 15px; }
+.studio-canvas .tx { margin: 0; }
+.studio-canvas #ruleBig { display: block; margin-block: 8px 4px; }
+.studio-canvas :is(.panels, .figs) { padding: 8px; gap: 10px; }
+.studio-canvas .panel { padding: 6px; min-width: 0; }
+.studio-canvas .panel figure { border-color: var(--hairline); }
+.studio-controls-title { margin: 22px 0 8px; color: var(--studio-ink); font: 600 clamp(1.4rem, 2.2vw, 1.95rem)/1.45 'Noto Serif KR',Batang,serif; letter-spacing: -.045em; }
+.studio-lesson > .lede { margin: 0 0 12px; max-width: 900px; padding: 0; border: 0; font-size: 1rem; line-height: 1.75; color: var(--soft-ink); }
+.studio-lesson > :where(.controls, .topctl, .sliders, .qs, .board, .insight, .status, .stats, figure, .table-wrap, .tbl, .formula, .formulas, .studio-table-scroll, .notes, .cards, .check, .extra, .legend) { max-width: 920px; }
+.studio-lesson > :where(figure, .table-wrap, .tbl, .studio-table-scroll) { margin-top: 14px; }
+.studio-lesson .controls, .studio-lesson .topctl { margin-block: 15px; }
+.studio-lesson .controls :is(button, select), .studio-lesson .topctl button { min-height: 34px; }
+.studio-lesson .seg button[aria-pressed="true"] { background: var(--studio-ink); color: var(--paper); }
+.studio-lesson input[type="range"] { accent-color: var(--claret); }
+.studio-lesson > .insight { background: var(--wash); border-left: 3px solid var(--teal); border-radius: 0 3px 3px 0; padding: 14px 18px; }
+.studio-lesson > .insight .result { font-size: 1.2rem; }
+.studio-lesson .studio-table-scroll { overflow-x: auto; }
+.studio-lesson .notes { color: var(--quiet); border-color: var(--hairline); }
+.studio-lesson [hidden] { display: none !important; }
+@media (max-width: 820px) {
+  .studio-opening { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .studio-reading { margin-top: 12px; }
+  .studio-zoom { display: block; }
+  .studio-enlarged .studio-canvas { min-width: max(740px, 125%); }
+  .studio-enlarged svg { touch-action: pan-x pan-y; }
+}
+@media (max-width: 520px) {
+  body.studio-mode { padding-inline: 16px; }
+  .studio-masthead { padding-block: 12px; }
+  .studio-intro h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.35; }
+  .studio-opening { padding-block: 18px; }
+  .studio-actions { margin: 13px 0; }
+  .studio-stage-head { padding-inline: 10px; }
+  .studio-controls-title { margin-top: 18px; }
+  .studio-lesson > .controls { gap: 10px 14px; }
+  .studio-lesson .seg { flex-wrap: wrap; max-width: 100%; }
+  .studio-lesson .controls .seg button { padding-inline: 8px; }
+  .studio-canvas > .panels, .studio-canvas > .figs { grid-template-columns: minmax(0, 1fr); }
+  .studio-panel-tabs { display: flex; gap: 4px; padding: 6px 10px; border-bottom: 1px solid var(--hairline); }
+  .studio-panel-tabs button { border: 1px solid var(--hairline); border-radius: 3px; padding: 3px 10px; color: var(--studio-ink); background: var(--sheet); font: inherit; font-size: .88rem; cursor: pointer; }
+  .studio-panel-tabs button[aria-pressed=true] { background: var(--studio-ink); color: var(--sheet); }
+  .studio-canvas .studio-panel-inactive { display: none; }
+}</style>
+<script type="application/json" id="studio-lesson-data">{"prompt": "점의 위치를 고정하고 마진 침범에 매기는 벌점 C를 키워 보세요. 두 점선 사이의 폭과 서포트 벡터의 수를 비교해 보세요.", "steps": [{"label": "C = 0.1", "selector": "#c", "value": "-1"}, {"label": "C = 10", "selector": "#c", "value": "1"}], "readout": "#result", "number": "13"}</script>
+<script>(() => {
+  'use strict';
+
+  const config = JSON.parse(document.querySelector('#studio-lesson-data').textContent);
+  const root = document.querySelector('.wrap');
+  let unmount;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function readingText(node) {
+    if (!node) return '';
+    const copy = node.cloneNode(true);
+    for (const item of copy.querySelectorAll('sup, sub, br')) {
+      const mark = {SUP: '^', SUB: '_', BR: ' '}[item.tagName];
+      item.replaceWith(mark + item.textContent);
+    }
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function mobileFigures(canvas, stageHeader, number) {
+    const options = {
+      '06': {names: ['K-NN 이웃', 'K-means 군집'], initial: 1},
+      '15': {names: ['배깅', '부스팅'], initial: 1},
+      '19': {names: ['뉴런 계산', '결정 경계'], initial: 1},
+    }[number];
+    if (!options) return;
+    const panels = canvas.querySelectorAll('.panels > .panel, .figs > figure');
+    const tabs = element('div', 'studio-panel-tabs');
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', '확인할 그림');
+    for (const [i, name] of options.names.entries()) {
+      const tab = element('button', '', name);
+      tab.type = 'button';
+      tab.addEventListener('click', () => show(i));
+      tabs.append(tab);
+    }
+    function show(index) {
+      for (const [i, panel] of panels.entries()) {
+        panel.classList.toggle('studio-panel-inactive', i !== index);
+        tabs.children[i].setAttribute('aria-pressed', String(i === index));
+      }
+    }
+    stageHeader.after(tabs);
+    show(options.initial);
+    return () => show(options.initial);
+  }
+
+  function mount() {
+    const number = config.number;
+    const isAttention = number === '24';
+    const selectors = {
+      '05': ['figure:has(#cost)'], '06': ['.panels'], '15': ['.panels'],
+      '18': ['#ruleBig', '#legend', '#tx'], '19': ['.figs', '.cap'],
+      '21': ['figure:has(#bars)'], '24': ['.matrix-head', '#matrix', '#matrixLegend'],
+    };
+    const graphics = (selectors[number] || ['figure']).map(selector => root.querySelector(selector));
+    if (graphics.some(node => !node)) return;
+
+    const moved = [];
+    function move(node, destination) {
+      const bookmark = document.createComment('studio-original');
+      node.before(bookmark);
+      moved.push({node, bookmark});
+      destination.append(node);
+    }
+
+    const header = element('header', 'studio-masthead');
+    const home = element('a', 'studio-brand', 'ourfuture studio');
+    const inCollection = /\/viz\/[^/]+\.html$/.test(location.pathname);
+    home.href = inCollection ? '../index.html' : 'https://ourfuture-studio.github.io/';
+    home.append(element('span', '', '.'));
+    const back = element('a', 'studio-collection', '시각화 모음');
+    back.href = inCollection ? 'index.html' : 'https://ourfuture-studio.github.io/viz/';
+    header.append(home, back);
+
+    const opening = element('section', 'studio-opening');
+    const copy = element('div', 'studio-intro');
+    const stage = element('div', 'studio-stage');
+    opening.append(copy, stage);
+    const topic = root.querySelector(':scope > .mono, :scope > .eyebrow');
+    const title = root.querySelector(':scope > h1');
+    const originalHeader = isAttention && root.querySelector(':scope > header');
+    root.prepend(header, opening);
+    if (originalHeader) originalHeader.hidden = true;
+    root.classList.add('studio-lesson');
+    document.body.classList.add('studio-mode');
+    if (isAttention) root.classList.add('studio-attention');
+    move(topic, copy);
+    move(title, copy);
+    const punctuation = title.querySelector('.dot, span:last-child');
+    const originalMark = punctuation?.textContent;
+    if (punctuation && /[까나][.。]$/.test(title.textContent.trim())) punctuation.textContent = '?';
+    copy.append(element('p', 'studio-prompt', config.prompt));
+
+    const actions = element('div', 'studio-actions');
+    const presets = [];
+    actions.setAttribute('role', 'group');
+    actions.setAttribute('aria-label', '비교할 조건 선택');
+    for (const step of config.steps) {
+      const btn = element('button', 'studio-preset', step.label);
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        if (step.before) root.querySelector(step.before).click();
+        const control = root.querySelector(step.selector);
+        if (step.value !== undefined) {
+          control.value = step.value;
+          control.dispatchEvent(new Event('input', {bubbles: true}));
+          control.dispatchEvent(new Event('change', {bubbles: true}));
+        } else {
+          for (let i = 0; i < (step.repeat || 1); i++) control.click();
+        }
+        if (step.after) root.querySelector(step.after).click();
+        revealComparison?.();
+        sync();
+      });
+      actions.append(btn);
+      presets.push({btn, step});
+    }
+    copy.append(actions);
+    const reading = element('div', 'studio-reading');
+    const readoutNames = {'02': '두 점 사이의 거리', '05': 'K-NN 예측 비용', '18': '선택한 지표', '24': '선택한 칸의 가중치'};
+    reading.append(element('span', 'studio-reading-label', readoutNames[number] || '지금 결과'));
+    const output = element('p', 'studio-reading-output');
+    reading.append(output);
+    copy.append(reading);
+
+    const specialTitles = {'06': '이웃과 군집 중심', '15': '배깅과 부스팅의 예측', '18': '연관 규칙과 거래표', '19': '뉴런의 계산과 결정 경계', '24': '단어 사이의 점수와 가중치'};
+    const stageTitle = specialTitles[number] || graphics[0].querySelector('svg')?.getAttribute('aria-label') || '실험 그림';
+    const stageHeader = element('div', 'studio-stage-head');
+    const stageName = element('span', 'studio-stage-name', stageTitle);
+    stageHeader.append(stageName);
+    const viewport = element('div', 'studio-viewport');
+    const canvas = element('div', 'studio-canvas');
+    viewport.append(canvas);
+    stage.append(stageHeader, viewport);
+    graphics.forEach(node => move(node, canvas));
+    const revealComparison = mobileFigures(canvas, stageHeader, number);
+
+    const zoom = element('button', 'studio-zoom', '크게 보기');
+    zoom.type = 'button';
+    zoom.setAttribute('aria-expanded', 'false');
+    zoom.setAttribute('aria-controls', 'studio-plot-viewport');
+    viewport.id = 'studio-plot-viewport';
+    zoom.addEventListener('click', () => {
+      const expanded = stage.classList.toggle('studio-enlarged');
+      zoom.setAttribute('aria-expanded', String(expanded));
+      zoom.textContent = expanded ? '폭에 맞추기' : '크게 보기';
+      if (expanded) {
+        viewport.tabIndex = 0;
+        viewport.setAttribute('aria-label', stageTitle + ' 확대 보기, 좌우로 이동');
+        viewport.setAttribute('role', 'region');
+      } else {
+        viewport.removeAttribute('tabindex');
+        viewport.removeAttribute('aria-label');
+        viewport.removeAttribute('role');
+        viewport.scrollLeft = 0;
+      }
+    });
+    stageHeader.append(zoom);
+
+    const controlsHeading = element('h2', 'studio-controls-title', '조건을 바꿔 실험하기');
+    const intro = root.querySelector(':scope > .lede');
+    intro.before(controlsHeading);
+    const tableFrames = [];
+    for (const table of root.querySelectorAll(':scope > table')) {
+      const frame = element('div', 'studio-table-scroll');
+      table.before(frame);
+      move(table, frame);
+      tableFrames.push(frame);
+    }
+    function sync() {
+      const text = readingText(root.querySelector(config.readout));
+      if (text !== output.textContent) output.textContent = text;
+      // A multi-step action is a command; only persistent choices act as toggles.
+      for (const {btn, step} of presets) {
+        if (step.before || step.after || step.repeat) continue;
+        const control = root.querySelector(step.selector);
+        if (step.value !== undefined) {
+          const active = control.type === 'range'
+            ? control.valueAsNumber === Number(step.value)
+            : control.value === step.value;
+          btn.setAttribute('aria-pressed', String(active));
+        } else if (control.hasAttribute('aria-pressed')) {
+          btn.setAttribute('aria-pressed', control.getAttribute('aria-pressed'));
+        }
+      }
+    }
+    sync();
+    // Some plots replace the selected table row, others animate the same node.
+    const live = new MutationObserver(sync);
+    live.observe(root, {subtree: true, characterData: true, childList: true});
+    unmount = () => {
+      live.disconnect();
+      if (originalHeader) originalHeader.hidden = false;
+      if (punctuation) punctuation.textContent = originalMark;
+      for (const panel of canvas.querySelectorAll('.studio-panel-inactive')) panel.classList.remove('studio-panel-inactive');
+      for (const {node, bookmark} of moved.reverse()) bookmark.replaceWith(node);
+      header.remove();
+      opening.remove();
+      controlsHeading.remove();
+      tableFrames.forEach(frame => frame.remove());
+      root.classList.remove('studio-lesson', 'studio-attention');
+      document.body.classList.remove('studio-mode');
+      unmount = undefined;
+    };
+  }
+
+  function reflectMode() {
+    if (document.body.classList.contains('shorts')) {
+      if (unmount) unmount();
+    } else if (!unmount) {
+      mount();
+    }
+  }
+
+  function start() {
+    if (!root) return;
+    const query = new URLSearchParams(location.search);
+    if (config.number === '24' && !query.has('phase') && query.get('shorts') !== '1') {
+      root.querySelector('button[data-phase="weight"]').click();
+    }
+    // The recording renderer measures SVG text during its own click handler.
+    // Restore its original parent nodes before it measures the recording frame.
+    document.getElementById('shortsBtn')?.addEventListener('click', () => {
+      if (unmount) unmount();
+    }, {capture: true});
+    reflectMode();
+    new MutationObserver(reflectMode).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
+  else start();
+})();</script>
+<!-- studio-lesson:end --><aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
 </body>
 </html>

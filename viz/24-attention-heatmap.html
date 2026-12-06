@@ -171,4 +171,344 @@
 
 </script>
 <aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
-</body></html>
+<!-- studio-lesson:start -->
+<style>/* Keep the rights notice below the fixed recording frame when the exporter adds it. */
+body.shorts:has(> .of-rights) { display: block; }
+body.shorts:has(> .of-rights) > .wrap { margin-inline: auto; }
+body.studio-mode {
+  --paper: #fcfbf7;
+  --sheet: #fff;
+  --studio-ink: #1b2340;
+  --soft-ink: #394258;
+  --quiet: #525e69;
+  --hairline: #d9d8cf;
+  --claret: #7a1f2e;
+  --teal: #196568;
+  --wash: #efefe7;
+  background: var(--paper);
+  color: var(--studio-ink);
+  padding: 0 clamp(16px, 4vw, 64px) 48px;
+  font-family: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.studio-mode {
+    --paper: #151b29; --sheet: #1a2234; --studio-ink: #eeeDE8; --soft-ink: #d4d6dc;
+    --quiet: #b5bbca; --hairline: #424959; --claret: #f0a5a5; --teal: #86cabe; --wash: #252e40;
+  }
+}
+:root[data-theme="dark"] body.studio-mode {
+  --paper: #151b29; --sheet: #1a2234; --studio-ink: #eeede8; --soft-ink: #d4d6dc;
+  --quiet: #b5bbca; --hairline: #424959; --claret: #f0a5a5; --teal: #86cabe; --wash: #252e40;
+}
+.wrap.studio-lesson { max-width: 1240px; min-width: 0; margin-inline: auto; }
+.studio-masthead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--studio-ink); padding: 15px 0 13px; margin: 0; }
+.studio-masthead .studio-brand { color: var(--studio-ink); text-decoration: none; font: 600 1.35rem/1.3 'IBM Plex Sans KR',sans-serif; letter-spacing: -.065em; }
+.studio-brand span { color: var(--claret); }
+.studio-collection { font-size: .93rem; color: var(--soft-ink); text-underline-offset: .26em; }
+.studio-opening { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(22px, 4vw, 64px); padding: clamp(22px, 3vw, 42px) 0; border: 0; border-bottom: 1px solid var(--hairline); }
+.studio-intro > :is(.mono, .eyebrow) { color: var(--teal); font: 500 .875rem/1.6 'IBM Plex Sans KR',sans-serif; letter-spacing: .01em; margin: 0; overflow-wrap: anywhere; }
+.studio-intro h1 { margin: 12px 0 16px; color: var(--studio-ink); font: 600 clamp(2.2rem, 3.55vw, 3.4rem)/1.28 'Noto Serif KR',Batang,serif; letter-spacing: -.075em; text-wrap: balance; overflow-wrap: anywhere; }
+.studio-intro h1 span { color: var(--claret); }
+.studio-prompt { margin: 0; max-width: 35em; color: var(--soft-ink); font-size: clamp(1rem, 1.24vw, 1.13rem); line-height: 1.72; }
+.studio-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.studio-preset { color: var(--claret); background: var(--sheet); border: 1px solid var(--claret); border-radius: 3px; padding: 7px 13px; font: 500 .94rem/1.55 'IBM Plex Sans KR',sans-serif; cursor: pointer; }
+.studio-preset[aria-pressed="true"] { color: var(--paper); background: var(--claret); }
+.studio-preset:hover { text-decoration: underline; text-underline-offset: .2em; }
+.studio-lesson :where(button, a, input, select, summary):focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.studio-reading { border-left: 2px solid var(--teal); padding-left: 12px; margin: 18px 0 0; }
+.studio-reading-label { display: block; font-size: .83rem; font-weight: 600; color: var(--teal); }
+.studio-reading-output { margin: 2px 0 0; color: var(--studio-ink); font-size: 1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.studio-stage { align-self: center; min-width: 0; overflow: hidden; border: 1px solid #34435a; border-radius: 4px; background: var(--sheet); }
+.studio-stage-head { margin: 0; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #202c41; color: #f4f3eb; }
+.studio-stage-name { font-size: .92rem; line-height: 1.5; font-weight: 500; }
+.studio-panel-tabs { display: none; }
+.studio-zoom { display: none; flex: none; border: 1px solid #8d9caa; border-radius: 3px; background: transparent; color: #f6f3e9; font: inherit; font-size: .82rem; line-height: 1.4; padding: 4px 7px; cursor: pointer; }
+.studio-viewport { overflow-x: auto; }
+.studio-canvas { width: 100%; min-width: 0; }
+.studio-canvas > figure, .studio-canvas > .panels, .studio-canvas > .figs { margin: 0; }
+.studio-canvas > figure { border: 0; }
+.studio-canvas figcaption { padding: 8px 12px; margin: 0; color: var(--quiet); font: .86rem/1.55 'IBM Plex Sans KR',sans-serif; letter-spacing: normal; }
+.studio-canvas :is(.panel, .matrix-head, #matrixLegend, #ruleBig, #legend, .cap) { margin-inline: 0; padding-inline: 12px; }
+.studio-canvas .matrix { width: calc(100% - 24px); margin: 0 12px; }
+.studio-canvas .matrix-head { margin-top: 15px; }
+.studio-canvas .tx { margin: 0; }
+.studio-canvas #ruleBig { display: block; margin-block: 8px 4px; }
+.studio-canvas :is(.panels, .figs) { padding: 8px; gap: 10px; }
+.studio-canvas .panel { padding: 6px; min-width: 0; }
+.studio-canvas .panel figure { border-color: var(--hairline); }
+.studio-controls-title { margin: 22px 0 8px; color: var(--studio-ink); font: 600 clamp(1.4rem, 2.2vw, 1.95rem)/1.45 'Noto Serif KR',Batang,serif; letter-spacing: -.045em; }
+.studio-lesson > .lede { margin: 0 0 12px; max-width: 900px; padding: 0; border: 0; font-size: 1rem; line-height: 1.75; color: var(--soft-ink); }
+.studio-lesson > :where(.controls, .topctl, .sliders, .qs, .board, .insight, .status, .stats, figure, .table-wrap, .tbl, .formula, .formulas, .studio-table-scroll, .notes, .cards, .check, .extra, .legend) { max-width: 920px; }
+.studio-lesson > :where(figure, .table-wrap, .tbl, .studio-table-scroll) { margin-top: 14px; }
+.studio-lesson .controls, .studio-lesson .topctl { margin-block: 15px; }
+.studio-lesson .controls :is(button, select), .studio-lesson .topctl button { min-height: 34px; }
+.studio-lesson .seg button[aria-pressed="true"] { background: var(--studio-ink); color: var(--paper); }
+.studio-lesson input[type="range"] { accent-color: var(--claret); }
+.studio-lesson > .insight { background: var(--wash); border-left: 3px solid var(--teal); border-radius: 0 3px 3px 0; padding: 14px 18px; }
+.studio-lesson > .insight .result { font-size: 1.2rem; }
+.studio-lesson .studio-table-scroll { overflow-x: auto; }
+.studio-lesson .notes { color: var(--quiet); border-color: var(--hairline); }
+.studio-lesson [hidden] { display: none !important; }
+@media (max-width: 820px) {
+  .studio-opening { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .studio-reading { margin-top: 12px; }
+  .studio-zoom { display: block; }
+  .studio-enlarged .studio-canvas { min-width: max(740px, 125%); }
+  .studio-enlarged svg { touch-action: pan-x pan-y; }
+}
+@media (max-width: 520px) {
+  body.studio-mode { padding-inline: 16px; }
+  .studio-masthead { padding-block: 12px; }
+  .studio-intro h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.35; }
+  .studio-opening { padding-block: 18px; }
+  .studio-actions { margin: 13px 0; }
+  .studio-stage-head { padding-inline: 10px; }
+  .studio-controls-title { margin-top: 18px; }
+  .studio-lesson > .controls { gap: 10px 14px; }
+  .studio-lesson .seg { flex-wrap: wrap; max-width: 100%; }
+  .studio-lesson .controls .seg button { padding-inline: 8px; }
+  .studio-canvas > .panels, .studio-canvas > .figs { grid-template-columns: minmax(0, 1fr); }
+  .studio-panel-tabs { display: flex; gap: 4px; padding: 6px 10px; border-bottom: 1px solid var(--hairline); }
+  .studio-panel-tabs button { border: 1px solid var(--hairline); border-radius: 3px; padding: 3px 10px; color: var(--studio-ink); background: var(--sheet); font: inherit; font-size: .88rem; cursor: pointer; }
+  .studio-panel-tabs button[aria-pressed=true] { background: var(--studio-ink); color: var(--sheet); }
+  .studio-canvas .studio-panel-inactive { display: none; }
+}</style>
+<script type="application/json" id="studio-lesson-data">{"prompt": "같은 단어 쌍을 선택한 채 온도를 바꿔 보세요. 점수는 그대로인데 이 칸이 차지하는 비중은 어떻게 달라질까요?", "steps": [{"label": "낮은 온도 0.5", "before": "button[data-phase='weight']", "selector": "#tau", "value": "0.5"}, {"label": "높은 온도 2", "before": "button[data-phase='weight']", "selector": "#tau", "value": "2"}], "readout": "#flowWeight", "number": "24"}</script>
+<script>(() => {
+  'use strict';
+
+  const config = JSON.parse(document.querySelector('#studio-lesson-data').textContent);
+  const root = document.querySelector('.wrap');
+  let unmount;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function readingText(node) {
+    if (!node) return '';
+    const copy = node.cloneNode(true);
+    for (const item of copy.querySelectorAll('sup, sub, br')) {
+      const mark = {SUP: '^', SUB: '_', BR: ' '}[item.tagName];
+      item.replaceWith(mark + item.textContent);
+    }
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function mobileFigures(canvas, stageHeader, number) {
+    const options = {
+      '06': {names: ['K-NN 이웃', 'K-means 군집'], initial: 1},
+      '15': {names: ['배깅', '부스팅'], initial: 1},
+      '19': {names: ['뉴런 계산', '결정 경계'], initial: 1},
+    }[number];
+    if (!options) return;
+    const panels = canvas.querySelectorAll('.panels > .panel, .figs > figure');
+    const tabs = element('div', 'studio-panel-tabs');
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', '확인할 그림');
+    for (const [i, name] of options.names.entries()) {
+      const tab = element('button', '', name);
+      tab.type = 'button';
+      tab.addEventListener('click', () => show(i));
+      tabs.append(tab);
+    }
+    function show(index) {
+      for (const [i, panel] of panels.entries()) {
+        panel.classList.toggle('studio-panel-inactive', i !== index);
+        tabs.children[i].setAttribute('aria-pressed', String(i === index));
+      }
+    }
+    stageHeader.after(tabs);
+    show(options.initial);
+    return () => show(options.initial);
+  }
+
+  function mount() {
+    const number = config.number;
+    const isAttention = number === '24';
+    const selectors = {
+      '05': ['figure:has(#cost)'], '06': ['.panels'], '15': ['.panels'],
+      '18': ['#ruleBig', '#legend', '#tx'], '19': ['.figs', '.cap'],
+      '21': ['figure:has(#bars)'], '24': ['.matrix-head', '#matrix', '#matrixLegend'],
+    };
+    const graphics = (selectors[number] || ['figure']).map(selector => root.querySelector(selector));
+    if (graphics.some(node => !node)) return;
+
+    const moved = [];
+    function move(node, destination) {
+      const bookmark = document.createComment('studio-original');
+      node.before(bookmark);
+      moved.push({node, bookmark});
+      destination.append(node);
+    }
+
+    const header = element('header', 'studio-masthead');
+    const home = element('a', 'studio-brand', 'ourfuture studio');
+    const inCollection = /\/viz\/[^/]+\.html$/.test(location.pathname);
+    home.href = inCollection ? '../index.html' : 'https://ourfuture-studio.github.io/';
+    home.append(element('span', '', '.'));
+    const back = element('a', 'studio-collection', '시각화 모음');
+    back.href = inCollection ? 'index.html' : 'https://ourfuture-studio.github.io/viz/';
+    header.append(home, back);
+
+    const opening = element('section', 'studio-opening');
+    const copy = element('div', 'studio-intro');
+    const stage = element('div', 'studio-stage');
+    opening.append(copy, stage);
+    const topic = root.querySelector(':scope > .mono, :scope > .eyebrow');
+    const title = root.querySelector(':scope > h1');
+    const originalHeader = isAttention && root.querySelector(':scope > header');
+    root.prepend(header, opening);
+    if (originalHeader) originalHeader.hidden = true;
+    root.classList.add('studio-lesson');
+    document.body.classList.add('studio-mode');
+    if (isAttention) root.classList.add('studio-attention');
+    move(topic, copy);
+    move(title, copy);
+    const punctuation = title.querySelector('.dot, span:last-child');
+    const originalMark = punctuation?.textContent;
+    if (punctuation && /[까나][.。]$/.test(title.textContent.trim())) punctuation.textContent = '?';
+    copy.append(element('p', 'studio-prompt', config.prompt));
+
+    const actions = element('div', 'studio-actions');
+    const presets = [];
+    actions.setAttribute('role', 'group');
+    actions.setAttribute('aria-label', '비교할 조건 선택');
+    for (const step of config.steps) {
+      const btn = element('button', 'studio-preset', step.label);
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        if (step.before) root.querySelector(step.before).click();
+        const control = root.querySelector(step.selector);
+        if (step.value !== undefined) {
+          control.value = step.value;
+          control.dispatchEvent(new Event('input', {bubbles: true}));
+          control.dispatchEvent(new Event('change', {bubbles: true}));
+        } else {
+          for (let i = 0; i < (step.repeat || 1); i++) control.click();
+        }
+        if (step.after) root.querySelector(step.after).click();
+        revealComparison?.();
+        sync();
+      });
+      actions.append(btn);
+      presets.push({btn, step});
+    }
+    copy.append(actions);
+    const reading = element('div', 'studio-reading');
+    const readoutNames = {'02': '두 점 사이의 거리', '05': 'K-NN 예측 비용', '18': '선택한 지표', '24': '선택한 칸의 가중치'};
+    reading.append(element('span', 'studio-reading-label', readoutNames[number] || '지금 결과'));
+    const output = element('p', 'studio-reading-output');
+    reading.append(output);
+    copy.append(reading);
+
+    const specialTitles = {'06': '이웃과 군집 중심', '15': '배깅과 부스팅의 예측', '18': '연관 규칙과 거래표', '19': '뉴런의 계산과 결정 경계', '24': '단어 사이의 점수와 가중치'};
+    const stageTitle = specialTitles[number] || graphics[0].querySelector('svg')?.getAttribute('aria-label') || '실험 그림';
+    const stageHeader = element('div', 'studio-stage-head');
+    const stageName = element('span', 'studio-stage-name', stageTitle);
+    stageHeader.append(stageName);
+    const viewport = element('div', 'studio-viewport');
+    const canvas = element('div', 'studio-canvas');
+    viewport.append(canvas);
+    stage.append(stageHeader, viewport);
+    graphics.forEach(node => move(node, canvas));
+    const revealComparison = mobileFigures(canvas, stageHeader, number);
+
+    const zoom = element('button', 'studio-zoom', '크게 보기');
+    zoom.type = 'button';
+    zoom.setAttribute('aria-expanded', 'false');
+    zoom.setAttribute('aria-controls', 'studio-plot-viewport');
+    viewport.id = 'studio-plot-viewport';
+    zoom.addEventListener('click', () => {
+      const expanded = stage.classList.toggle('studio-enlarged');
+      zoom.setAttribute('aria-expanded', String(expanded));
+      zoom.textContent = expanded ? '폭에 맞추기' : '크게 보기';
+      if (expanded) {
+        viewport.tabIndex = 0;
+        viewport.setAttribute('aria-label', stageTitle + ' 확대 보기, 좌우로 이동');
+        viewport.setAttribute('role', 'region');
+      } else {
+        viewport.removeAttribute('tabindex');
+        viewport.removeAttribute('aria-label');
+        viewport.removeAttribute('role');
+        viewport.scrollLeft = 0;
+      }
+    });
+    stageHeader.append(zoom);
+
+    const controlsHeading = element('h2', 'studio-controls-title', '조건을 바꿔 실험하기');
+    const intro = root.querySelector(':scope > .lede');
+    intro.before(controlsHeading);
+    const tableFrames = [];
+    for (const table of root.querySelectorAll(':scope > table')) {
+      const frame = element('div', 'studio-table-scroll');
+      table.before(frame);
+      move(table, frame);
+      tableFrames.push(frame);
+    }
+    function sync() {
+      const text = readingText(root.querySelector(config.readout));
+      if (text !== output.textContent) output.textContent = text;
+      // A multi-step action is a command; only persistent choices act as toggles.
+      for (const {btn, step} of presets) {
+        if (step.before || step.after || step.repeat) continue;
+        const control = root.querySelector(step.selector);
+        if (step.value !== undefined) {
+          const active = control.type === 'range'
+            ? control.valueAsNumber === Number(step.value)
+            : control.value === step.value;
+          btn.setAttribute('aria-pressed', String(active));
+        } else if (control.hasAttribute('aria-pressed')) {
+          btn.setAttribute('aria-pressed', control.getAttribute('aria-pressed'));
+        }
+      }
+    }
+    sync();
+    // Some plots replace the selected table row, others animate the same node.
+    const live = new MutationObserver(sync);
+    live.observe(root, {subtree: true, characterData: true, childList: true});
+    unmount = () => {
+      live.disconnect();
+      if (originalHeader) originalHeader.hidden = false;
+      if (punctuation) punctuation.textContent = originalMark;
+      for (const panel of canvas.querySelectorAll('.studio-panel-inactive')) panel.classList.remove('studio-panel-inactive');
+      for (const {node, bookmark} of moved.reverse()) bookmark.replaceWith(node);
+      header.remove();
+      opening.remove();
+      controlsHeading.remove();
+      tableFrames.forEach(frame => frame.remove());
+      root.classList.remove('studio-lesson', 'studio-attention');
+      document.body.classList.remove('studio-mode');
+      unmount = undefined;
+    };
+  }
+
+  function reflectMode() {
+    if (document.body.classList.contains('shorts')) {
+      if (unmount) unmount();
+    } else if (!unmount) {
+      mount();
+    }
+  }
+
+  function start() {
+    if (!root) return;
+    const query = new URLSearchParams(location.search);
+    if (config.number === '24' && !query.has('phase') && query.get('shorts') !== '1') {
+      root.querySelector('button[data-phase="weight"]').click();
+    }
+    // The recording renderer measures SVG text during its own click handler.
+    // Restore its original parent nodes before it measures the recording frame.
+    document.getElementById('shortsBtn')?.addEventListener('click', () => {
+      if (unmount) unmount();
+    }, {capture: true});
+    reflectMode();
+    new MutationObserver(reflectMode).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
+  else start();
+})();</script>
+<!-- studio-lesson:end --></body></html>

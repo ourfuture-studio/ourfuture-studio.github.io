@@ -59,6 +59,8 @@ th{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;col
 .notes p{margin:0 0 6px}
 /* 쇼츠 녹화용 9:16 */
 body.shorts{padding:0;display:flex;justify-content:center}
+body.shorts:has(> .of-rights){display:block}
+body.shorts:has(> .of-rights) > .wrap{margin-inline:auto}
 body.shorts .wrap{width:405px;max-width:405px;height:720px;overflow:hidden;padding:28px 18px;border:1px solid var(--rule)}
 body.shorts .lede, body.shorts .notes, body.shorts table, body.shorts .formula, body.shorts figcaption, body.shorts .tagline, body.shorts .ctl-view, body.shorts .ctl-extra{display:none}
 body.shorts .controls{margin:14px 0 12px;gap:10px 16px}

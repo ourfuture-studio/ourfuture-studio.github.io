@@ -1,16 +1,199 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>합성곱 · 작은 계산에서 특징 지도로 | ourfuture studio</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>합성곱 · 같은 필터를 옮기면 무엇이 달라질까? | ourfuture studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#1b2340;--ink2:#3e424a;--label:#5b5f67;--rule:#e4e4e0;--box:#f4f4f2;--accent:#7a1f2e;--lining:#1f6f6f;--negative:#b5481a}
-@media(prefers-color-scheme:dark){:root{--bg:#121829;--ink:#ecece8;--ink2:#c3c6cf;--label:#a6adba;--rule:#303b51;--box:#1a2136;--accent:#e98394;--lining:#68c7bd;--negative:#ee9866}}
-*{box-sizing:border-box}body{margin:0;padding:24px 28px 44px;background:var(--bg);color:var(--ink);font:17px/1.75 'IBM Plex Sans KR','Malgun Gothic',sans-serif;word-break:keep-all}.wrap{max-width:1300px;margin:auto}a{color:var(--lining);text-underline-offset:4px}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lining);outline-offset:2px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;font-size:15px}.brand{font-size:20px;font-weight:600;color:var(--ink);text-decoration:none}.brand span,h1>span{color:var(--accent)}.eyebrow{font-size:14px;color:var(--lining);font-weight:500;letter-spacing:.04em;margin:0 0 8px}h1,h2,h3,h4,p{margin-top:0}h1{font:600 clamp(28px,3vw,38px)/1.45 'Noto Serif KR',serif;margin-bottom:14px}h2{font-size:22px;line-height:1.5;margin-bottom:14px}.lede{max-width:950px;font-size:18px;color:var(--ink2);margin-bottom:22px}.phases{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
-.phases button,.seg button,.scan-controls button,.editor-row button,.weight-presets button,.probe-button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:5px;padding:8px 14px;font-size:15px}.phases button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:30px;align-items:start}.layout>section{min-width:0}.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.section-top h2{font-size:19px;margin:0}.section-top span{font-size:14px;color:var(--label)}.options{margin:16px 0 10px}.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.seg button{font-size:14px;padding:6px 10px}.tip,.legend{font-size:14px;color:var(--label);margin:8px 0 12px}.mobile-jump{display:none}.boards{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}figure{margin:0;min-width:0}figcaption{font-size:15px;font-weight:500;margin-bottom:9px}.image-grid,.output-grid{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:1px solid var(--label);aspect-ratio:1;max-width:360px;width:100%}.image-grid button,.image-grid .pad,.output-grid button,.small-grid>*{min-width:0;min-height:0;aspect-ratio:1;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--ink);padding:0;text-align:center;font:15px 'IBM Plex Mono',monospace}.image-grid button.on{background:var(--ink);color:var(--bg)}.image-grid .pad{display:grid;place-items:center;background:var(--box);color:var(--label);border-style:dashed}.window-outline{position:absolute;pointer-events:none;border:3px solid var(--accent);width:calc(300% / var(--n));height:calc(300% / var(--n));left:calc(var(--wc)*100% / var(--n));top:calc(var(--wr)*100% / var(--n));z-index:2}.output-grid button{position:relative}.output-grid button.selected{outline:3px solid var(--accent);outline-offset:-3px;z-index:1}.output-grid button.affected{border:2px dashed var(--negative)}.output-grid button.changed{box-shadow:inset 0 0 0 2px var(--lining)}.output-grid button.positive{background:color-mix(in srgb,var(--lining) var(--strength),var(--bg))}.output-grid button.negative{background:color-mix(in srgb,var(--negative) var(--strength),var(--bg))}.scan-controls{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}.scan-controls button{font-size:14px;padding:7px 10px}.calculation{padding:18px;background:var(--box);border-radius:5px}.calculation h3{font-size:17px;margin-bottom:16px}.multiply{display:grid;grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr) 17px minmax(0,1fr);gap:9px;align-items:center}.multiply h4{font-size:14px;color:var(--label);font-weight:400;margin:0 0 8px}.operator{text-align:center;font-size:20px}.small-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule)}.small-grid>*{display:grid;place-items:center;font-size:15px}.small-grid .selected{box-shadow:inset 0 0 0 2px var(--accent);z-index:1}.small-grid .positive{color:var(--lining)}.small-grid .negative{color:var(--negative)}.sum{font-size:18px;margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}.sum strong{color:var(--lining)}
-.weight-editor,.settings{border-top:1px solid var(--rule);margin-top:20px;padding-top:15px;font-size:15px}.weight-editor p,.settings p{font-size:14px;color:var(--label);margin:12px 0}.editor-row{display:flex;gap:10px;margin:10px 0}.editor-row input{width:110px;max-width:45%;padding:7px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}.editor-row button{font-size:14px}.weight-presets{display:flex;gap:7px;flex-wrap:wrap}.weight-presets button{padding:5px 12px;font-size:14px}.settings-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:15px}.settings-row>.seg{margin:0}.notice{font-size:14px;color:var(--lining);min-height:1.5em;margin:16px 0}.interpretation{border:1px solid var(--rule);border-top:3px solid var(--lining);border-radius:5px;padding:23px}.interpretation h2{font:600 24px/1.5 'Noto Serif KR',serif}.interpretation p{font-size:16px;margin-bottom:14px}.interpretation .eyebrow{font-size:14px}.current-reading{background:var(--box);padding:16px;border-radius:4px;margin:18px 0}.current-reading p{font-size:15px;margin:8px 0 0}.current-reading .reading-label{font-size:14px;color:var(--lining);font-weight:500}.term-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.term-table th,.term-table td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right}.term-table th{font-weight:500;color:var(--label)}.term-table td:first-child,.term-table th:first-child{text-align:left}.term-table tr.selected{background:var(--box)}.sign-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0}.sign-summary div{background:var(--box);padding:10px;border-radius:4px;font-size:14px;color:var(--label)}.sign-summary strong{display:block;font-size:19px;color:var(--ink)}.sign-summary .positive strong{color:var(--lining)}.sign-summary .negative strong{color:var(--negative)}.parameter-counts,.position-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.parameter-counts>div,.position-pair>div{border:1px solid var(--rule);border-radius:4px;padding:12px}.parameter-counts span,.position-pair span{font-size:14px;color:var(--label)}.parameter-counts strong,.position-pair strong{display:block;font:500 22px/1.7 'IBM Plex Mono',monospace}.interpretation details{border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}.interpretation details p{font-size:15px;margin-top:12px}.probe-button{font-size:14px}.effects,.theory{border-top:1px solid var(--rule);padding-top:26px;margin-top:34px}.effects p,.theory p{font-size:16px;color:var(--ink2)}.effects .eyebrow,.theory .eyebrow{font-size:14px;color:var(--lining)}#changeReading{background:var(--box);padding:17px 20px;border-radius:5px;margin-bottom:16px}#changeReading p{margin:0 0 8px}.theory{max-width:930px}.theory details{border-top:1px solid var(--rule);padding-top:16px;margin-top:16px}.theory details p{margin-top:12px}.equation{font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace;font-size:16px;line-height:1.9;overflow-wrap:anywhere;background:var(--box);padding:16px 18px;border-radius:4px;margin:16px 0}summary{font-size:16px;font-weight:500;cursor:pointer}.related{border-left:3px solid var(--lining);background:var(--box);padding:16px 20px;margin:22px 0}.related h3{font-size:18px;margin-bottom:10px}.related a{display:block;font-size:15px;margin-top:8px}.sources{margin-top:30px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink2)}.sources li{margin:12px 0}.sources p{max-width:960px}footer{font-size:14px;color:var(--label);margin-top:30px}#experiment,#interpretation{scroll-margin-top:18px}
-@media(max-width:1050px){body{padding:20px 18px 36px}.layout{grid-template-columns:1fr;gap:22px}.interpretation{padding:20px}.mobile-jump{display:inline-block;font-size:15px;margin-bottom:12px}.lede{font-size:17px}}
-@media(max-width:620px){.boards{grid-template-columns:1fr;gap:18px}.boards figure{width:100%;max-width:360px;margin:auto}.phases{display:grid;grid-template-columns:1fr 1fr;gap:7px}.phases button{font-size:14px;padding:8px 6px}.section-top{align-items:flex-start}.section-top h2{font-size:18px}.section-top span{font-size:13px}.calculation{padding:12px}.multiply{gap:4px;grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr)}.small-grid>*{font-size:14px}.multiply h4{font-size:13px}.brand{font-size:18px}.term-table th,.term-table td{padding:6px}.sign-summary{gap:6px}.sign-summary div{padding:8px}.sum{font-size:17px}}
-@media(max-width:620px){.multiply{grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr);gap:7px}.multiply>div:nth-child(1){grid-area:1/1}.multiply>span:nth-child(2){grid-area:1/2}.multiply>div:nth-child(3){grid-area:1/3}.multiply>span:nth-child(4){grid-area:2/2}.multiply>div:nth-child(5){grid-area:3/1/4/4;width:180px;max-width:100%;justify-self:center}}
+:root {
+  color-scheme: light;
+  --bg: #fcfbf7;
+  --sheet: #ffffff;
+  --ink: #1b2340;
+  --ink2: #384054;
+  --label: #575e6c;
+  --rule: #d9d8cf;
+  --box: #f1f0e9;
+  --accent: #7a1f2e;
+  --lining: #196568;
+  --negative: #a6441b;
+  --serif: 'Noto Serif KR', 'Batang', serif;
+  --sans: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #151b29;
+    --sheet: #1a2234;
+    --ink: #efede7;
+    --ink2: #d4d6d9;
+    --label: #b5bbca;
+    --rule: #424959;
+    --box: #252e40;
+    --accent: #f0a5a5;
+    --lining: #86cabe;
+    --negative: #f3ac88;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 clamp(16px, 4vw, 66px) 36px; background: var(--bg); color: var(--ink); font: 1rem/1.7 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
+.wrap { max-width: 1240px; margin-inline: auto; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+h2 { font: 600 clamp(1.4rem, 2.3vw, 2rem)/1.45 var(--serif); letter-spacing: -.055em; }
+h3 { font-size: 1.15rem; line-height: 1.5; }
+a { color: var(--lining); text-underline-offset: .26em; }
+button, input { font: inherit; color: var(--ink); }
+button, summary { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:where(a, button, input, summary):focus-visible { outline: 3px solid var(--lining); outline-offset: 3px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 15px 13px; border-bottom: 1px solid var(--ink); }
+.brand { font: 600 1.35rem/1.3 var(--sans); letter-spacing: -.065em; text-decoration: none; color: var(--ink); }
+.brand span, h1 span { color: var(--accent); }
+.collection-link { color: var(--ink2); font-size: .9rem; }
+.opening { display: grid; grid-template-columns: 1fr minmax(0, .9fr); gap: clamp(24px, 5vw, 88px); align-items: center; padding-block: clamp(24px, 3vw, 42px); }
+.eyebrow { font-size: .86rem; font-weight: 600; color: var(--lining); }
+.opening-copy .eyebrow { display: flex; align-items: center; gap: .75rem; }
+.opening-copy .eyebrow span { color: var(--rule); }
+h1 { margin: 12px 0 15px; font: 600 clamp(2.1rem, 4vw, 3.65rem)/1.24 var(--serif); letter-spacing: -.08em; }
+.lede { max-width: 35em; font-size: clamp(1rem, 1.25vw, 1.125rem); color: var(--ink2); }
+.opening-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 20px; }
+.opening-actions button { padding: 8px 16px; color: var(--bg); background: var(--accent); border: 1px solid var(--accent); border-radius: 3px; font-weight: 600; }
+.opening-actions a { font-size: .95rem; color: var(--ink); }
+#windowPair {
+  color: #f5f3e9; padding: 18px clamp(18px, 2.3vw, 32px) 16px; border: 1px solid #364259; border-radius: 4px;
+  background-color: #202c41;
+  background-image: radial-gradient(#404c5c 0.8px, transparent 0.8px);
+  background-size: 14px 14px;
+}
+.pair-caption { font: 500 1rem/1.5 var(--sans); color: #f4f3ec; }
+.pair-body { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 2vw, 28px); margin: 12px auto; }
+.pair-item { display: grid; justify-items: center; gap: 5px; }
+.pair-meta { font-size: .83rem; color: #d5dee2; }
+.pair-item[data-current] .pair-meta { color: #fff3c6; }
+.pair-matrix { display: grid; grid-template-columns: repeat(3, 1fr); width: clamp(76px, 7vw, 104px); padding: 2px; background: #344257; border: 1px solid #85909c; }
+.pair-item[data-current] .pair-matrix { outline: 2px solid #efd89c; outline-offset: 1px; }
+.pair-matrix span { display: grid; place-items: center; aspect-ratio: 1; font: 500 .86rem/1 var(--mono); color: var(--ink); background: var(--sheet); border: 1px solid #788394; }
+.pair-matrix .ink { color: var(--sheet); background: var(--ink); }
+.pair-matrix .pad { border-style: dashed; }
+.pair-value { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 5px; align-items: baseline; }
+.pair-terms { color: #f3efdf; font: .93rem/1.4 var(--mono); }
+.pair-value small, .pair-note { color: #d1dedf; font-size: .86rem; }
+.pair-value strong { font: 500 clamp(1.3rem, 2vw, 1.8rem)/1.2 var(--mono); color: #fff7da; overflow-wrap: anywhere; }
+.pair-arrow { color: #d0d8dd; font: 1.5rem var(--mono); }
+.pair-note { margin: 0; padding-top: 9px; border-top: 1px solid #536176; line-height: 1.5; }
+.phases { display: flex; gap: clamp(8px, 3vw, 40px); border-block: 1px solid var(--rule); }
+.phases button { border: 0; border-bottom: 3px solid transparent; background: none; padding: 12px 2px 10px; color: var(--label); }
+.phases button[aria-pressed=true] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 62px); align-items: start; padding-block: 28px 8px; }
+#experiment, #interpretation { min-width: 0; scroll-margin-top: 18px; }
+.section-top { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+#positionLabel { font-size: .87rem; color: var(--accent); white-space: nowrap; }
+.options { display: grid; gap: .45rem; margin-block: 14px 8px; }
+.seg, .scan-controls, .weight-presets, .editor-row, .settings-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.control-label { color: var(--label); font-size: .875rem; min-width: 2.35em; }
+.seg button, .scan-controls button, .weight-presets button, .probe-button, .editor-row button {
+  padding: 4px 10px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); background: var(--sheet); font-size: .89rem;
+}
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:not(:disabled):hover { border-color: var(--lining); }
+.tip, .legend, .mobile-jump, .notice { font-size: .89rem; color: var(--label); }
+.tip { margin: 10px 0; }
+.mobile-jump { display: none; color: var(--lining); }
+.boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); padding: clamp(12px, 1.6vw, 22px); border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+.boards figcaption { margin-bottom: 9px; font-size: .94rem; font-weight: 600; }
+.image-grid, .output-grid, .small-grid { display: grid; width: 100%; border: 1px solid var(--label); grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.image-grid, .output-grid { position: relative; aspect-ratio: 1; }
+.image-grid button, .image-grid .pad, .output-grid button, .small-grid > * {
+  display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 1px solid var(--rule); border-radius: 0;
+  background: var(--sheet); color: var(--ink); font: .94rem/1.15 var(--mono); font-variant-numeric: tabular-nums;
+}
+.image-grid button.on { background: var(--ink); color: var(--sheet); }
+.image-grid .pad { background: var(--box); color: var(--label); border-style: dashed; }
+.window-outline { pointer-events: none; position: absolute; width: calc(300% / var(--n)); height: calc(300% / var(--n)); top: calc(var(--wr) * 100% / var(--n)); left: calc(var(--wc) * 100% / var(--n)); border: 3px solid var(--accent); box-shadow: inset 0 0 0 1px var(--sheet); }
+.output-grid button.selected { z-index: 1; outline: 3px solid var(--accent); outline-offset: -3px; }
+.output-grid button.affected { border: 2px dashed var(--negative); }
+.output-grid button.changed { box-shadow: inset 0 0 0 2px var(--lining); }
+.output-grid button.positive { background: color-mix(in srgb, var(--lining) var(--strength), var(--sheet)); }
+.output-grid button.negative { background: color-mix(in srgb, var(--negative) var(--strength), var(--sheet)); }
+.image-grid button:focus-visible, .output-grid button:focus-visible, .small-grid button:focus-visible { position: relative; z-index: 3; outline: 3px double var(--lining); outline-offset: -3px; }
+.legend { margin-top: 8px; }
+.scan-controls { margin-block: 12px 20px; }
+.scan-controls button, .probe-button, .editor-row button { padding: 7px 12px; }
+.calculation, #changeReading, .equation { padding: clamp(14px, 2vw, 22px); background: var(--box); border-radius: 3px; }
+.calculation h3 { margin-bottom: 16px; }
+.multiply { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr); gap: 8px; align-items: center; }
+.multiply h4 { margin-bottom: 6px; font-size: .9rem; font-weight: 500; }
+.operator { color: var(--label); text-align: center; }
+.small-grid { --n: 3; }
+.small-grid > * { aspect-ratio: 1; }
+.small-grid .selected { box-shadow: inset 0 0 0 2px var(--accent); }
+.positive, .sum strong { color: var(--lining); }
+.negative { color: var(--negative); }
+.sum { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+details { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); }
+summary { font-weight: 500; }
+details p { margin-top: 10px; }
+.editor-row, .settings-row, .weight-presets { margin-top: 10px; }
+.editor-row input { padding: 6px 8px; width: 100px; background: var(--sheet); border: 1px solid var(--label); border-radius: 3px; }
+.weight-editor label { display: block; margin-top: 10px; }
+.notice { margin-top: 14px; color: var(--lining); }
+.interpretation { padding: 16px clamp(14px, 1.8vw, 24px) 20px; border-top: 3px solid var(--lining); background: var(--sheet); }
+.interpretation h2 { margin: 4px 0 12px; font-size: 1.55rem; }
+.interpretation p, .theory p, .effects p { color: var(--ink2); }
+.current-reading { margin: 16px 0; border-left: 2px solid var(--lining); padding-left: 12px; }
+.current-reading .reading-label { color: var(--lining); font-size: .9rem; font-weight: 600; }
+.sign-summary, .parameter-counts, .position-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.parameter-counts, .position-pair { grid-template-columns: 1fr 1fr; }
+.sign-summary > div, .parameter-counts > div, .position-pair > div { padding: 9px 10px; background: var(--bg); font-size: .875rem; }
+.sign-summary strong, .parameter-counts strong, .position-pair strong { display: block; font: 500 1.2rem/1.5 var(--mono), var(--sans); overflow-wrap: anywhere; }
+.term-table { border-collapse: collapse; width: 100%; font-size: .89rem; }
+.term-table :is(th, td) { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: right; }
+.term-table th { font-weight: 500; color: var(--label); }
+.term-table td { font-variant-numeric: tabular-nums; }
+.term-table :is(th, td):first-child { text-align: left; }
+.term-table tr.selected { background: var(--box); }
+.effects, .theory, .sources { max-width: 880px; border-top: 1px solid var(--rule); margin-top: 28px; padding-top: 20px; }
+.effects h2, .theory h2 { margin: 2px 0 14px; }
+.effects .eyebrow, .theory .eyebrow { color: var(--lining); }
+#changeReading, .equation { margin: 14px 0; }
+.equation { overflow-wrap: anywhere; font: 1rem/1.8 var(--mono), var(--sans); }
+.related { margin-top: 20px; padding-left: 16px; border-left: 2px solid var(--lining); }
+.related a { display: block; margin-top: 6px; }
+.sources li { margin: 8px 0; }
+footer { margin-top: 30px; font-size: .89rem; color: var(--label); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .mobile-jump { display: inline-block; margin-bottom: 10px; }
+}
+@media (max-width: 740px) {
+  .opening { grid-template-columns: 1fr; gap: 20px; }
+  h1 { font-size: clamp(2.05rem, 7vw, 3rem); }
+  .pair-body { max-width: 420px; }
+  #windowPair { padding: 14px 18px; }
+  .pair-matrix { width: 76px; }
+}
+@media (max-width: 520px) {
+  header { padding-block: 12px; }
+  .opening { padding-block: 20px; }
+  .opening-actions { margin-top: 14px; }
+  .phases { justify-content: space-between; gap: 2px; }
+  .phases button { padding-inline: 0; font-size: .88rem; }
+  .layout { padding-top: 18px; }
+  .boards { grid-template-columns: 1fr; gap: 16px; }
+  .boards figure { width: min(100%, 310px); margin-inline: auto; }
+  .multiply { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); }
+  .multiply > span:nth-child(4) { grid-column: 2; text-align: center; }
+  .multiply > div:nth-child(5) { grid-column: 1 / -1; width: 45%; justify-self: center; }
+  .control-label { min-width: 2em; }
+  .seg { gap: 4px; }
+  .seg button { padding-inline: 8px; }
+  .section-top { flex-wrap: wrap; gap: 0 8px; }
+}
+@media (max-width: 360px) {
+  .opening-actions { gap: 12px; }
+  .seg button { padding-inline: 6px; }
+  .pair-body { gap: 6px; }
+  .pair-note { font-size: .81rem; }
+}
 
 </style><script data-viz-compat="1">
 (() => {
@@ -23,13 +206,24 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;ma
 <style data-site-rights-style="1">.of-rights{box-sizing:border-box;max-width:1100px;margin:24px auto 0;padding:20px 24px 24px;border-top:1px solid #d7d7d2;font-family:inherit;font-size:12px;line-height:1.8;letter-spacing:normal;color:inherit;overflow-wrap:anywhere}.of-rights p{margin:0 0 4px;font-size:12px;line-height:1.8}.of-rights a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.of-rights{padding:18px 20px}}@media print{.of-rights{break-inside:avoid}}</style>
 </head>
 <body><main class="wrap">
-<header><a class="brand" href="https://ourfuture-studio.github.io/">ourfuture studio<span>.</span></a><a href="https://ourfuture-studio.github.io/viz/">시각화 모음</a></header>
-<p class="eyebrow">기계와 생각 · 합성곱의 의미와 이론</p><h1>작은 계산이, 특징 지도가 된다<span>.</span></h1><p class="lede">선택한 작은 영역에서 <strong>같은 자리끼리 곱하고, 더하고, 결과를 한 칸에 적습니다.</strong> 창을 옮겨도 필터의 9개 값은 그대로입니다.</p>
+<header><a class="brand" href="https://ourfuture-studio.github.io/">ourfuture studio<span>.</span></a><a class="collection-link" href="index.html">시각화 모음</a></header>
+<section class="opening" aria-labelledby="lesson-title">
+  <div class="opening-copy">
+    <p class="eyebrow">기계와 생각 <span aria-hidden="true">/</span> CNN 합성곱</p>
+    <h1 id="lesson-title">같은 필터를 옮기면<br>무엇이 달라질까<span>?</span></h1>
+    <p class="lede">두 창에서 값이 1인 칸을 찾아보세요. 같은 필터를 써도 그 칸들이 어디에 놓이느냐에 따라 곱의 합이 달라질 수 있습니다.</p>
+    <div class="opening-actions"><button type="button" id="shiftPair">오른쪽 창 선택</button><a href="#experiment">계산 따라가기</a></div>
+  </div>
+  <figure id="windowPair" aria-label="이웃한 두 창의 계산 비교"></figure>
+</section>
 <nav class="phases" aria-label="살펴볼 핵심 아이디어"><button data-phase="local">한 칸의 계산</button><button data-phase="map">특징 지도 만들기</button><button data-phase="shared">가중치 공유</button></nav>
 <div class="layout"><section id="experiment" aria-label="입력과 특징 지도 직접 비교">
-<div class="section-top"><h2>작은 창과 출력 한 칸을 연결하기</h2><span id="positionLabel"></span></div>
-<div class="options"><div role="group" aria-label="필터 선택" class="seg"><button data-filter="v">세로 대비</button><button data-filter="h">가로 대비</button><button data-filter="blur">9칸 평균</button></div><div role="group" aria-label="입력 그림" class="seg"><button data-image="square">사각형</button><button data-image="seven">숫자 7</button><button data-image="full">모두 1</button><button data-image="blank">모두 0</button></div></div>
-<p class="tip">입력 칸은 눌러 바꾸고, 출력 칸은 눌러 그 계산을 볼 수 있습니다. 키보드는 방향키로 이동하고 Enter로 선택합니다.</p><a class="mobile-jump" href="#interpretation">지금 결과의 의미 읽기</a>
+<div class="section-top"><h2>입력에서 출력까지</h2><span id="positionLabel"></span></div>
+<div class="options">
+  <div class="seg" role="group" aria-label="입력 그림"><span class="control-label" aria-hidden="true">입력</span><button data-image="square">사각형</button><button data-image="seven">숫자 7</button><button data-image="full">모두 1</button><button data-image="blank">모두 0</button></div>
+  <div class="seg" role="group" aria-label="필터 선택"><span class="control-label" aria-hidden="true">필터</span><button data-filter="v">세로 대비</button><button data-filter="h">가로 대비</button><button data-filter="blur">9칸 평균</button></div>
+</div>
+<p class="tip">입력 칸을 누르면 0과 1이 바뀝니다. 출력 칸을 고르면 그 값을 만든 입력 영역이 표시됩니다.</p><a class="mobile-jump" href="#interpretation">선택한 칸의 풀이 읽기</a>
 <div class="boards"><figure><figcaption id="inputLabel">입력 8×8</figcaption><div id="inputGrid" class="image-grid" role="group" aria-label="직접 바꾸는 입력 이미지"></div></figure><figure><figcaption id="mapLabel"></figcaption><div id="outputGrid" class="output-grid" role="group" aria-label="계산을 선택하는 특징 지도"></div></figure></div>
 <p id="mapLegend" class="legend">자주색 테두리: 선택한 창과 출력 · 청록: 양수 · 주황: 음수 · 숫자: 연산 결과</p>
 <div class="scan-controls"><button id="previous">이전 위치</button><button id="next">다음 위치</button><button id="all">전체 지도 보기</button><button id="restart">처음부터 표시</button></div>
@@ -169,6 +363,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;ma
   $('kernelGrid').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)chooseWeight(Number(b.dataset.k),true);});
   function arrowIndex(index,key,rows,cols){let r=Math.floor(index/cols),c=index%cols;if(key==='ArrowUp')r--;if(key==='ArrowDown')r++;if(key==='ArrowLeft')c--;if(key==='ArrowRight')c++;return Math.max(0,Math.min(rows-1,r))*cols+Math.max(0,Math.min(cols-1,c));}
   for(const id of ['inputGrid','outputGrid','kernelGrid'])$(id).addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;const b=e.target.closest('button');if(!b)return;e.preventDefault();if(id==='inputGrid'){s.inputFocus=arrowIndex(Number(b.dataset.pixel),e.key,8,8);$('inputGrid').querySelectorAll('button').forEach(x=>x.tabIndex=Number(x.dataset.pixel)===s.inputFocus?0:-1);$('inputGrid').querySelector(`[data-pixel="${s.inputFocus}"]`).focus();}else if(id==='outputGrid'){const c=context();choosePosition(arrowIndex(Number(b.dataset.index),e.key,c.shape.rows,c.shape.cols),true);}else chooseWeight(arrowIndex(Number(b.dataset.k),e.key,3,3),true);});
+  $('shiftPair').addEventListener('click', () => choosePosition(Number($('shiftPair').dataset.index)));
   $('previous').addEventListener('click',()=>choosePosition(Math.max(0,s.index-1)));
   $('next').addEventListener('click',()=>choosePosition(Math.min(context().total-1,s.index+1)));
   $('all').addEventListener('click',()=>{s.phase='map';s.full=true;s.note='전체 출력값을 표시합니다. 한 칸을 선택하면 그 창의 계산을 읽을 수 있습니다.';render();});
@@ -199,7 +394,41 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;ma
     if(change.type==='pixel')$('changeReading').innerHTML=`<p>입력 ${change.row+1}행 ${change.col+1}열: ${change.old} → ${change.newValue}</p><p>이 입력을 포함한 창 <strong>${change.affected.length}개</strong> · 실제 값이 달라진 출력 <strong>${change.cells.length}개</strong></p><p>현재 선택한 출력: ${fmt(before)} → ${fmt(after)}. 포함한 창이라도 해당 계수가 0이면 결과는 유지됩니다.</p>`;
     else $('changeReading').innerHTML=`<p>공유 계수 K[${change.row+1},${change.col+1}]: ${weightText(change.old)} → ${weightText(change.newValue)}</p><p>같은 계수를 사용하는 창 <strong>${c.total}개</strong> · 실제 값이 달라진 출력 <strong>${change.cells.length}개</strong></p><p>현재 선택한 출력: ${fmt(before)} → ${fmt(after)}. 대응하는 입력이 0이면 이 계수만 바꿔도 그 출력은 유지됩니다.</p>`;
   }
-  function render(){const c=context();document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phase===s.phase)));document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===kind())));document.querySelectorAll('[data-image]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.image===s.imageName)));for(const key of ['stride','padding'])document.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset[key])===s[key])));$('positionLabel').textContent=`출력 ${c.row+1}행 ${c.col+1}열`;$('previous').disabled=s.index===0;$('next').disabled=s.index===c.total-1;$('notice').textContent=s.note;$('shapeFormula').textContent=`각 축의 크기 = floor((8 + 2×${s.padding} − 3) / ${s.stride}) + 1 = ${c.shape.rows}. 총 ${c.total}개 창에서 같은 9개 계수를 씁니다.`;renderInputs(c);renderMap(c);renderCalculation(c);interpretation(c);renderChange(c);}
+  function renderWindowPair(c) {
+    const filterKind = kind();
+    const firstColumn = Math.min(c.col, c.shape.cols - 2);
+    const neighbourColumn = c.col === firstColumn ? firstColumn + 1 : firstColumn;
+    const shiftButton = $('shiftPair');
+    shiftButton.dataset.index = c.row * c.shape.cols + neighbourColumn;
+    shiftButton.textContent = neighbourColumn > c.col ? '오른쪽 창 선택' : '왼쪽 창 선택';
+    const cards = [firstColumn, firstColumn + 1].map(column => {
+      const current = column === c.col;
+      const patch = current ? c.patch : C.patchAt(s.image, s.kernel, c.row, column, s.stride, s.padding);
+      const cells = patch.terms.map(({input, padded}) => {
+        const cellClass = padded ? 'pad' : input ? 'ink' : '';
+        return `<span class="${cellClass}">${input}</span>`;
+      }).join('');
+      const rows = patch.patch.map((values, row) => `${row + 1}행 ${values.join(', ')}`).join('. ');
+      const arithmetic = filterKind === 'v' || filterKind === 'h'
+        ? `<span class="pair-terms">${patch.positiveSum} − ${Math.abs(patch.negativeSum)} =</span>`
+        : '';
+      return `<div class="pair-item"${current ? ' data-current="true"' : ''}>
+        <span class="pair-meta">${current ? '선택' : '비교'} · ${c.row + 1}행 ${column + 1}열</span>
+        <div class="pair-matrix" role="img" aria-label="입력 창. ${rows}">${cells}</div>
+        <span class="pair-value"><small>출력</small> ${arithmetic} <strong>${fmt(patch.sum)}</strong></span>
+      </div>`;
+    });
+    const rule = {
+      v: '가운데 열의 합 × 2 − 양옆 열의 합',
+      h: '가운데 행의 합 × 2 − 위아래 행의 합',
+      blur: '아홉 입력값의 합 ÷ 9',
+      custom: '아홉 입력값에 각 계수를 곱해 합산',
+    }[filterKind];
+    $('windowPair').innerHTML = `<figcaption class="pair-caption">같은 필터로 본 이웃한 두 창</figcaption>
+      <div class="pair-body">${cards[0]}<span class="pair-arrow" aria-hidden="true">→</span>${cards[1]}</div>
+      <p class="pair-note"><span>${filterName()} · ${rule}</span><br><span>입력에서 오른쪽으로 ${s.stride}칸 이동</span></p>`;
+  }
+  function render(){const c=context();document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phase===s.phase)));document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===kind())));document.querySelectorAll('[data-image]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.image===s.imageName)));for(const key of ['stride','padding'])document.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset[key])===s[key])));$('positionLabel').textContent=`출력 ${c.row+1}행 ${c.col+1}열`;$('previous').disabled=s.index===0;$('next').disabled=s.index===c.total-1;$('notice').textContent=s.note;$('shapeFormula').textContent=`각 축의 크기 = floor((8 + 2×${s.padding} − 3) / ${s.stride}) + 1 = ${c.shape.rows}. 총 ${c.total}개 창에서 같은 9개 계수를 씁니다.`;renderWindowPair(c);renderInputs(c);renderMap(c);renderCalculation(c);interpretation(c);renderChange(c);}
   render();
 })();
 

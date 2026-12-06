@@ -57,6 +57,18 @@ td.num{text-align:right}
 .notes{font-size:14px;color:var(--label);margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}
 .notes p{margin:0 0 6px}
 /* 쇼츠 녹화용 9:16 */
+.roc-transition { max-width: 920px; margin: 24px 0; padding: 20px clamp(12px,3vw,22px); border: 1px solid var(--rule); border-top: 3px solid var(--accent); }
+.roc-transition h2 { margin: 0 0 8px; font: 600 1.22rem/1.45 'Noto Serif KR',serif; }
+.roc-transition p { margin: 8px 0; }
+.roc-points { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; margin: 12px 0; }
+.roc-point { padding: 8px 10px; background: var(--box); border-bottom: 2px solid var(--rule); }
+.roc-point:last-child { border-color: var(--accent); }
+.roc-point strong, .roc-point small { display: block; font-variant-numeric: tabular-nums; }
+.roc-point small { font-size: .86rem; color: var(--label); }
+.roc-jump-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.roc-jump-controls button { color: var(--ink); background: var(--bg); font: inherit; font-size: .9rem; border: 1px solid var(--label); border-radius: 3px; padding: 6px 10px; cursor: pointer; }
+.roc-jump-controls button:disabled { opacity: .55; cursor: default; }
+body.shorts .roc-transition { display: none; }
 body.shorts{padding:0;display:flex;justify-content:center}
 body.shorts .wrap{width:405px;max-width:405px;height:720px;overflow:hidden;padding:28px 18px;border:1px solid var(--rule)}
 body.shorts .lede, body.shorts .notes, body.shorts table, body.shorts .formula, body.shorts figcaption, body.shorts .tagline, body.shorts .ctl-view, body.shorts .controls{display:none}
@@ -96,7 +108,7 @@ body.shorts #explain{font-size:16px;line-height:1.6}
   </div>
 
   <figure>
-    <svg id="plot" viewBox="0 0 720 640" role="img" aria-label="두 클래스 점수 분포와 ROC 곡선"></svg>
+    <svg id="plot" viewBox="0 0 720 684" role="img" aria-label="두 클래스 점수 분포와 ROC 곡선"></svg>
     <figcaption class="mono">● 실제 양성 · ○ 실제 음성 · 세로선 = 임계값(이 값 이상이면 양성으로 예측) · 아래: 가로 = 위양성률(FPR), 세로 = 재현율(TPR) · 점선 대각선 = 무작위 기준</figcaption>
   </figure>
 
@@ -104,6 +116,22 @@ body.shorts #explain{font-size:16px;line-height:1.6}
     <p class="result" id="result"></p>
     <p id="explain"></p>
   </div>
+
+  <section id="roc-transition" class="roc-transition" aria-labelledby="roc-question">
+    <h2 id="roc-question">다음 점수 묶음은 ROC 점을 어디로 옮길까?</h2>
+    <p>점수가 같은 사례들은 함께 양성 예측에 들어옵니다. 가로 좌표는 위양성률, 세로 좌표는 재현율입니다.</p>
+    <div class="roc-points">
+      <div class="roc-point"><small id="roc-before-label"></small><strong id="roc-before"></strong></div>
+      <span aria-hidden="true">→</span>
+      <div class="roc-point"><small id="roc-after-label"></small><strong id="roc-after"></strong></div>
+    </div>
+    <p id="roc-additions"></p>
+    <div class="roc-jump-controls" id="roc-jump-controls"></div>
+    <template id="roc-jump-template">
+      <button type="button" id="roc-tie">양성·음성이 동점인 예 보기</button>
+      <button type="button" id="roc-next-score">다음 점수 묶음 포함하기</button>
+    </template>
+  </section>
 
   <table aria-label="AUC 두 가지 계산">
     <thead><tr><th>AUC 계산 방법</th><th>과정</th><th style="text-align:right">계산 결과</th></tr></thead>
@@ -146,6 +174,34 @@ body.shorts #explain{font-size:16px;line-height:1.6}
   const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const f2=v=>(v/100).toFixed(2), f3=v=>v.toFixed(3);
 
+  const tiedScore = uniq.find(value => POS.includes(value) && NEG.includes(value));
+  function showNextScore(current,nextScore) {
+    const controls = document.getElementById('roc-jump-controls');
+    if (!controls.firstElementChild) {
+      controls.append(document.getElementById('roc-jump-template').content.cloneNode(true));
+      const tieButton = document.getElementById('roc-tie');
+      tieButton.disabled = tiedScore === undefined;
+      tieButton.addEventListener('click', () => { stop(); setT(tiedScore + 1); });
+      document.getElementById('roc-next-score').addEventListener('click', () => document.getElementById('step').click());
+    }
+    const formatPoint = counts => `(${(counts.fp / N).toFixed(2)}, ${(counts.tp / P).toFixed(2)})`;
+    document.getElementById('roc-before-label').textContent = '현재 임계값 ' + f2(tv);
+    document.getElementById('roc-before').textContent = formatPoint(current);
+    document.getElementById('roc-next-score').disabled = nextScore === undefined;
+    if (nextScore === undefined) {
+      document.getElementById('roc-after-label').textContent = '더 낮은 점수';
+      document.getElementById('roc-after').textContent = '없음';
+      document.getElementById('roc-additions').textContent = '모든 사례를 양성으로 예측했습니다. 임계값을 더 내려도 두 좌표가 유지됩니다.';
+      return;
+    }
+    const next = rate(nextScore);
+    const positives = next.tp - current.tp, negatives = next.fp - current.fp;
+    document.getElementById('roc-after-label').textContent = '다음 임계값 ' + f2(nextScore);
+    document.getElementById('roc-after').textContent = formatPoint(next);
+    document.getElementById('roc-additions').textContent =
+      `새로 포함할 실제 음성 ${negatives}개가 가로를 ${negatives}/${N}만큼, 실제 양성 ${positives}개가 세로를 ${positives}/${P}만큼 움직입니다.`;
+  }
+
   function draw(){
     svg.innerHTML='';
     const big=document.body.classList.contains('shorts'), F=big?1.9:1;
@@ -155,7 +211,7 @@ body.shorts #explain{font-size:16px;line-height:1.6}
     const L=110, R=690, sx=s=>L+(s/100)*(R-L);
     const axisY = big?190:150, dr=big?10.5:6.5, gap=dr*2+1.5;
     const H0 = big?350:270;   // 분포 영역 높이
-    svg.setAttribute('viewBox', `0 0 720 ${big?H0+510:640}`);
+    svg.setAttribute('viewBox', `0 0 720 ${big?H0+510:684}`);
     // 예측 양성 영역
     el('rect',{x:sx(tv), y:big?34:24, width:Math.max(0,R+20-sx(tv)), height:H0-(big?60:44), fill:box});
     txt('양성으로 예측', {x:R+22, 'text-anchor':'end', y:H0-(big?44:42), 'font-size':12*F, fill:label, ...mono});
@@ -207,11 +263,15 @@ body.shorts #explain{font-size:16px;line-height:1.6}
     txt('무작위 기준 (AUC 0.5)', {x:px(0.6), y:py(0.5)+(big?36:22), 'font-size':11*F, fill:label, ...mono, transform:`rotate(-45 ${px(0.6)} ${py(0.5)+(big?36:22)})`});
     // 지나온 점
     const vis = [...visited].sort((a,b)=>b-a).map(v=>{const r=rate(v);return {fpr:r.fp/N,tpr:r.tp/P};});
-    const vd = vis.map((c,i)=>`${i?'L':'M'}${px(c.fpr)},${py(c.tpr)}`).join('');
+    const traced = CURVE.filter(point => point.v >= Math.min(...visited));
+    const vd = traced.map((c,i)=>`${i?'L':'M'}${px(c.fpr)},${py(c.tpr)}`).join('');
     el('path',{d:vd, fill:'none', stroke:acc, 'stroke-width':1.6*F/1.3});
     const seen=new Set();
     vis.forEach(c=>{const k=c.fpr+','+c.tpr; if(seen.has(k))return; seen.add(k); el('circle',{cx:px(c.fpr),cy:py(c.tpr),r:3*F,fill:bg,stroke:acc,'stroke-width':1.4});});
     const cur = rate(tv), cf=cur.fp/N, ct=cur.tp/P;
+    const nextScore = uniq.find(value => value < tv);
+    if (big) document.getElementById('roc-jump-controls').replaceChildren();
+    else showNextScore(cur,nextScore);
     el('circle',{cx:px(cf),cy:py(ct),r:7*F,fill:acc,stroke:bg,'stroke-width':2});
     const lx = px(cf) + (cf>0.6? -12*F : 12*F);
     txt(`(${cf.toFixed(2)}, ${ct.toFixed(2)})`, {x:lx, y:py(ct)+(ct>0.9? 22*F : -10*F), 'text-anchor':cf>0.6?'end':'start','font-size':13*F, fill:acc, ...mono});
@@ -234,9 +294,18 @@ body.shorts #explain{font-size:16px;line-height:1.6}
     document.getElementById('result').innerHTML = big ? `t ${f2(tv)} → TPR <b>${ct.toFixed(2)}</b> · FPR <b>${cf.toFixed(2)}</b>` : `t = ${f2(tv)} → 재현율 <b>${ct.toFixed(2)}</b> · 위양성률 <b>${cf.toFixed(2)}</b>`;
     let ex;
     if(big){
-      ex = full ? `AUC ${f3(aucTrap)} = 양성 점수가 더 높은 쌍의 비율 ${f3(aucPair)}.` : `임계값을 내리면 점이 오른쪽 위로 갑니다.`;
+      if (full) {
+        ex = `AUC ${f3(aucPair)} · 양성 우세는 1, 동점은 0.5로 센 ${P*N}쌍의 평균입니다.`;
+      } else if (tv === 100) {
+        ex = '<span title="임계값을 1에서 0까지 내린 전체 방향입니다. 한 점수 묶음에서는 오른쪽으로만, 위로만, 또는 두 방향으로 이동합니다.">임계값을 내리면 점이 오른쪽 위로 갑니다.</span>';
+      } else if (nextScore === undefined) {
+        ex = '모든 점수를 포함했습니다. 점은 (1, 1)에 머뭅니다.';
+      } else {
+        const next = rate(nextScore);
+        ex = `다음 t ${f2(nextScore)}: 오른쪽 ${next.fp-cur.fp}/${N} · 위 ${next.tp-cur.tp}/${P}.`;
+      }
     } else {
-      ex = `양성 ${P}개 중 ${cur.tp}개, 음성 ${N}개 중 ${cur.fp}개가 t 이상이라 양성으로 예측됩니다. 임계값을 내리면 두 비율이 함께 늘어 점이 오른쪽 위로 움직이고, 왼쪽 위 모서리에 가까울수록 좋은 임계값입니다. `;
+      ex = `양성 ${P}개 중 ${cur.tp}개, 음성 ${N}개 중 ${cur.fp}개가 임계값 이상입니다. 다음 묶음에 실제 양성만 있으면 위로, 실제 음성만 있으면 오른쪽으로, 둘 다 있으면 오른쪽 위로 이동합니다. 어느 임계값을 쓸지는 위양성과 위음성의 비용에 따라 달라집니다. `;
       ex += full ? `전체 곡선 아래 넓이 AUC는 <b>${f3(aucTrap)}</b>이고, 이는 무작위로 고른 양성 하나의 점수가 무작위로 고른 음성 하나보다 높을 확률(동점은 0.5) <b>${f3(aucPair)}</b>와 같습니다.`
                  : `[전체 곡선 보기]를 누르면 모든 임계값의 점을 이은 곡선과 AUC가 나타납니다.`;
     }
@@ -280,6 +349,346 @@ body.shorts #explain{font-size:16px;line-height:1.6}
   draw();
 })();
 </script>
-<aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
+<!-- studio-lesson:start -->
+<style>/* Keep the rights notice below the fixed recording frame when the exporter adds it. */
+body.shorts:has(> .of-rights) { display: block; }
+body.shorts:has(> .of-rights) > .wrap { margin-inline: auto; }
+body.studio-mode {
+  --paper: #fcfbf7;
+  --sheet: #fff;
+  --studio-ink: #1b2340;
+  --soft-ink: #394258;
+  --quiet: #525e69;
+  --hairline: #d9d8cf;
+  --claret: #7a1f2e;
+  --teal: #196568;
+  --wash: #efefe7;
+  background: var(--paper);
+  color: var(--studio-ink);
+  padding: 0 clamp(16px, 4vw, 64px) 48px;
+  font-family: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.studio-mode {
+    --paper: #151b29; --sheet: #1a2234; --studio-ink: #eeeDE8; --soft-ink: #d4d6dc;
+    --quiet: #b5bbca; --hairline: #424959; --claret: #f0a5a5; --teal: #86cabe; --wash: #252e40;
+  }
+}
+:root[data-theme="dark"] body.studio-mode {
+  --paper: #151b29; --sheet: #1a2234; --studio-ink: #eeede8; --soft-ink: #d4d6dc;
+  --quiet: #b5bbca; --hairline: #424959; --claret: #f0a5a5; --teal: #86cabe; --wash: #252e40;
+}
+.wrap.studio-lesson { max-width: 1240px; min-width: 0; margin-inline: auto; }
+.studio-masthead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--studio-ink); padding: 15px 0 13px; margin: 0; }
+.studio-masthead .studio-brand { color: var(--studio-ink); text-decoration: none; font: 600 1.35rem/1.3 'IBM Plex Sans KR',sans-serif; letter-spacing: -.065em; }
+.studio-brand span { color: var(--claret); }
+.studio-collection { font-size: .93rem; color: var(--soft-ink); text-underline-offset: .26em; }
+.studio-opening { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(22px, 4vw, 64px); padding: clamp(22px, 3vw, 42px) 0; border: 0; border-bottom: 1px solid var(--hairline); }
+.studio-intro > :is(.mono, .eyebrow) { color: var(--teal); font: 500 .875rem/1.6 'IBM Plex Sans KR',sans-serif; letter-spacing: .01em; margin: 0; overflow-wrap: anywhere; }
+.studio-intro h1 { margin: 12px 0 16px; color: var(--studio-ink); font: 600 clamp(2.2rem, 3.55vw, 3.4rem)/1.28 'Noto Serif KR',Batang,serif; letter-spacing: -.075em; text-wrap: balance; overflow-wrap: anywhere; }
+.studio-intro h1 span { color: var(--claret); }
+.studio-prompt { margin: 0; max-width: 35em; color: var(--soft-ink); font-size: clamp(1rem, 1.24vw, 1.13rem); line-height: 1.72; }
+.studio-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.studio-preset { color: var(--claret); background: var(--sheet); border: 1px solid var(--claret); border-radius: 3px; padding: 7px 13px; font: 500 .94rem/1.55 'IBM Plex Sans KR',sans-serif; cursor: pointer; }
+.studio-preset[aria-pressed="true"] { color: var(--paper); background: var(--claret); }
+.studio-preset:hover { text-decoration: underline; text-underline-offset: .2em; }
+.studio-lesson :where(button, a, input, select, summary):focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.studio-reading { border-left: 2px solid var(--teal); padding-left: 12px; margin: 18px 0 0; }
+.studio-reading-label { display: block; font-size: .83rem; font-weight: 600; color: var(--teal); }
+.studio-reading-output { margin: 2px 0 0; color: var(--studio-ink); font-size: 1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.studio-stage { align-self: center; min-width: 0; overflow: hidden; border: 1px solid #34435a; border-radius: 4px; background: var(--sheet); }
+.studio-stage-head { margin: 0; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #202c41; color: #f4f3eb; }
+.studio-stage-name { font-size: .92rem; line-height: 1.5; font-weight: 500; }
+.studio-panel-tabs { display: none; }
+.studio-zoom { display: none; flex: none; border: 1px solid #8d9caa; border-radius: 3px; background: transparent; color: #f6f3e9; font: inherit; font-size: .82rem; line-height: 1.4; padding: 4px 7px; cursor: pointer; }
+.studio-viewport { overflow-x: auto; }
+.studio-canvas { width: 100%; min-width: 0; }
+.studio-canvas > figure, .studio-canvas > .panels, .studio-canvas > .figs { margin: 0; }
+.studio-canvas > figure { border: 0; }
+.studio-canvas figcaption { padding: 8px 12px; margin: 0; color: var(--quiet); font: .86rem/1.55 'IBM Plex Sans KR',sans-serif; letter-spacing: normal; }
+.studio-canvas :is(.panel, .matrix-head, #matrixLegend, #ruleBig, #legend, .cap) { margin-inline: 0; padding-inline: 12px; }
+.studio-canvas .matrix { width: calc(100% - 24px); margin: 0 12px; }
+.studio-canvas .matrix-head { margin-top: 15px; }
+.studio-canvas .tx { margin: 0; }
+.studio-canvas #ruleBig { display: block; margin-block: 8px 4px; }
+.studio-canvas :is(.panels, .figs) { padding: 8px; gap: 10px; }
+.studio-canvas .panel { padding: 6px; min-width: 0; }
+.studio-canvas .panel figure { border-color: var(--hairline); }
+.studio-controls-title { margin: 22px 0 8px; color: var(--studio-ink); font: 600 clamp(1.4rem, 2.2vw, 1.95rem)/1.45 'Noto Serif KR',Batang,serif; letter-spacing: -.045em; }
+.studio-lesson > .lede { margin: 0 0 12px; max-width: 900px; padding: 0; border: 0; font-size: 1rem; line-height: 1.75; color: var(--soft-ink); }
+.studio-lesson > :where(.controls, .topctl, .sliders, .qs, .board, .insight, .status, .stats, figure, .table-wrap, .tbl, .formula, .formulas, .studio-table-scroll, .notes, .cards, .check, .extra, .legend) { max-width: 920px; }
+.studio-lesson > :where(figure, .table-wrap, .tbl, .studio-table-scroll) { margin-top: 14px; }
+.studio-lesson .controls, .studio-lesson .topctl { margin-block: 15px; }
+.studio-lesson .controls :is(button, select), .studio-lesson .topctl button { min-height: 34px; }
+.studio-lesson .seg button[aria-pressed="true"] { background: var(--studio-ink); color: var(--paper); }
+.studio-lesson input[type="range"] { accent-color: var(--claret); }
+.studio-lesson > .insight { background: var(--wash); border-left: 3px solid var(--teal); border-radius: 0 3px 3px 0; padding: 14px 18px; }
+.studio-lesson > .insight .result { font-size: 1.2rem; }
+.studio-lesson .studio-table-scroll { overflow-x: auto; }
+.studio-lesson .notes { color: var(--quiet); border-color: var(--hairline); }
+.studio-lesson [hidden] { display: none !important; }
+@media (max-width: 820px) {
+  .studio-opening { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .studio-reading { margin-top: 12px; }
+  .studio-zoom { display: block; }
+  .studio-enlarged .studio-canvas { min-width: max(740px, 125%); }
+  .studio-enlarged svg { touch-action: pan-x pan-y; }
+}
+@media (max-width: 520px) {
+  body.studio-mode { padding-inline: 16px; }
+  .studio-masthead { padding-block: 12px; }
+  .studio-intro h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.35; }
+  .studio-opening { padding-block: 18px; }
+  .studio-actions { margin: 13px 0; }
+  .studio-stage-head { padding-inline: 10px; }
+  .studio-controls-title { margin-top: 18px; }
+  .studio-lesson > .controls { gap: 10px 14px; }
+  .studio-lesson .seg { flex-wrap: wrap; max-width: 100%; }
+  .studio-lesson .controls .seg button { padding-inline: 8px; }
+  .studio-canvas > .panels, .studio-canvas > .figs { grid-template-columns: minmax(0, 1fr); }
+  .studio-panel-tabs { display: flex; gap: 4px; padding: 6px 10px; border-bottom: 1px solid var(--hairline); }
+  .studio-panel-tabs button { border: 1px solid var(--hairline); border-radius: 3px; padding: 3px 10px; color: var(--studio-ink); background: var(--sheet); font: inherit; font-size: .88rem; cursor: pointer; }
+  .studio-panel-tabs button[aria-pressed=true] { background: var(--studio-ink); color: var(--sheet); }
+  .studio-canvas .studio-panel-inactive { display: none; }
+}</style>
+<script type="application/json" id="studio-lesson-data">{"prompt": "임계값을 0.8에서 0.4로 낮춰 보세요. 새로 양성으로 분류된 사례들이 ROC 곡선의 점을 어느 쪽으로 옮기나요?", "steps": [{"label": "임계값 0.8", "selector": "#t", "value": "80"}, {"label": "임계값 0.4", "selector": "#t", "value": "40"}], "readout": "#result", "number": "26"}</script>
+<script>(() => {
+  'use strict';
+
+  const config = JSON.parse(document.querySelector('#studio-lesson-data').textContent);
+  const root = document.querySelector('.wrap');
+  let unmount;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function readingText(node) {
+    if (!node) return '';
+    const copy = node.cloneNode(true);
+    for (const item of copy.querySelectorAll('sup, sub, br')) {
+      const mark = {SUP: '^', SUB: '_', BR: ' '}[item.tagName];
+      item.replaceWith(mark + item.textContent);
+    }
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function mobileFigures(canvas, stageHeader, number) {
+    const options = {
+      '06': {names: ['K-NN 이웃', 'K-means 군집'], initial: 1},
+      '15': {names: ['배깅', '부스팅'], initial: 1},
+      '19': {names: ['뉴런 계산', '결정 경계'], initial: 1},
+    }[number];
+    if (!options) return;
+    const panels = canvas.querySelectorAll('.panels > .panel, .figs > figure');
+    const tabs = element('div', 'studio-panel-tabs');
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', '확인할 그림');
+    for (const [i, name] of options.names.entries()) {
+      const tab = element('button', '', name);
+      tab.type = 'button';
+      tab.addEventListener('click', () => show(i));
+      tabs.append(tab);
+    }
+    function show(index) {
+      for (const [i, panel] of panels.entries()) {
+        panel.classList.toggle('studio-panel-inactive', i !== index);
+        tabs.children[i].setAttribute('aria-pressed', String(i === index));
+      }
+    }
+    stageHeader.after(tabs);
+    show(options.initial);
+    return () => show(options.initial);
+  }
+
+  function mount() {
+    const number = config.number;
+    const isAttention = number === '24';
+    const selectors = {
+      '05': ['figure:has(#cost)'], '06': ['.panels'], '15': ['.panels'],
+      '18': ['#ruleBig', '#legend', '#tx'], '19': ['.figs', '.cap'],
+      '21': ['figure:has(#bars)'], '24': ['.matrix-head', '#matrix', '#matrixLegend'],
+    };
+    const graphics = (selectors[number] || ['figure']).map(selector => root.querySelector(selector));
+    if (graphics.some(node => !node)) return;
+
+    const moved = [];
+    function move(node, destination) {
+      const bookmark = document.createComment('studio-original');
+      node.before(bookmark);
+      moved.push({node, bookmark});
+      destination.append(node);
+    }
+
+    const header = element('header', 'studio-masthead');
+    const home = element('a', 'studio-brand', 'ourfuture studio');
+    const inCollection = /\/viz\/[^/]+\.html$/.test(location.pathname);
+    home.href = inCollection ? '../index.html' : 'https://ourfuture-studio.github.io/';
+    home.append(element('span', '', '.'));
+    const back = element('a', 'studio-collection', '시각화 모음');
+    back.href = inCollection ? 'index.html' : 'https://ourfuture-studio.github.io/viz/';
+    header.append(home, back);
+
+    const opening = element('section', 'studio-opening');
+    const copy = element('div', 'studio-intro');
+    const stage = element('div', 'studio-stage');
+    opening.append(copy, stage);
+    const topic = root.querySelector(':scope > .mono, :scope > .eyebrow');
+    const title = root.querySelector(':scope > h1');
+    const originalHeader = isAttention && root.querySelector(':scope > header');
+    root.prepend(header, opening);
+    if (originalHeader) originalHeader.hidden = true;
+    root.classList.add('studio-lesson');
+    document.body.classList.add('studio-mode');
+    if (isAttention) root.classList.add('studio-attention');
+    move(topic, copy);
+    move(title, copy);
+    const punctuation = title.querySelector('.dot, span:last-child');
+    const originalMark = punctuation?.textContent;
+    if (punctuation && /[까나][.。]$/.test(title.textContent.trim())) punctuation.textContent = '?';
+    copy.append(element('p', 'studio-prompt', config.prompt));
+
+    const actions = element('div', 'studio-actions');
+    const presets = [];
+    actions.setAttribute('role', 'group');
+    actions.setAttribute('aria-label', '비교할 조건 선택');
+    for (const step of config.steps) {
+      const btn = element('button', 'studio-preset', step.label);
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        if (step.before) root.querySelector(step.before).click();
+        const control = root.querySelector(step.selector);
+        if (step.value !== undefined) {
+          control.value = step.value;
+          control.dispatchEvent(new Event('input', {bubbles: true}));
+          control.dispatchEvent(new Event('change', {bubbles: true}));
+        } else {
+          for (let i = 0; i < (step.repeat || 1); i++) control.click();
+        }
+        if (step.after) root.querySelector(step.after).click();
+        revealComparison?.();
+        sync();
+      });
+      actions.append(btn);
+      presets.push({btn, step});
+    }
+    copy.append(actions);
+    const reading = element('div', 'studio-reading');
+    const readoutNames = {'02': '두 점 사이의 거리', '05': 'K-NN 예측 비용', '18': '선택한 지표', '24': '선택한 칸의 가중치'};
+    reading.append(element('span', 'studio-reading-label', readoutNames[number] || '지금 결과'));
+    const output = element('p', 'studio-reading-output');
+    reading.append(output);
+    copy.append(reading);
+
+    const specialTitles = {'06': '이웃과 군집 중심', '15': '배깅과 부스팅의 예측', '18': '연관 규칙과 거래표', '19': '뉴런의 계산과 결정 경계', '24': '단어 사이의 점수와 가중치'};
+    const stageTitle = specialTitles[number] || graphics[0].querySelector('svg')?.getAttribute('aria-label') || '실험 그림';
+    const stageHeader = element('div', 'studio-stage-head');
+    const stageName = element('span', 'studio-stage-name', stageTitle);
+    stageHeader.append(stageName);
+    const viewport = element('div', 'studio-viewport');
+    const canvas = element('div', 'studio-canvas');
+    viewport.append(canvas);
+    stage.append(stageHeader, viewport);
+    graphics.forEach(node => move(node, canvas));
+    const revealComparison = mobileFigures(canvas, stageHeader, number);
+
+    const zoom = element('button', 'studio-zoom', '크게 보기');
+    zoom.type = 'button';
+    zoom.setAttribute('aria-expanded', 'false');
+    zoom.setAttribute('aria-controls', 'studio-plot-viewport');
+    viewport.id = 'studio-plot-viewport';
+    zoom.addEventListener('click', () => {
+      const expanded = stage.classList.toggle('studio-enlarged');
+      zoom.setAttribute('aria-expanded', String(expanded));
+      zoom.textContent = expanded ? '폭에 맞추기' : '크게 보기';
+      if (expanded) {
+        viewport.tabIndex = 0;
+        viewport.setAttribute('aria-label', stageTitle + ' 확대 보기, 좌우로 이동');
+        viewport.setAttribute('role', 'region');
+      } else {
+        viewport.removeAttribute('tabindex');
+        viewport.removeAttribute('aria-label');
+        viewport.removeAttribute('role');
+        viewport.scrollLeft = 0;
+      }
+    });
+    stageHeader.append(zoom);
+
+    const controlsHeading = element('h2', 'studio-controls-title', '조건을 바꿔 실험하기');
+    const intro = root.querySelector(':scope > .lede');
+    intro.before(controlsHeading);
+    const tableFrames = [];
+    for (const table of root.querySelectorAll(':scope > table')) {
+      const frame = element('div', 'studio-table-scroll');
+      table.before(frame);
+      move(table, frame);
+      tableFrames.push(frame);
+    }
+    function sync() {
+      const text = readingText(root.querySelector(config.readout));
+      if (text !== output.textContent) output.textContent = text;
+      // A multi-step action is a command; only persistent choices act as toggles.
+      for (const {btn, step} of presets) {
+        if (step.before || step.after || step.repeat) continue;
+        const control = root.querySelector(step.selector);
+        if (step.value !== undefined) {
+          const active = control.type === 'range'
+            ? control.valueAsNumber === Number(step.value)
+            : control.value === step.value;
+          btn.setAttribute('aria-pressed', String(active));
+        } else if (control.hasAttribute('aria-pressed')) {
+          btn.setAttribute('aria-pressed', control.getAttribute('aria-pressed'));
+        }
+      }
+    }
+    sync();
+    // Some plots replace the selected table row, others animate the same node.
+    const live = new MutationObserver(sync);
+    live.observe(root, {subtree: true, characterData: true, childList: true});
+    unmount = () => {
+      live.disconnect();
+      if (originalHeader) originalHeader.hidden = false;
+      if (punctuation) punctuation.textContent = originalMark;
+      for (const panel of canvas.querySelectorAll('.studio-panel-inactive')) panel.classList.remove('studio-panel-inactive');
+      for (const {node, bookmark} of moved.reverse()) bookmark.replaceWith(node);
+      header.remove();
+      opening.remove();
+      controlsHeading.remove();
+      tableFrames.forEach(frame => frame.remove());
+      root.classList.remove('studio-lesson', 'studio-attention');
+      document.body.classList.remove('studio-mode');
+      unmount = undefined;
+    };
+  }
+
+  function reflectMode() {
+    if (document.body.classList.contains('shorts')) {
+      if (unmount) unmount();
+    } else if (!unmount) {
+      mount();
+    }
+  }
+
+  function start() {
+    if (!root) return;
+    const query = new URLSearchParams(location.search);
+    if (config.number === '24' && !query.has('phase') && query.get('shorts') !== '1') {
+      root.querySelector('button[data-phase="weight"]').click();
+    }
+    // The recording renderer measures SVG text during its own click handler.
+    // Restore its original parent nodes before it measures the recording frame.
+    document.getElementById('shortsBtn')?.addEventListener('click', () => {
+      if (unmount) unmount();
+    }, {capture: true});
+    reflectMode();
+    new MutationObserver(reflectMode).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
+  else start();
+})();</script>
+<!-- studio-lesson:end --><aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="/copyright.html">저작권·이용 안내 ↗</a></p></aside>
 </body>
 </html>
