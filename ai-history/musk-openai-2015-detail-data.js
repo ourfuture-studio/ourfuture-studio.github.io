@@ -19,7 +19,7 @@ Object.assign(w,{
       "visual": {
         "id": "detail-musk-openai-2015",
         "navLabel": "연구기관·역할·시점",
-        "title": "연구의 아이디어를 지속할 조직의 조건",
+        "title": "OpenAI 설립: 연구 인력·계산 자원·공개 원칙을 구성하다",
         "caption": "Introducing OpenAI(2015)의 목적·연구진·후원·공개 방침과 OpenAI supporters(2018)의 변화 기록을 직접 도식화했습니다. 원문에는 이 회로 그림이 없습니다. 선은 공개된 역할의 연결이며 자금 흐름의 실측이나 개인의 기술 공헌을 뜻하지 않습니다."
       },
       "takeaway": {

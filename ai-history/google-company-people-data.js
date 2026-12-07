@@ -6,7 +6,7 @@
  if(!work?.content?.article)throw Error('Google author links require the canonical adversarial-examples article.');
  const people=[
   {id:'jonathon-shlens',name:'Jonathon Shlens',tagline:'정확한 분류 뒤에 남은, 입력 변화의 취약성을 살피다',intro:'2015년 ICLR 논문 Explaining and Harnessing Adversarial Examples는 Shlens를 Goodfellow·Szegedy와 함께 Google Inc. 소속 공동저자로 기록한다. 사람이 비슷하게 보는 두 입력이 모델에는 크게 다른 판단을 만드는 이유를 고차원에서 작은 변화가 합쳐지는 효과로 다룬 연구다. 손실을 키우는 입력 방향을 빠르게 구하고 적대적 학습에도 사용하는 흐름을 아래 공동논문의 시각화에서 살펴본다. 세 저자의 논문 기여를 특정 개인의 단독 발명으로 나누지 않으며, 당시 소속 외에 확인하지 않은 출생·학력·현재 직위는 추가하지 않는다.'},
-  {id:'christian-szegedy',name:'Christian Szegedy',tagline:'모델이 알아본다는 말의 조건을, 바뀐 입력에서 묻다',intro:'Szegedy는 Goodfellow·Shlens와 쓴 2015년 ICLR 논문에서 Google Inc. 소속으로 기재된다. 이 논문은 적대적 예제의 원인을 과도한 비선형성만으로 설명하지 않고, 고차원 입력에서 선형적인 변화가 합쳐져 판단을 바꿀 수 있음을 분석했다. 작은 입력 변화가 어디로 향하는지와 그 예제를 학습에 넣는 방법을 구분해 읽을 수 있다. 아래 기록은 세 사람의 공동논문을 공유하며, 논문에 언급된 이전 연구나 후속 연구 전체를 이 한 편의 성과로 합치지 않는다.'}
+  {id:'christian-szegedy',name:'Christian Szegedy',tagline:'입력의 작은 변화로 신경망 분류의 취약성을 분석하다',intro:'Szegedy는 Goodfellow·Shlens와 쓴 2015년 ICLR 논문에서 Google Inc. 소속으로 기재된다. 이 논문은 적대적 예제의 원인을 과도한 비선형성만으로 설명하지 않고, 고차원 입력에서 선형적인 변화가 합쳐져 판단을 바꿀 수 있음을 분석했다. 작은 입력 변화가 어디로 향하는지와 그 예제를 학습에 넣는 방법을 구분해 읽을 수 있다. 아래 기록은 세 사람의 공동논문을 공유하며, 논문에 언급된 이전 연구나 후속 연구 전체를 이 한 편의 성과로 합치지 않는다.'}
  ];
  for(const p of people){
   if(profiles.some(old=>old.id===p.id))throw Error('Duplicate Google coauthor: '+p.id);

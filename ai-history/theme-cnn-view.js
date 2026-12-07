@@ -52,8 +52,8 @@
     stageColors:colors,stageLabels:kindLabels,noun:'모델',
     nodeMeta:row=>row.task==='detection'?'물체 탐지':'이미지 분류',
     scopeFilter:(row,scope)=>!['classification','detection'].includes(scope)||row.task===scope,
-    sectionTitle:'전체 구조',
-    figureCaption:row=>['inception','residual','dense','depthwise','convnext'].includes(row.glyph)?'연결 방식을 비교하는 대표 블록 · 아래에서 전체 구조를 읽습니다':'원문에서 재구성한 구조 요약 · 모든 연산을 같은 크기로 그린 것은 아닙니다',
+    sectionTitle:'입력부터 출력까지의 모델 구조',
+    figureCaption:row=>['inception','residual','dense','depthwise','convnext'].includes(row.glyph)?'층을 더하고 연결하는 방식을 보여 주는 대표 블록 · 전체 층 구성은 아래에 표시합니다':'원문에서 재구성한 구조 요약 · 모든 연산을 같은 크기로 그린 것은 아닙니다',
     originalSummary:'원논문 구조 그림 보기'
   });
   window.AtlasCnnView=Object.freeze({...shared,glyph,preview});

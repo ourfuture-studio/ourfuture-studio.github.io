@@ -4,7 +4,7 @@ window.AtlasPapertPerceptronsEntry={
     "id": "papert-perceptrons-1969",
     "year": 1969,
     "dateLabel": "1969년 초판 · 본문 확인: 확장판 서론 보관 스캔",
-    "title": "Perceptrons · 무엇을 표현할 수 있는 망인가",
+    "title": "Perceptrons: 제한된 부분 특징과 가중합으로 가능한 판단을 분석하다",
     "summary": "부분 특징의 범위와 마지막 가중합을 구분해, 연결값을 조정해도 표현할 수 없는 판단이 생기는 조건을 분석했다.",
     "type": "공동 저서",
     "track": "foundations",
@@ -38,7 +38,7 @@ window.AtlasPapertPerceptronsEntry={
       "visual": {
         "id": "papert-perceptrons-limits",
         "navLabel": "표현이 정하는 판단의 범위",
-        "title": "배우는 방법 전에, 무엇을 볼 수 있게 했는가",
+        "title": "퍼셉트론이 관찰하는 부분 특징을 바꾸어 표현 범위를 비교하다",
         "caption": "원서의 부분 특징·가중합 구조와 연결성 논증을 함께 읽습니다. 네 경우의 점수와 L×R 특징은 직접 구성했으며, 원서 도형의 인식기나 학습 실험을 재현하지 않습니다.",
         "paperUrl": "https://papers.baulab.info/papers/Minsky-1969.pdf"
       },

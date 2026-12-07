@@ -34,21 +34,21 @@
       limitation:'원래 S층은 학습 계수가 있는 서브샘플링이며 최대 풀링이 아니다. C3는 부분 연결이고 마지막은 RBF 출력이다. 현대 CNN의 softmax 구조로 바꾸어 읽지 않는다.',sources:[S.lenet]
     },
     {
-      id:'alexnet',label:'AlexNet',year:2012,dateLabel:'NIPS 2012',task:'classification',family:'깊이 확장',glyph:'alexnet',targetId:'alexnet',
+      id:'alexnet',label:'AlexNet',year:2012,dateLabel:'NIPS 2012',task:'classification',family:'층을 더 깊게 쌓기',glyph:'alexnet',targetId:'alexnet',
       idea:'작은 시각 단서를 깊고 넓은 층에서 결합하고, 많은 자연사진의 사물 라벨로 필터와 분류기를 함께 학습하려 했다. GPU·ReLU·증강·dropout이 그 규모의 학습을 뒷받침했다.',
       architecture:'합성곱 5층과 완전연결 3층. C1 11×11 → C2 5×5 → C3–5 3×3, FC 4096 → 4096 → 1000; C1·C2·C5 뒤 최대 풀링.',
       stages:[stage('C1 · 11×11','conv'),stage('최대 풀링','pool'),stage('C2 · 5×5','conv'),stage('최대 풀링','pool'),stage('C3–C5 · 3×3','conv',3),stage('최대 풀링','pool'),stage('FC · 4096','fc',2),stage('FC · 1000·softmax','output')],
       limitation:'원문은 두 GPU 사이에서 일부 층만 연결한다. 작은 구조도는 그 세부 배선·정규화·학습 설정을 모두 그리지 않으며 실제 활성값이나 새 입력의 분류 결과도 아니다.',sources:[S.alexnet]
     },
     {
-      id:'vgg-16',label:'VGG-16',year:2015,dateLabel:'2014-09 초고 · ICLR 2015',task:'classification',family:'깊이 확장',glyph:'vgg',
+      id:'vgg-16',label:'VGG-16',year:2015,dateLabel:'2014-09 초고 · ICLR 2015',task:'classification',family:'층을 더 깊게 쌓기',glyph:'vgg',
       idea:'작은 3×3 필터를 반복해 쌓으면 더 넓은 영역의 단서와 여러 비선형 변환을 조합할 수 있다. 다른 설계 원칙을 유지하며 깊이의 효과를 비교했다.',
       architecture:'구성 D: 3×3 합성곱 2·2·3·3·3개를 다섯 단계로 쌓고 각 단계 뒤 2×2 최대 풀링. 마지막 FC 4096 → 4096 → 1000.',
       stages:[stage('3×3 · 64','conv',2),stage('최대 풀링','pool'),stage('3×3 · 128','conv',2),stage('최대 풀링','pool'),stage('3×3 · 256','conv',3),stage('최대 풀링','pool'),stage('3×3 · 512','conv',3),stage('최대 풀링','pool'),stage('3×3 · 512','conv',3),stage('최대 풀링','pool'),stage('FC · 4096','fc',2),stage('1000개 분류','output')],
       limitation:'이 그림은 16개 가중치 층의 구성 D다. VGG-19와 구분한다. 층을 깊게 할수록 어떤 데이터·연산 예산에서도 계속 좋아진다는 결론은 아니다.',sources:[S.vgg]
     },
     {
-      id:'googlenet',label:'GoogLeNet',year:2015,dateLabel:'2014-09 초고 · CVPR 2015',task:'classification',family:'다중 분기',glyph:'inception',
+      id:'googlenet',label:'GoogLeNet',year:2015,dateLabel:'2014-09 초고 · CVPR 2015',task:'classification',family:'여러 필터 경로를 함께 사용',glyph:'inception',
       idea:'같은 입력을 서로 다른 크기의 필터와 풀링 경로에서 본 뒤 합친다. 비싼 합성곱 앞에 1×1 축소를 두어, 연산 예산 안에서 여러 규모의 단서를 함께 다루려 했다.',
       architecture:'초기 합성곱·풀링 → Inception 모듈 2개 → 풀링 → 모듈 5개 → 풀링 → 모듈 2개 → 평균 풀링·분류. 모듈의 네 경로 출력은 채널로 이어 붙인다.',
       stages:[stage('초기 합성곱·풀링','conv'),stage('Inception 3a–3b','branch',2),stage('최대 풀링','pool'),stage('Inception 4a–4e','branch',5),stage('최대 풀링','pool'),stage('Inception 5a–5b','branch',2),stage('평균 풀링','pool'),stage('1000개 분류','output')],
@@ -69,7 +69,7 @@
       limitation:'PASCAL VOC의 20종류·칸별 상자 2개를 쓰는 초기 YOLO다. 분류 모델의 정답률과 탐지 mAP를 한 척도로 비교하지 않으며 Fast YOLO·후속 YOLO의 구조와도 구분한다.',sources:[S.yolo]
     },
     {
-      id:'densenet',label:'DenseNet',year:2017,dateLabel:'2016-08 초고 · CVPR 2017',task:'classification',family:'특징 재사용',glyph:'dense',
+      id:'densenet',label:'DenseNet',year:2017,dateLabel:'2016-08 초고 · CVPR 2017',task:'classification',family:'앞선 층의 특징을 다시 사용',glyph:'dense',
       idea:'같은 블록 안의 앞선 특징 지도를 각 다음 층에 함께 제공해, 특징을 다시 만들기보다 재사용하게 한다. 짧은 정보·기울기 경로를 촘촘한 채널 연결로 만든다.',
       architecture:'대표 DenseNet-121: stem → 네 dense block에서 (1×1 → 3×3) 병목 묶음을 각각 6·12·24·16회 반복한다. 블록 사이에는 1×1 합성곱·평균 풀링 전이를 두고, 마지막은 전역 평균 풀링·분류로 잇는다.',
       stages:[stage('초기 합성곱·풀링','conv'),stage('Dense block 1','dense',6),stage('전이·평균 풀링','pool'),stage('Dense block 2','dense',12),stage('전이·평균 풀링','pool'),stage('Dense block 3','dense',24),stage('전이·평균 풀링','pool'),stage('Dense block 4','dense',16),stage('전역 평균 풀링','pool'),stage('1000개 분류','output')],
@@ -83,14 +83,14 @@
       limitation:'초기 MobileNet v1이다. MobileNetV2의 역잔차·선형 병목과 합치지 않는다. 연산량 감소가 모든 장치에서 같은 비율의 지연 감소를 보장하지는 않는다.',sources:[S.mobile]
     },
     {
-      id:'efficientnet',label:'EfficientNet',year:2019,dateLabel:'ICML 2019',task:'classification',family:'복합 확장',glyph:'compound',
+      id:'efficientnet',label:'EfficientNet',year:2019,dateLabel:'ICML 2019',task:'classification',family:'깊이·채널 수·입력 크기 함께 조절',glyph:'compound',
       idea:'모델의 깊이·채널 폭·입력 해상도 중 하나만 늘리기보다, 주어진 계산량에서 세 축을 함께 조절한다. 찾은 작은 기준 망을 균형 있게 확장하려 했다.',
       architecture:'B0: 합성곱 stem → MBConv 단계(반복 1·2·2·3·3·4·1) → 1×1 합성곱·평균 풀링·분류. MBConv에 SE를 더하고, B1–B7은 깊이·폭·해상도를 함께 확장한다.',
       stages:[stage('3×3 stem','conv'),stage('MBConv1 · 3×3','mbconv'),stage('MBConv6 · 3×3','mbconv',2),stage('MBConv6 · 5×5','mbconv',2),stage('MBConv6 · 3×3','mbconv',3),stage('MBConv6 · 5×5','mbconv',3),stage('MBConv6 · 5×5','mbconv',4),stage('MBConv6 · 3×3','mbconv'),stage('1×1·평균 풀링·분류','output')],
       limitation:'B0는 NAS로 찾은 기준 망이며 MobileNet v1을 그대로 키운 모형이 아니다. MBConv는 MobileNetV2·MnasNet 계열을 인용한다. 복합 확장의 효과는 기준 망·학습·연산 예산에 따른다.',sources:[S.efficient]
     },
     {
-      id:'convnext',label:'ConvNeXt',year:2022,dateLabel:'2022-01 초고 · CVPR 2022',task:'classification',family:'현대화',glyph:'convnext',
+      id:'convnext',label:'ConvNeXt',year:2022,dateLabel:'2022-01 초고 · CVPR 2022',task:'classification',family:'ResNet의 구조·학습 설정 수정',glyph:'convnext',
       idea:'Transformer 시대에 바뀐 구조와 학습 설계를 합성곱 망에서도 검토했다. ResNet을 출발점으로 큰 depthwise 필터·역병목·LayerNorm 등을 조합해 CNN의 가능성을 다시 살폈다.',
       architecture:'대표 ConvNeXt-T: 4×4 stride-4 stem → 블록 3·3·9·3개, 단계 사이 별도 축소 → 평균 풀링·분류. 블록은 7×7 depthwise → LN → 1×1 확장 → GELU → 1×1 축소와 잔차 연결.',
       stages:[stage('4×4 패치형 stem','conv'),stage('ConvNeXt 단계 1','skip',3),stage('별도 공간 축소','conv'),stage('ConvNeXt 단계 2','skip',3),stage('별도 공간 축소','conv'),stage('ConvNeXt 단계 3','skip',9),stage('별도 공간 축소','conv'),stage('ConvNeXt 단계 4','skip',3),stage('평균 풀링·분류','output')],
@@ -99,14 +99,14 @@
   ];
   const edges=[
     {id:'early-lenet',fromId:'lecun-handwritten-1989',toId:'lenet-5',kind:'comparison',label:'초기 CNN과 LeNet-5 비교',description:'공유 필터와 특징 계층을 두 논문의 서로 다른 망에서 비교한다. 1989년 구조의 층 크기를 LeNet-5에 옮겨 붙이는 선이 아니다.',sources:[S.early,S.lenet]},
-    {id:'lenet-alexnet',fromId:'lenet-5',toId:'alexnet',kind:'comparison',label:'국소·공유 구조와 학습 규모',description:'국소 연결·공유 필터를 유지하면서 글자 인식과 대규모 자연사진 인식의 깊이·폭·학습 조건이 어떻게 달라지는지 읽는 경로다.',sources:[S.lenet,S.alexnet]},
+    {id:'lenet-alexnet',fromId:'lenet-5',toId:'alexnet',kind:'comparison',label:'공유 필터를 쓰는 구조와 학습 규모 비교',description:'국소 연결·공유 필터를 유지하면서 글자 인식과 대규모 자연사진 인식의 깊이·폭·학습 조건이 어떻게 달라지는지 읽는 경로다.',sources:[S.lenet,S.alexnet]},
     {id:'alexnet-vgg',fromId:'alexnet',toId:'vgg-16',kind:'citation',label:'기존 CNN 설계에서 깊이 실험',description:'VGG §2는 Krizhevsky 외(2012) 등의 설계에서 영감을 얻은 공통 원칙을 밝히고, 작은 3×3 필터로 깊이를 비교한다. VGG가 AlexNet의 모든 층을 그대로 늘렸다는 뜻은 아니다.',sources:[S.vgg]},
-    {id:'alexnet-inception',fromId:'alexnet',toId:'googlenet',kind:'comparison',label:'깊이·폭과 연산 예산의 다른 선택',description:'큰 단일 경로 CNN과, 여러 필터 경로를 1×1 축소로 묶는 Inception의 구조를 대비한다. 정확도·연산·매개변수 조건을 함께 읽는 비교선이다.',sources:[S.alexnet,S.inception]},
+    {id:'alexnet-inception',fromId:'alexnet',toId:'googlenet',kind:'comparison',label:'층·채널을 늘리는 방법과 연산량 비교',description:'큰 단일 경로 CNN과, 여러 필터 경로를 1×1 축소로 묶는 Inception의 구조를 대비한다. 정확도·연산·매개변수 조건을 함께 읽는 비교선이다.',sources:[S.alexnet,S.inception]},
     {id:'vgg-resnet',fromId:'vgg-16',toId:'resnet',kind:'comparison',label:'깊게 쌓기와 잔차 학습',description:'ResNet 원문 Fig.3의 VGG-19·plain·residual 구조를 바탕으로, 층을 쌓는 설계와 입력을 더하는 우회 경로를 비교한다. 연도만으로 직접 계승을 추정한 선이 아니다.',sources:[S.resnet]},
     {id:'inception-yolo',fromId:'googlenet',toId:'yolo-v1',kind:'citation',label:'구조적 영감 → 단일 망 탐지',description:'초기 YOLO §2.1은 GoogLeNet에서 구조적 영감을 받았다고 명시한다. Inception 모듈을 그대로 쓰지 않고 1×1 축소·3×3 합성곱으로 바꾸며 종류와 상자를 함께 예측한다.',sources:[S.yolo]},
-    {id:'resnet-dense',fromId:'resnet',toId:'densenet',kind:'citation',label:'짧은 경로에서 특징 재사용으로',description:'DenseNet §1은 ResNet 등의 짧은 연결 경로를 선행연구로 논의한다. DenseNet은 앞선 특징을 합산하지 않고 채널로 연결하는 다른 설계를 택한다.',sources:[S.dense]},
+    {id:'resnet-dense',fromId:'resnet',toId:'densenet',kind:'citation',label:'잔차 더하기와 앞선 특징 이어 붙이기 비교',description:'DenseNet §1은 ResNet 등의 짧은 연결 경로를 선행연구로 논의한다. DenseNet은 앞선 특징을 합산하지 않고 채널로 연결하는 다른 설계를 택한다.',sources:[S.dense]},
     {id:'alexnet-mobile',fromId:'alexnet',toId:'mobilenet-v1',kind:'comparison',label:'더 큰 망과 모바일 연산의 비교',description:'대규모 인식 망과 모바일용 망이 계산을 어디에 쓰는지 비교한다. 공간 필터링과 채널 결합을 나누는 MobileNet을 AlexNet의 단순 축소판으로 읽지 않는다.',sources:[S.alexnet,S.mobile]},
-    {id:'mobile-efficient',fromId:'mobilenet-v1',toId:'efficientnet',kind:'comparison',label:'효율적인 연산과 균형 확장',description:'분리 합성곱으로 연산을 줄이는 선택과 깊이·폭·해상도를 함께 조절하는 선택을 비교한다. EfficientNet-B0의 MBConv는 MobileNetV2·MnasNet 계열이므로 v1의 직접 후속 구조라고 표시하지 않는다.',sources:[S.mobile,S.efficient]},
+    {id:'mobile-efficient',fromId:'mobilenet-v1',toId:'efficientnet',kind:'comparison',label:'연산 줄이기와 깊이·채널 수·입력 크기 조절',description:'분리 합성곱으로 연산을 줄이는 선택과 깊이·폭·해상도를 함께 조절하는 선택을 비교한다. EfficientNet-B0의 MBConv는 MobileNetV2·MnasNet 계열이므로 v1의 직접 후속 구조라고 표시하지 않는다.',sources:[S.mobile,S.efficient]},
     {id:'resnet-convnext',fromId:'resnet',toId:'convnext',kind:'citation',label:'ResNet을 출발점으로 현대화',description:'ConvNeXt 원문 Fig.2는 ResNet을 출발점으로, 계층형 시각 Transformer의 설계 관점을 검토하는 실험을 명시한다. 최종 망에는 자기어텐션 모듈을 넣지 않는다.',sources:[S.convnext]}
   ];
   const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};

@@ -41,7 +41,7 @@
   }
   function mountThreshold(parent, config, listeners) {
     if (!config || config.inputs.length !== 3 || config.weights.length !== 3 || config.labels.length !== 3) throw new TypeError('Perceptron needs three authored signal inputs.');
-    const section = node('section', 'perceptron-threshold'), heading = node('h4', '', '01 · 신호가 모여 반응이 되는 순간');
+    const section = node('section', 'perceptron-threshold'), heading = node('h4', '', '01 · 흥분·억제 입력을 합쳐 문턱에 도달하면 활성화된다');
     const grid = node('div', 'perceptron-threshold-grid'), biology = node('figure', 'perceptron-signal-figure'), model = node('figure', 'perceptron-signal-figure');
     const biologicalDrawing = node('div', 'perceptron-biological'), modelDrawing = node('div', 'perceptron-threshold-drawing');
     biologicalDrawing.innerHTML = window.AtlasNeuronDrawing.svg();
@@ -222,7 +222,7 @@
         controls.append(button);
       }
       mountThreshold(lesson, config.threshold, listeners);
-      root.append(node('h4','perceptron-association-heading','02 · 이런 단위를 연결하고, 경험을 신호의 영향에 남기다'),node('p','perceptron-association-intro','단위의 반응 조건을 읽었다면, 이제 감각 S → 투사 AⅠ → 연합 AⅡ → 반응 R의 조직을 보세요. 아래 두 그림은 같은 입력·연결·활동 단위를 유지하고, 경험 전후의 출력 영향 V를 비교합니다.'),controls, grid, result);
+      root.append(node('h4','perceptron-association-heading','02 · 입력 신호의 가중치를 바꿔 자극에 대한 반응을 학습한다'),node('p','perceptron-association-intro','단위의 반응 조건을 읽었다면, 이제 감각 S → 투사 AⅠ → 연합 AⅡ → 반응 R의 조직을 보세요. 아래 두 그림은 같은 입력·연결·활동 단위를 유지하고, 경험 전후의 출력 영향 V를 비교합니다.'),controls, grid, result);
       if (config.source) {
         const credits = node('div', 'neuron-figure-sources');
         const link = node('a', '', config.source.title + ' ↗');

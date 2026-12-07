@@ -40,7 +40,7 @@ window.ATLAS_PEOPLE_PROFILES = [
       {
         id: 'mccarthy-hayes-1969', year: 1969,
         dateLabel: '1969 · Machine Intelligence 4',
-        title: '행동과 지식을 논리로 다루다',
+        title: '행동의 논리: 바뀌는 사실과 유지되는 사실을 표현하다',
         summary: 'Patrick Hayes와 함께 상황·행동·지식·전략을 형식화하고, 전략이 목표를 이루는지 논리적으로 다루는 문제를 검토했다. 행동 뒤에도 바뀌지 않는 사실을 적어야 하는 프레임 문제도 논의한다.',
         type: '논문', track: 'symbolic',
         people: ['John McCarthy', 'Patrick J. Hayes'],
@@ -63,7 +63,7 @@ window.ATLAS_PEOPLE_PROFILES = [
       {
         id: 'minsky-steps-1961', year: 1961,
         dateLabel: '1961 · Proceedings of the IRE',
-        title: '인공지능의 문제들을 나누어 보다',
+        title: '탐색·학습·계획으로 AI의 문제 해결을 정리하다',
         summary: '당시의 문제 해결 연구를 탐색·패턴인식·학습·계획·귀납으로 나누어 검토했다. 학습과 문제 구조를 이용해 탐색의 부담을 줄이는 방법을 논의한다.',
         type: '종설', track: 'foundations',
         people: ['Marvin Minsky'],
@@ -87,7 +87,7 @@ window.ATLAS_PEOPLE_PROFILES = [
       {
         id: 'minsky-symbolic-connectionist-1990', year: 1990,
         dateLabel: '1990 수록 · 1991 AI Magazine 재수록',
-        title: '기호와 연결주의를 함께 쓰자는 제안',
+        title: '기호와 연결주의: 여러 지식 표현과 절차를 조정하는 구상',
         summary: '기호 처리와 연결주의를 서로 배타적인 선택으로 보는 관점을 비판했다. 서로 다른 표현이 가진 제약을 보완하도록 여러 구성요소를 연결하는 연구를 제안한다.',
         type: '논설·책의 장', track: 'hybrid',
         people: ['Marvin Minsky'],
@@ -100,7 +100,7 @@ window.ATLAS_PEOPLE_PROFILES = [
     id: 'geoffrey-hinton',
     name: 'Geoffrey E. Hinton',
     nameKo: '제프리 힌턴',
-    tagline: '학습 절차와 여러 층의 표현',
+    tagline: '역전파·깊은 생성 모형·이미지 분류의 표현 학습',
     tags: ['neural'],
     intro: '공동연구자들과 가중치 학습, 깊은 생성 모형, 이미지 분류를 연구했다. 개별 방법 논문과 이후의 종설을 구분해 대표 연구를 선정했다.',
     works: [
@@ -121,7 +121,7 @@ window.ATLAS_PEOPLE_PROFILES = [
       {
         id: 'hinton-deep-belief-2006', year: 2006,
         dateLabel: '2006 · Neural Computation',
-        title: '깊은 믿음망을 층별로 학습하다',
+        title: '깊은 믿음망(DBN): RBM을 한 층씩 학습하다',
         summary: 'Simon Osindero, Yee-Whye Teh와 함께 깊은 생성 모형을 한 층씩 구성하는 학습 절차를 제시했다. 층별 학습으로 초기값을 얻은 뒤 전체 모형을 미세 조정한다.',
         type: '학술논문', track: 'neural',
         people: ['Geoffrey E. Hinton', 'Simon Osindero', 'Yee-Whye Teh'],
@@ -210,7 +210,7 @@ window.ATLAS_PEOPLE_PROFILES = [
       {
         id: 'garcez-cognitive-reasoning-2008', year: 2008,
         dateLabel: '2008 초판 발행 · ©2009',
-        title: '신경망으로 논리적 추론을 다루다',
+        title: '신경기호 추론: 논리의 가능 세계와 관계를 신경 계산에 연결하다',
         summary: 'Luís Lamb, Dov Gabbay와 함께 학습과 추론을 연결하는 신경 모형을 정리한 저서를 출간했다. 논리·시간·지식 등 여러 표현을 신경 계산과 연결하는 방법을 다룬다.',
         type: '공동저서', track: 'hybrid',
         people: ['Artur S. d’Avila Garcez', 'Luís C. Lamb', 'Dov M. Gabbay'],

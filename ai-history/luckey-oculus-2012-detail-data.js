@@ -19,7 +19,7 @@ Object.assign(w,{
       "visual": {
         "id": "detail-luckey-oculus-2012",
         "navLabel": "지각·반응·개발",
-        "title": "눈앞의 화면을,몸이 움직이는 세계의 경험으로",
+        "title": "Oculus: 머리 움직임을 추적해 표시 영상을 갱신하다",
         "caption": "Luckey가 재게시한2012소개문,Tom Forsyth의 GDC2014 개발 발표(PDF3·22·24쪽),현재 Meta compositor 문서를 참고해 직접 그렸습니다. 사람의 반응은 맥락이고,회로 전체를 복제한 신경 모형은 아닙니다. 서로 다른 시점의 장치를 같은 버전으로 합치지 않았습니다."
       },
       "takeaway": {

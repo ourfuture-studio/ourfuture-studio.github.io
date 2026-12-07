@@ -11,7 +11,7 @@
   window.AtlasEntries.register({
     id:'owl',
     record:{
-      title:'OWL · 개념을 정의하고, 사실에서 결론을 이끌다',
+      title:'OWL · 개념의 조건을 논리로 정의하고 사실에서 결론을 추론하다',
       subtitle:'Web Ontology Language · 개념·관계의 논리와 추론',
       dateLabel:'2004-02-10 · W3C Recommendation',
       people:['Deborah L. McGuinness','Frank van Harmelen'],
@@ -35,13 +35,13 @@
           '2004년 Guide는 메뉴와 취향에 맞는 와인을 찾는 에이전트 이야기로 시작한다. 와인의 종류·제조자·음식 사이의 관계를 정의해 두면 검색어만으로는 드러나지 않는 조건을 다룰 수 있다는 구상이다. 아래에서는 같은 논리를 직접 만든 세미나와 주제에 적용하고, 결론의 근거와 아직 단정할 수 없는 경우를 함께 읽는다.'
         ],
         visual:{
-          id:'owl-logical-definitions',navLabel:'정의에서 결론으로',
-          title:'하나라도 AI인가, 모두 AI인가',
+          id:'owl-logical-definitions',navLabel:'개념 정의·추론·가능한 상황',
+          title:'AI 주제가 하나 있는 세미나와 AI 주제만 있는 세미나를 구분하다',
           caption:'W3C 2004년 표준의 정의를 바탕으로 재구성한 그림입니다. 직접 작성한 세미나·주제 사실을 바꾸며, 정의·추론 근거·추가로 가능한 상황을 연결해 봅니다.',
           stages:[
             {id:'define',label:'개념을 정의하다',text:'‘AI 주제를 포함한 세미나’와 ‘AI 주제만 다루는 세미나’를 서로 다른 논리식으로 적는다. 정의가 양방향인지, 필요한 조건만 적었는지도 구분한다.'},
-            {id:'infer',label:'사실에서 결론으로',text:'세미나와 주제의 기록을 바꾸고, 어느 정의와 사실이 분류를 뒷받침하는지 따라간다. 빠진 분류가 논리적으로 따라오는 자리도 찾는다.'},
-            {id:'compare',label:'다른 상황도 가능한가',text:'같은 기록과 양립하는 다른 상황을 살핀다. 미확정인 결론과 서로 모순되는 전제를 구분한다.'}
+            {id:'infer',label:'정의·사실로 분류 추론',text:'세미나와 주제의 기록을 바꾸고, 어느 정의와 사실이 분류를 뒷받침하는지 따라간다. 빠진 분류가 논리적으로 따라오는 자리도 찾는다.'},
+            {id:'compare',label:'다른 가능한 상황 확인',text:'같은 기록과 양립하는 다른 상황을 살핀다. 미확정인 결론과 서로 모순되는 전제를 구분한다.'}
           ],
           initialFacts:['seminar','topic-link','symbolic-topic'],
           initialDefinition:'equivalent',

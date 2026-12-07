@@ -13,7 +13,7 @@
     const detail=node('section','scale-feedback-detail');detail.setAttribute('aria-label','선택한 항목의 입력·역할·출력');detail.setAttribute('aria-live','polite');
     const exampleToggle=button('문의·자료 배정 예시 접기',()=>{showExample=!showExample;renderSelection();},'scale-feedback-example-toggle');exampleToggle.dataset.scaleExample='toggle';
     const example=node('section','scale-feedback-example'),scope=node('p','scale-feedback-scope'),sourceRows=node('div','scale-feedback-source-list'),bridge=node('section','scale-feedback-bridge');
-    bridge.append(node('span','scale-feedback-eyebrow','같은 기업·인프라 목록에서 비교해서 읽기'),node('h4','','데이터가 쓰이는 다른 인프라 구조'),node('p','','카프 카드는 데이터에 업무의 의미와 행동을 연결하고, 틸 카드는 기업과 자본의 경로를 다룹니다. 아래 링크는 주제 비교이며 Scale의 계약·투자·공동연구 관계를 뜻하지 않습니다.'));
+    bridge.append(node('span','scale-feedback-eyebrow','같은 기업·인프라 목록에서 비교해서 읽기'),node('h4','','데이터 수집·라벨링·검증과 관련 기업'),node('p','','카프 카드는 데이터에 업무의 의미와 행동을 연결하고, 틸 카드는 기업과 자본의 경로를 다룹니다. 아래 링크는 주제 비교이며 Scale의 계약·투자·공동연구 관계를 뜻하지 않습니다.'));
     const bridgeLinks=node('div','scale-feedback-bridge-links');bridgeLinks.append(personLink('알렉스 카프','alex-karp'),personLink('피터 틸','peter-thiel'),workLink('카프 카드 · Ontology·AIP 비교','alex-karp','karp-palantir-2003'),workLink('틸 카드 · 기업·자본 비교','peter-thiel','thiel-capital-infrastructure-2003'));bridge.append(bridgeLinks);
     root.append(node('span','scale-feedback-eyebrow','TASK → HUMAN JUDGMENT → TRAINING DATA / SEPARATE EVALUATION'),tabs,title,intro,drawing,hint,roles,controls,detail,exampleToggle,example,scope,sourceRows,bridge);
     for(const view of core.views){const b=button(view.label,()=>{viewId=view.id;selection=core.select(viewId,view.initial);render();},'scale-feedback-tab');b.dataset.scaleView=view.id;tabs.append(b);}

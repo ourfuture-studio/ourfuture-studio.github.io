@@ -5,7 +5,7 @@
   "models": [
     {
       "id": "distributional-hypothesis",
-      "label": "분포 가설 · 등장 환경과 의미",
+      "label": "분포 가설 · 함께 쓰인 말 비교",
       "year": 1954,
       "dateLabel": "1954 · Harris의 분포 구조 논의",
       "category": "foundations",
@@ -101,14 +101,14 @@
     },
     {
       "id": "vector-space-model",
-      "label": "벡터 공간 모델 · 문서의 기하학",
+      "label": "벡터 공간 모델 · 용어별 가중치로 검색",
       "year": 1975,
       "dateLabel": "1975 · Salton · Wong · Yang",
       "category": "foundations",
       "track": "foundations",
       "family": "기하학적 문서 검색",
       "glyph": "space",
-      "idea": "문서를 용어별 가중치의 벡터로 놓는다. 같은 용어 축 위에 놓인 문서와 질의의 내적이나 각도를 비교해 검색의 유사도를 계산한다.",
+      "idea": "문서를 용어별 가중치의 벡터로 놓는다. 문서와 검색 질문에 같은 용어 목록을 쓰고, 가중치의 내적이나 각도로 유사도를 계산한다.",
       "representation": "각 축이 색인 용어인 가중 벡터 D=(w₁,…,wₜ)",
       "architecture": "공통 용어 축 → 문서·질의 벡터 → 정규화·내적/각도 → 유사도",
       "stages": [
@@ -149,7 +149,7 @@
     },
     {
       "id": "latent-semantic-analysis",
-      "label": "LSA / LSI · 잠재 공간",
+      "label": "LSA / LSI · 용어·문서의 통계 패턴으로 검색",
       "year": 1990,
       "dateLabel": "1990 · Deerwester 외 JASIS 논문",
       "category": "foundations",
@@ -199,7 +199,7 @@
       "year": 1997,
       "dateLabel": "1997 · Neural Computation 논문",
       "category": "sequence",
-      "family": "순환 기억",
+      "family": "순환 신경망의 기억 유지",
       "glyph": "recurrent",
       "idea": "앞에서 본 정보를 뒤의 판단까지 남기려면, 나중의 오차가 이전 시점까지 전달되어야 한다. 기억 상태의 경로를 유지하고 입력·출력 게이트로 무엇을 쓰고 읽을지 학습하려 했다.",
       "architecture": "입력 후보 × 입력 게이트 → 고정 자기 연결을 가진 기억 셀(CEC) → 출력 게이트 × 기억의 변환. 같은 연결값을 시간에 걸쳐 사용한다.",
@@ -286,7 +286,7 @@
       "year": 2013,
       "dateLabel": "2013 · 초기 CBOW·Skip-gram 원고와 NIPS 후속",
       "category": "representation",
-      "family": "국소 문맥 예측",
+      "family": "중심·주변 단어 예측",
       "glyph": "embedding",
       "idea": "문맥에 놓인 단어를 맞히거나, 한 단어로 주변 단어를 맞히는 과제에서 단어 표현을 배우려 했다. 복잡한 문장 예측기를 모두 만들지 않고도 큰 말뭉치에서 함께 쓰이는 관계를 벡터에 담는 접근이다.",
       "architecture": "CBOW: 주변 단어 벡터의 평균 → 중심 단어 예측. Skip-gram: 중심 단어 벡터 → 주변 위치의 단어 예측. 두 예측 방향을 하나로 섞지 않는다.",
@@ -329,7 +329,7 @@
       "year": 2014,
       "dateLabel": "2014 · EMNLP 출판",
       "category": "representation",
-      "family": "전역 동시출현 통계",
+      "family": "함께 나온 단어 횟수 활용",
       "glyph": "global-cooccurrence",
       "idea": "문맥 창에서 집계한 단어–단어 동시출현 통계 전체를 표현 학습에 이용하려 했다. 어떤 문맥 단어와 얼마나 함께 나타나는지의 차이를 단어 벡터의 관계에 담도록 학습 목적을 구성했다.",
       "architecture": "말뭉치의 단어–단어 동시출현 행렬 X → log X의 값을 두 벡터의 내적과 편향으로 근사 → 동시출현 횟수별 가중 최소제곱 오차를 줄여 단어 벡터 학습.",
@@ -449,7 +449,7 @@
       "year": 2017,
       "dateLabel": "2017 · NIPS 출판",
       "category": "transformer",
-      "family": "어텐션으로 문맥 결합",
+      "family": "단어끼리 참고해 정보 모으기",
       "glyph": "transformer",
       "idea": "문장의 위치들이 순환 상태를 차례로 넘기지 않고 서로를 직접 참고해 표현을 만들게 하려 했다. 여러 어텐션 head가 다른 관계를 모으고, 위치별 변환을 반복해 번역의 입력과 출력을 연결한다.",
       "architecture": "토큰·위치 표현 → 인코더의 self-attention·FFN ×6 → 디코더의 masked self-attention·encoder–decoder attention·FFN ×6 → 다음 출력 확률. 각 하위층에 잔차 연결·LayerNorm.",
@@ -574,7 +574,7 @@
       "year": 2018,
       "dateLabel": "2018-10 초고 · NAACL 2019 출판",
       "category": "transformer",
-      "family": "앞뒤 문맥으로 가린 토큰 표현",
+      "family": "앞뒤 단어로 가린 토큰 맞히기",
       "glyph": "encoder",
       "idea": "한 단어의 쓰임을 표현할 때 왼쪽과 오른쪽 문맥을 여러 층에서 함께 참고하게 하려 했다. 일부 입력 토큰의 원래 값을 맞히는 사전학습으로 양방향 encoder를 배우고 과제별로 미세조정했다.",
       "architecture": "WordPiece·구간·위치 임베딩의 합 → 양방향 Transformer encoder → 원래 토큰 예측(MLM)·다음 구간 여부(NSP) 사전학습 → 과제별 출력층과 전체 모형 조정.",
@@ -654,7 +654,7 @@
       "year": 2020,
       "dateLabel": "2020-05 초고 · NeurIPS 2020",
       "category": "transformer",
-      "family": "문맥 예시와 가중치 고정",
+      "family": "가중치 변경 없이 입력 예시 참고",
       "glyph": "decoder",
       "idea": "새 과제의 예시를 가중치 학습에 쓰지 않고 입력 문맥에 넣으면 무엇을 할 수 있을까? 지시·완성 예시·새 입력을 함께 읽고 이어 쓰는 few-shot 능력을 모델 크기와 함께 살폈다.",
       "architecture": "과제 설명 + K개의 입출력 예시 + 새 입력 → GPT-2 기반 자기회귀 Transformer → 답 이어쓰기. 원문은 dense·국소 sparse attention을 층마다 교대하며 추론 중 가중치를 갱신하지 않는다.",
@@ -693,7 +693,7 @@
       "fromId": "distributional-hypothesis",
       "toId": "vector-space-model",
       "kind": "comparison",
-      "label": "언어의 환경 ↔ 문서의 좌표",
+      "label": "단어가 쓰인 문장과 문서의 용어 가중치 비교",
       "description": "등장 환경과 의미의 연관을 논의한 관점과, 문서를 용어 축에 놓는 검색 표현을 비교한다. 직접 계승 관계를 뜻하지 않는다.",
       "sources": [
         {
@@ -728,7 +728,7 @@
       "fromId": "vector-space-model",
       "toId": "latent-semantic-analysis",
       "kind": "comparison",
-      "label": "용어 축 ↔ 잠재 축",
+      "label": "용어별 가중치와 차원을 줄인 문서 비교",
       "description": "용어별 좌표와, 용어×문서 행렬을 낮은 차원으로 근사한 좌표를 비교한다.",
       "sources": [
         {
@@ -873,7 +873,7 @@
       "fromId": "seq2seq",
       "toId": "bahdanau-attention",
       "kind": "citation",
-      "label": "한 벡터 경로와 출력마다 다른 문맥",
+      "label": "문장을 하나의 벡터로 요약하기와 출력마다 입력 상태 참고하기",
       "description": "Bahdanau 외 §2.1은 Sutskever·Cho의 encoder–decoder를 명시한 뒤 위치별 annotation의 가중합을 제안한다. 실험 단위는 GRU형이고 Sutskever의 LSTM을 그대로 확장한 동일 실험은 아니다.",
       "sources": [
         {
@@ -903,7 +903,7 @@
       "fromId": "word2vec",
       "toId": "elmo",
       "kind": "comparison",
-      "label": "고정 단어형 벡터와 문맥별 토큰 벡터",
+      "label": "단어마다 같은 벡터와 문장에 따라 달라지는 벡터",
       "description": "ELMo §1–2는 기존 단어 임베딩과 문맥 의존 표현을 대비한다. 두 방법의 벡터를 같은 입력 문장에서 얻은 동일 종류의 값으로 섞지 않는다.",
       "sources": [
         {
@@ -1003,7 +1003,7 @@
       "fromId": "gpt2",
       "toId": "gpt3",
       "kind": "citation",
-      "label": "규모와 문맥 예시를 함께 살피다",
+      "label": "모델 크기와 입력에 넣은 예시의 효과 비교",
       "description": "GPT-3 §2.1은 GPT-2 기반 구조 및 dense·국소 sparse attention 교대를 명시한다. 핵심 평가 변화는 few-shot 예시를 입력에 두고 가중치를 고정하는 설정이다.",
       "sources": [
         {

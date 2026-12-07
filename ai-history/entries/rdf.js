@@ -19,12 +19,12 @@
   window.AtlasEntries.register({
     id:'rdf',
     record:{
-      title:'RDF · 지식을 관계로 적고, 함께 읽다',
+      title:'RDF · 지식을 주어·술어·목적어로 적고 공통 식별자로 연결하다',
       subtitle:'Resource Description Framework · 주어·술어·목적어로 이어지는 지식',
       dateLabel:'1999-02-22 · W3C Recommendation',
       people:['Ora Lassila','Ralph R. Swick'],
       authorNote:'Ora Lassila와 Ralph R. Swick은 1999년 권고안의 편집자다. W3C의 표준화 작업과 문서 편집 역할을 구분해 읽는다.',
-      summary:'문서·사람·기관에 관한 지식을 주어·술어·목적어의 관계로 적는다. 공통 식별자를 쓰면 서로 다른 목록의 관계를 한 그래프로 이어 읽을 수 있다.',
+      summary:'문서·사람·기관에 관한 지식을 주어·술어·목적어로 적는다. 서로 다른 목록이 같은 대상의 식별자를 사용하면 그 대상에 관한 관계를 한 그래프에 결합할 수 있다.',
       detail:'',question:'',related:['ontology-sharing','semantic-web','owl','sparql'],
       sources:[{title:'W3C · RDF Model and Syntax Specification ·1999',url:standard},{title:'W3C · RDF 1.1 Concepts and Abstract Syntax ·2014',url:concepts},{title:'W3C · RDF 1.1 Turtle ·2014',url:turtle}],
       caveat:'연표는 1999년 권고를 가리킨다. 아래의 IRI·언어 태그·집합·Turtle 표기는 2014년 RDF 1.1 문서도 참고했다. 관계와 목록은 직접 작성했으며 실제 인물·기관의 관측 자료가 아니다.'
@@ -38,13 +38,13 @@
           '각 프로그램의 목록 모양을 같게 만드는 대신, 교환할 지식의 공통 구조를 정한다. 같은 대상을 같은 식별자로 가리키고 관계의 어휘를 공유하면, 다른 곳에서 적은 진술도 이어 읽을 발판이 생긴다. 이름의 철자만 맞추는 일과는 다른 문제다.'
         ],
         visual:{
-          id:'rdf-knowledge-graph',navLabel:'문장에서 공유 그래프로',
-          title:'하나의 관계를 적고, 다른 지식에 연결하다',
+          id:'rdf-knowledge-graph',navLabel:'트리플·식별자·그래프 결합',
+          title:'문서의 작성자와 사람의 소속을 공통 식별자로 연결하다',
           caption:'문서·사람·연구실에 관한 자체 진술을 따라갑니다.1999년 표준의 관계 모형을 출발점으로 삼고, 식별자와 교환 표기는 후대 RDF 1.1·Turtle 문서와 연결합니다.',
           stages:[
-            {id:'express',label:'관계를 적다',text:'하나의 진술에서 주어·술어·목적어를 골라 보고, 화살표가 어느 대상에서 어디로 향하는지 읽는다.'},
-            {id:'identify',label:'대상을 구별하다',text:'화면에 같은 이름이 보이는 것과 같은 RDF 식별자를 쓰는 것을 구분한다. 이름 문자열과 그 이름을 가진 대상도 다르다.'},
-            {id:'share',label:'목록을 연결하다',text:'서로 다른 두 목록에서 같은 식별자가 만나는 자리를 찾는다. 관계를 합쳐 읽되 같은 진술을 두 번 세지 않는다.'}
+            {id:'express',label:'주어·술어·목적어로 적기',text:'하나의 진술에서 주어·술어·목적어를 골라 보고, 화살표가 어느 대상에서 어디로 향하는지 읽는다.'},
+            {id:'identify',label:'대상의 식별자 구분',text:'화면에 같은 이름이 보이는 것과 같은 RDF 식별자를 쓰는 것을 구분한다. 이름 문자열과 그 이름을 가진 대상도 다르다.'},
+            {id:'share',label:'공통 식별자로 그래프 결합',text:'서로 다른 두 목록에서 같은 식별자가 만나는 자리를 찾는다. 관계를 합쳐 읽되 같은 진술을 두 번 세지 않는다.'}
           ],
           terms:[
             {term:paper,label:'문서 p1',description:'이 보기에서 선택한 한 문서의 식별자'},
@@ -93,7 +93,7 @@
           source:at('basic','§§2.1–2.2 · 관계 모형과 교환 구문')
         },
         takeaway:{
-          title:'지식이 만나는 자리는, 같은 대상을 가리키는 관계다',
+          title:'같은 대상의 식별자를 사용해 여러 출처의 관계를 결합한다',
           text:'문서와 사람, 사람과 기관의 관계를 각각 적어도 같은 식별자를 공유하면 연결할 수 있다. RDF가 마련한 것은 그 관계를 함께 표현하고 교환할 구조다. 어떤 관계를 쓸지, 누구를 같은 대상으로 볼지, 적힌 주장이 현실에 맞는지는 별도로 확인해야 한다.'
         },
         technical:{

@@ -12,7 +12,7 @@
     const detail=node('section','lattice-detail');detail.setAttribute('aria-label','선택한 역할의 입력·처리·출력');detail.setAttribute('aria-live','polite');
     const exampleToggle=button('시설 점검 예시 함께 보기',()=>{showExample=!showExample;renderSelection();},'lattice-example-toggle');exampleToggle.dataset.latticeExample='toggle';
     const scope=node('p','lattice-scope'),links=node('div','lattice-source-list'),bridge=node('section','lattice-bridge');
-    bridge.append(node('span','lattice-eyebrow','같은 기업·인프라 목록에서 이어 읽기'),node('h4','','협력한 회사에서, 기존 인물 카드로'),node('p','','카프·틸의 창업·투자 기록과 러키의 현장 시스템 기록을 같은 인물 목록에서 이어 읽습니다. 회사 간 협력 발표를 창업자 개인의 공동연구로 바꾸지 않습니다.'));
+    bridge.append(node('span','lattice-eyebrow','같은 기업·인프라 목록에서 이어 읽기'),node('h4','','협력한 회사와 관련 인물의 상세 카드'),node('p','','카프·틸의 창업·투자 기록과 러키의 현장 시스템 기록을 같은 인물 목록에서 이어 읽습니다. 회사 간 협력 발표를 창업자 개인의 공동연구로 바꾸지 않습니다.'));
     const bridgeLinks=node('div','lattice-bridge-links');bridgeLinks.append(personLink('알렉스 카프','alex-karp'),personLink('피터 틸','peter-thiel'));
     const work=node('a','lattice-work-link','틸 카드의 기업·자본·AI 인프라 시각화 ↗');work.href='#person=peter-thiel&work=thiel-capital-infrastructure-2003&filter=industry';work.addEventListener('click',e=>{if(modified(e))return;e.preventDefault();window.dispatchEvent(new CustomEvent('atlas:open-work',{detail:{personId:'peter-thiel',workId:'thiel-capital-infrastructure-2003',filter:'industry'}}));});bridgeLinks.append(work);bridge.append(bridgeLinks);
     root.append(node('span','lattice-eyebrow','OBSERVATIONS → SHARED CONTEXT → CONNECTED SYSTEMS'),tabs,title,intro,drawing,drawingHint,roles,controls,detail,exampleToggle,scope,links,bridge);

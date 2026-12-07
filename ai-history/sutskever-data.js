@@ -7,8 +7,8 @@
   "id": "sutskever-ssi-2024",
   "year": 2024,
   "dateLabel": "2024년 SSI 출발을 기준으로 · 2012–2026 공개 연구·조직·계산 기반",
-  "title": "SSI: 배운 표현을 키우는 연구에서 능력·안전·계산 기반으로",
-  "summary": "기존 AlexNet·Seq2Seq·GPT 연구 기록을 보존하며 SSI의 2024년 출발과 2026년 NVIDIA 협력 발표를 잇는다. 공개 논문의 방법, 능력·안전에 관한 연구 목표, 회사 역할·계산 자원의 발표와 미공개 부분을 나누어 읽는다.",
+  "title": "SSI: 능력·안전 연구 목표와 NVIDIA 협력 발표",
+  "summary": "AlexNet·Seq2Seq·GPT의 표현 학습을 SSI의 능력·안전 연구 목표와 비교한다. 2024년 조직 출발과 2026년 NVIDIA 계산 기반 협력 발표를 연결하고, 공개되지 않은 모델·학습법은 미공개 범위로 남긴다.",
   "type": "기업·연구 조직·모델·제공 경로·공식 자료",
   "track": "industry",
   "people": [
@@ -55,12 +55,12 @@
       "referencesLabel": "연구·회사·제품 원문의 확인 위치",
       "visual": {
         "id": "ssi-research-platform",
-        "navLabel": "연구·조직·현장",
-        "title": "SSI: 배운 표현을 키우는 연구에서 능력·안전·계산 기반으로",
+        "navLabel": "표현 학습·안전 목표·계산 기반",
+        "title": "SSI: 능력·안전 연구 목표와 NVIDIA 협력 발표",
         "caption": "원논문과 공식 자료를 참고해 직접 그린 역할·관계 그림입니다. 각 항목을 눌러 핵심 아이디어와 근거를 읽고, 직접 구성한 작은 사례에서 가정을 바꾸어 보세요."
       },
       "takeaway": {
-        "title": "표현을 학습해 문제를 풀게 한다",
+        "title": "공개 논문의 학습 방법과 SSI의 연구 목표·미공개 범위를 구분한다",
         "text": "이미지의 특징, 문장의 상태, 과제의 문맥은 서로 다른 표현이다. 사람의 규칙 목록을 그대로 옮기는 대신 자료와 학습 목표로 필요한 계산을 형성하려 했다. 높은 언어 과제 점수와 사람 의도에 맞는 행동을 같은 지표로 합치지 않는다. 평가 조건과 근거를 구체적으로 읽어야 한다."
       },
       "technical": {
@@ -83,7 +83,7 @@
     },
     "keyIdeas": [
       {
-        "title": "표현을 학습해 문제를 풀게 한다",
+        "title": "공개 논문의 학습 방법과 SSI의 연구 목표·미공개 범위를 구분한다",
         "text": "이미지의 특징, 문장의 상태, 과제의 문맥은 서로 다른 표현이다. 사람의 규칙 목록을 그대로 옮기는 대신 자료와 학습 목표로 필요한 계산을 형성하려 했다."
       },
       {
@@ -144,8 +144,8 @@
     "videos": []
   }
 };
- person.tagline="표현 학습·언어 모형의 공동 연구에서 SSI의 목표와 계산 기반으로";
- person.intro="기존 AlexNet·Seq2Seq·GPT 연구 기록을 보존하며 SSI의 2024년 출발과 2026년 NVIDIA 협력 발표를 잇는다. 공개 논문의 방법, 능력·안전에 관한 연구 목표, 회사 역할·계산 자원의 발표와 미공개 부분을 나누어 읽는다.";
+ person.tagline="AlexNet·Seq2Seq·GPT 공동연구와 SSI의 연구 목표";
+ person.intro="AlexNet·Seq2Seq·GPT의 표현 학습을 SSI의 능력·안전 연구 목표와 비교한다. 2024년 조직 출발과 2026년 NVIDIA 계산 기반 협력 발표를 연결하고, 공개되지 않은 모델·학습법은 미공개 범위로 남긴다.";
  if(!person.tags.includes('industry'))person.tags.push('industry');
  person.works.push(work);person.works.sort((a,b)=>a.year-b.year);
  window.ATLAS_SUTSKEVER_REVISION={personId:person.id,workId:work.id,visualId:"ssi-research-platform",sourceVersion:'0.49'};

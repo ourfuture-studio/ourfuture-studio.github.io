@@ -15,7 +15,7 @@
     const detail=node('section','cuda-ai-detail');detail.setAttribute('aria-label','선택한 항목의 입력·역할·출력');detail.setAttribute('aria-live','polite');
     const toggle=button('작은 행렬 계산 예시 접기',()=>{showExample=!showExample;renderSelection();},'cuda-ai-example-toggle');toggle.dataset.cudaExample='toggle';
     const example=node('section','cuda-ai-example'),scope=node('p','cuda-ai-scope'),sourceRows=node('div','cuda-ai-source-list'),bridge=node('section','cuda-ai-bridge');
-    bridge.append(node('span','cuda-ai-eyebrow','인물과 기업·연구 카드에서 이어 읽기'),node('h4','','계산 기반에서, 연구와 실제 업무의 구조로'),node('p','','황·카프의 인물과 기업 기록은 기존 기업·인프라 목록으로 이어집니다. AlexNet과 힌턴은 연구의 아이디어를 읽는 경로이며, 연구 흐름·전체 인물로 이동합니다. 회사의 플랫폼과 연구자의 모델 기여를 나누어 읽습니다.'));
+    bridge.append(node('span','cuda-ai-eyebrow','인물과 기업·연구 카드에서 이어 읽기'),node('h4','','NVIDIA의 계산 기술과 이를 사용하는 연구·기업'),node('p','','황·카프의 인물과 기업 기록은 기존 기업·인프라 목록으로 이어집니다. AlexNet과 힌턴은 연구의 아이디어를 읽는 경로이며, 연구 흐름·전체 인물로 이동합니다. 회사의 플랫폼과 연구자의 모델 기여를 나누어 읽습니다.'));
     const links=node('div','cuda-ai-bridge-links');links.append(personLink('젠슨 황','jensen-huang','industry'),personLink('알렉스 카프','alex-karp','industry'),workLink('카프 카드 · Ontology·AIP','alex-karp','karp-palantir-2003'),eventLink(),personLink('힌턴 · 연구','geoffrey-hinton','all'));bridge.append(links);
     root.append(node('span','cuda-ai-eyebrow','PARALLEL WORK → MATRIX OPERATIONS → TRAINING / INFRASTRUCTURE'),tabs,title,intro,drawing,hint,roles,controls,detail,toggle,example,scope,sourceRows,bridge);
     for(const v of core.views){const b=button(v.label,()=>{viewId=v.id;selected=core.select(viewId,v.initial);render();},'cuda-ai-tab');b.dataset.cudaView=v.id;tabs.append(b);}

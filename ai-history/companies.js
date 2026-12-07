@@ -86,7 +86,7 @@
     return hero;
   }
   function renderPeople(c){
-    const section=node('section','co-people');section.append(node('h3','','함께 읽는 사람들'));const list=node('div','co-role-list');
+    const section=node('section','co-people');section.append(node('h3','','관련 인물과 공식 자료에 적힌 역할'));const list=node('div','co-role-list');
     for(const p of c.people){const item=node('div','co-role');const b=p.id&&personButton(p.id,p.name+' ↗');item.append(b||node('strong','',p.name),node('span','co-role-title',p.role));if(p.note)item.append(node('p','',p.note));if(p.url)item.append(link('역할 출처',p.url));list.append(item);}section.append(list);return section;
   }
   function renderFlow(e){
@@ -117,7 +117,7 @@
     const sources=node('section','co-sources');sources.append(node('h5','','원자료'));for(const source of e.sources){const row=node('div','co-source');row.append(link(source.title,source.url));if(source.note)row.append(node('p','',source.note));sources.append(row);}detail.append(sources);body.append(detail);article.append(body);return article;
   }
   function connections(c){
-    const box=node('section','co-connections');box.append(node('h3','','인물·연구·회사가 만나는 곳'),node('p','co-connection-help','각 노드를 누르면 해당 인물 카드, 연구 시각화 또는 회사 연표로 이동합니다. 역할과 연결 근거는 아래에서 함께 확인할 수 있습니다.'));
+    const box=node('section','co-connections');box.append(node('h3','','관련 인물·연구·회사로 이동'),node('p','co-connection-help','각 노드를 누르면 해당 인물 카드, 연구 시각화 또는 회사 연표로 이동합니다. 역할과 연결 근거는 아래에서 함께 확인할 수 있습니다.'));
     const stage=node('div','co-map'),left=node('div','co-map-column'),center=node('div','co-map-center'),right=node('div','co-map-column');left.append(node('span','mono','PEOPLE'));right.append(node('span','mono','RESEARCH & ORGANIZATIONS'));
     const activeEvents=core.filterEvents(c,state),activePeople=new Set(activeEvents.flatMap(e=>e.peopleIds||[])),activeNames=activeEvents.flatMap(e=>e.peopleNames||[]).join(' ');
     const hasFilters=state.q||state.type!=='all'||state.from||state.to;
@@ -136,7 +136,7 @@
     panel.append(renderHero(c));const intro=node('div','co-overview');for(const text of c.overview)intro.append(node('p','',text));panel.append(intro);
     const nav=node('nav','co-view-tabs');nav.setAttribute('aria-label','회사 기록 보기 방식');for(const [id,text] of [['timeline','연도별 기록'],['connections','연결 보기']]){const b=button(text,()=>{state.view=id;renderPanel();route();$('company-panel').querySelector('.co-view-tabs button.active')?.focus({preventScroll:true});},'');b.setAttribute('aria-pressed',String(state.view===id));b.classList.toggle('active',state.view===id);nav.append(b);}panel.append(nav);
     if(state.view==='connections'){panel.append(connections(c));return;}
-    const events=core.filterEvents(c,state),heading=node('div','co-timeline-heading');heading.append(node('h3','','연구가 제품과 기반으로 이어진 기록'),node('span','mono',events.length+' / '+c.events.length+' RECORDS'));panel.append(heading);
+    const events=core.filterEvents(c,state),heading=node('div','co-timeline-heading');heading.append(node('h3','','연도별 연구·제품·인프라 기록'),node('span','mono',events.length+' / '+c.events.length+' RECORDS'));panel.append(heading);
     if(!events.length){const empty=node('div','co-empty');empty.append(node('h4','','조건에 맞는 기록이 없습니다'),node('p','','검색어·기록 종류·기간을 바꾸어 보세요.'),button('모든 기록 보기',resetFilters,'co-reset'));panel.append(empty);}
     else{const timeline=node('div','co-timeline');for(const e of events)timeline.append(renderRecord(c,e));panel.append(timeline);}
     panel.append(renderPeople(c),node('p','co-scope-note','표시 연도는 해당 연구·공개·조직 사건의 시점입니다. 회사의 전체 연혁을 망라하지 않으며, 성능·적용 범위는 각 출처와 확인 조건 안에서 읽습니다.'));
@@ -153,7 +153,7 @@
   function changeFilter(key,value){state[key]=value;state.record='';const matches=state.companies.filter(c=>core.filterEvents(c,state).length);if(matches.length&&!matches.some(c=>c.id===state.selected))state.selected=matches[0].id;render();route();}
   function build(){
     const shell=$('companies-shell');shell.replaceChildren();
-    const head=node('div','co-section-heading');const copy=node('div');copy.append(node('span','mono','COMPANIES / IDEAS INTO THE WORLD'),node('h2','','연구는 어디에서 자랐을까'),node('p','','회사와 연구조직의 시간을 따라, 사람·아이디어·제품·계산 기반을 연결합니다.'));head.append(copy);shell.append(head);
+    const head=node('div','co-section-heading');const copy=node('div');copy.append(node('span','mono','COMPANIES / IDEAS INTO THE WORLD'),node('h2','','회사·연구조직의 연도별 연구와 제품'),node('p','','회사별 연구·제품·계산 인프라 기록을 연도순으로 보고, 참여 인물과 관련 연구를 확인하세요.'));head.append(copy);shell.append(head);
     const controls=node('div','co-controls');const search=node('label','co-search');search.append(node('span','','회사·인물·기술·연도'));const input=node('input');input.id='company-query';input.type='search';input.placeholder='예: Meta, 추천, CUDA, 2023';input.addEventListener('input',e=>changeFilter('q',e.target.value));search.append(input);controls.append(search);
     const kinds=node('label','co-field');kinds.append(node('span','','기록 종류'));const select=node('select');select.id='company-kind';for(const [value,text] of [['all','전체 기록'],...Object.entries(core.types)]){const o=node('option','',text);o.value=value;select.append(o);}select.addEventListener('change',e=>changeFilter('type',e.target.value));kinds.append(select);controls.append(kinds);
     const years=node('fieldset','co-years');years.append(node('legend','','기간'));for(const [key,txt] of [['from','시작 연도'],['to','끝 연도']]){const l=node('label');l.append(node('span','sr-only',txt));const inp=node('input');inp.type='number';inp.id='company-'+key;inp.min='1900';inp.max='2100';inp.placeholder=key==='from'?'시작':'끝';inp.setAttribute('aria-describedby','company-range-error');inp.addEventListener('input',e=>{const value=e.target.value,complete=/^\d{4}$/.test(value)&&Number(value)>=1900&&Number(value)<=2100,invalid=(!complete&&!!value)||e.target.validity.badInput;e.target.setCustomValidity(invalid?'1900~2100 범위의 네 자리 연도를 입력하세요.':'');e.target.setAttribute('aria-invalid',String(invalid));changeFilter(key,complete?value:'');});l.append(inp);years.append(l);if(key==='from')years.append(node('span','','—'));}controls.append(years);

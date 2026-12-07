@@ -54,11 +54,11 @@
       const presetText=el('p','sf-prose');
       for(const id of ['respond','balance','compete'])panels[id]=el('section','sf-panel');
       const raw=el('div'),inputs=el('div'),balanced=el('div'),balanceNote=el('p','sf-prose'),competition=el('div'),geometry=el('div'),cost=el('p','sf-cost'),selected=el('p','sf-prose'),learning=el('div','sf-learning'),status=el('p','sf-status');
-      panels.respond.append(el('h4','','먼저, 무엇에 반응하는가?'),el('p','sf-prose','입력마다 정답 이름을 달지 않고, 두 특징이 여섯 입력에 얼마나 반응하는지 살핍니다. 행은 한 특징의 여러 경험, 열은 한 입력을 함께 표현하는 특징들입니다.'),inputs,raw);
-      panels.balance.append(el('h4','','늘 크게 반응하는 특징이 독점하지 않도록'),el('p','sf-prose','먼저 한 특징의 반응을 모든 입력에 걸쳐 묶어 길이를 구합니다. 그 길이로 같은 행 전체를 나누면, 특징마다 반응 크기의 출발선을 맞출 수 있습니다.'),balanced,balanceNote);
+      panels.respond.append(el('h4','','각 특징이 어떤 입력에 반응하는지 확인한다'),el('p','sf-prose','입력마다 정답 이름을 달지 않고, 두 특징이 여섯 입력에 얼마나 반응하는지 살핍니다. 행은 한 특징의 여러 경험, 열은 한 입력을 함께 표현하는 특징들입니다.'),inputs,raw);
+      panels.balance.append(el('h4','','일부 특징만 계속 크게 반응하지 않도록 값을 정규화한다'),el('p','sf-prose','먼저 한 특징의 반응을 모든 입력에 걸쳐 묶어 길이를 구합니다. 그 길이로 같은 행 전체를 나누면, 특징마다 반응 크기의 출발선을 맞출 수 있습니다.'),balanced,balanceNote);
       const actions=el('div','sf-actions'),train=button('이 목적을 줄이는 방향으로 한 번 갱신',actions,()=>{updated=true;render();}),reset=button('시작 값으로 돌아가기',actions,()=>{updated=false;render();});train.dataset.action='step';reset.dataset.action='reset';
-      learning.append(el('h5','','반응을 깎는 것이 아니라, 반응을 만드는 W를 바꾼다'),el('p','sf-note','두 정규화를 모두 거쳐 계산한 기울기로 W를 한 번 바꿉니다. 정해 둔 시작 보폭에서 최대 열여섯 번 줄이며, 목적값이 감소한 경우만 반영합니다. 원문의 L-BFGS 학습을 재현한 것은 아닙니다.'),actions,status);
-      panels.compete.append(el('h4','','같은 길이에서, 적은 특징에 반응을 모은다'),el('p','sf-prose','각 입력의 특징 벡터를 길이 1로 맞춘 뒤 성분의 절댓값을 더합니다. 둘이 비슷하게 반응하면 합이 크고, 한쪽에 집중되면 작습니다. 모두를 0으로 만드는 지름길은 열 정규화가 막습니다.'),competition,cost,geometry,selected,learning);
+      learning.append(el('h5','','반응 값을 직접 줄이는 대신 가중치 W를 학습한다'),el('p','sf-note','두 정규화를 모두 거쳐 계산한 기울기로 W를 한 번 바꿉니다. 정해 둔 시작 보폭에서 최대 열여섯 번 줄이며, 목적값이 감소한 경우만 반영합니다. 원문의 L-BFGS 학습을 재현한 것은 아닙니다.'),actions,status);
+      panels.compete.append(el('h4','','정규화한 반응이 적은 수의 특징에 집중되도록 학습한다'),el('p','sf-prose','각 입력의 특징 벡터를 길이 1로 맞춘 뒤 성분의 절댓값을 더합니다. 둘이 비슷하게 반응하면 합이 크고, 한쪽에 집중되면 작습니다. 모두를 0으로 만드는 지름길은 열 정규화가 막습니다.'),competition,cost,geometry,selected,learning);
       function table(matrix,extras,title){
         const block=el('div','sf-table-block'),t=el('table'),head=el('tr');for(const h of ['특징 / 입력',...e.samples,...extras.map(v=>v.label)])head.append(el('th','',h));const thead=el('thead');thead.append(head);t.append(thead);const body=el('tbody');
         matrix.forEach((row,j)=>{const tr=el('tr');tr.append(el('th','',e.features[j]));row.forEach((v,i)=>{const td=el('td','',fmt(v));td.dataset.value=String(v);td.classList.toggle('selected',i===sample);const max=Math.max(...matrix.flat(),1e-8);td.style.setProperty('--activity',String(v/max));tr.append(td);});for(const extra of extras)tr.append(el('td','',fmt(extra.values[j])));body.append(tr);});t.append(body);block.append(el('h5','',title),pane(t,title+'， 표를 좌우로 이동','sf-table-viewport'));return block;

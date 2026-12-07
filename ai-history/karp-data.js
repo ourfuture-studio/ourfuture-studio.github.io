@@ -28,7 +28,7 @@
       '예시에서는 AI가 부족분 10개와 발주 요청을 제안하고 담당자가 근거와 수량을 검토한다. 허용된 Action으로 요청을 등록하면 새로운 요청 객체와 상태가 업무 화면에 반영된다. 물건이 입고된 것은 아니므로 재고는 20개로 남는다. 무엇을 제안했는지와 실제로 어떤 업무 상태를 바꾸었는지를 같은 대상과 관계 위에서 확인하는 것이다.',
       '알렉스 카프는 이런 플랫폼을 개발한 Palantir의 공동창업자로 연결된다. 피터 틸의 공동창업 관계를 따라가면 회사를 만든 조직의 경로를, Anduril 협력을 따라가면 현장에서 만들어지는 데이터와 AI 개발 기반이 만나는 경로를 살펴볼 수 있다. 먼저 아래 그림에서 같은 주문과 재고가 어떻게 업무의 맥락이 되고, AI의 제안과 행동의 접점이 되는지 따라가 보자.'
     ],
-    visual:{id:'palantir-ontology-aip',navLabel:'데이터·AI·업무',title:'데이터에 업무의 의미를 붙이고, AI의 제안을 행동으로 잇기',caption:'데이터에서 업무 세계로, AI에서 업무 행동으로, 기업과 협력의 세 보기를 따라가 보세요. 같은 재고·주문 예시에서 객체·관계와 발주 요청의 변화를 비교할 수 있습니다. 재고 수량과 업무 흐름은 이 설명을 위해 직접 구성했으며 실제 Palantir 고객 사례나 제품 실행 결과가 아닙니다.'},
+    visual:{id:'palantir-ontology-aip',navLabel:'데이터·AI·업무',title:'Ontology·AIP: 객체·관계·도구 요청과 승인된 업무 변경을 연결하다',caption:'데이터에서 업무 세계로, AI에서 업무 행동으로, 기업과 협력의 세 보기를 따라가 보세요. 같은 재고·주문 예시에서 객체·관계와 발주 요청의 변화를 비교할 수 있습니다. 재고 수량과 업무 흐름은 이 설명을 위해 직접 구성했으며 실제 Palantir 고객 사례나 제품 실행 결과가 아닙니다.'},
     takeaway:{title:'AI가 참조할 업무 세계와, 변경을 허용하는 접점을 함께 만든다',text:'Ontology는 데이터에 업무 대상·관계·행동을 연결하고, AIP는 그 위에서 AI를 활용한 흐름을 구성한다. 질문에 답하는 일과 업무 상태를 바꾸는 일을 구분해 연결하면, 어느 데이터와 규칙으로 판단했고 누가 어떤 변경을 허용했는지 살펴볼 수 있다.'},
     technical:{title:'업무의 표현, AI의 제안, 허용된 변경을 나누어 읽기',paragraphs:[
       'Object type은 현실의 대상이나 사건을 나타내는 형식이고, Object는 그 형식의 개별 대상이다. 예시의 상품 A는 객체이며, 상품의 이름과 재고의 가용 수량은 각 대상의 속성으로 읽는다. 서로 다른 원천의 식별자를 같은 대상으로 연결하려면 매핑과 데이터 품질 관리가 필요하다. 객체를 만들었다는 사실만으로 원천의 오류·누락·오래된 값이 사라지지는 않는다.',
@@ -61,8 +61,8 @@
     {title:'Palantir · 2026년 1분기 Form 10-Q',url:filing,location:'Note 1 Organization의 2003-05-06 법인 설립, Overview의 2023년 AIP 전개 시작과 현행 플랫폼·Ontology 설명.'},
     {title:'Anduril·Palantir · 2024년 협력 발표',url:partnership,location:'2024-12-06. Lattice·Menace의 현장 데이터와 AIP의 데이터 정리·AI 개발·배포 역량을 연결하려는 회사 간 발표. 인물 공동연구나 제품의 독립 검증 결과와 구분한다.'}
   ]};
-  person.tagline='데이터·AI를 조직의 판단과 행동에 연결하는 기업';
+  person.tagline='Palantir 공동창업과 Ontology·AIP의 업무 적용';
   person.intro='Palantir 공동창업에서 출발해, Ontology가 데이터에 업무의 대상·관계·행동을 붙이고 AIP가 AI를 그 업무 세계와 연결하는 발상을 살펴본다. 기존 2023년 AIPCon 기록과 시점을 나누며 피터 틸의 공동창업, Anduril과의 회사 간 협력으로 탐색을 이어간다.';
-  Object.assign(work,{title:'Palantir Ontology와 AIP: 데이터에서 실제 업무로',dateLabel:'2003년 Palantir 설립에서 출발 · 2023년 AIP 전개 · 후속 공식 기술 문서',type:'기업·플랫폼·공식 기술자료',summary:'데이터를 업무의 객체·속성·관계와 행동으로 표현하고, AIP가 필요한 문맥·도구와 AI를 연결해 제안·검토·허용된 변경으로 이어가려는 구조를 공식 자료로 살펴본다. 틸과의 공동창업, Anduril 협력도 기존 기업·인프라 탭에서 이어진다.',caveat:'2003년은 설립 기록의 기준 연도다. 후속 Ontology·AIP 자료의 시점을 나누고, 회사의 구조 설명·직접 구성한 재고 예시·실제 제품 성과를 구분한다.',content,sources:[...priorSources,{title:'Palantir · Ontology 공식 문서',url:ontology},{title:'Palantir · AIP Logic 공식 문서',url:logic},{title:'Anduril·Palantir · 2024년 협력 발표',url:partnership}]});
+  Object.assign(work,{title:'Palantir Ontology·AIP: 업무 데이터와 권한 있는 실행을 연결하다',dateLabel:'2003년 Palantir 설립에서 출발 · 2023년 AIP 전개 · 후속 공식 기술 문서',type:'기업·플랫폼·공식 기술자료',summary:'데이터를 업무의 객체·속성·관계와 행동으로 표현하고, AIP가 필요한 문맥·도구와 AI를 연결해 제안·검토·허용된 변경으로 이어가려는 구조를 공식 자료로 살펴본다. 틸과의 공동창업, Anduril 협력도 기존 기업·인프라 탭에서 이어진다.',caveat:'2003년은 설립 기록의 기준 연도다. 후속 Ontology·AIP 자료의 시점을 나누고, 회사의 구조 설명·직접 구성한 재고 예시·실제 제품 성과를 구분한다.',content,sources:[...priorSources,{title:'Palantir · Ontology 공식 문서',url:ontology},{title:'Palantir · AIP Logic 공식 문서',url:logic},{title:'Anduril·Palantir · 2024년 협력 발표',url:partnership}]});
   window.ATLAS_KARP_REVISION={personId:person.id,workId:work.id,visualId:'palantir-ontology-aip',sourceVersion:'0.43'};
 })();

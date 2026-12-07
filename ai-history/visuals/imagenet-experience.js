@@ -109,14 +109,14 @@
       const definition=node('p','imagenet-definition');definition.setAttribute('role','status');definition.setAttribute('aria-live','polite');definition.setAttribute('aria-atomic','true');conceptBar.append(concepts,definition);
 
       const meaning=node('section','imagenet-meaning');meaning.setAttribute('aria-label','단어와 의미별 개념 경로');
-      meaning.append(node('h4','','단어의 뜻을 나누어, 개념의 자리에 놓는다'),node('p','imagenet-intro','이미지를 모으기 전에 어떤 뜻의 사례를 찾는지 정한다. 같은 문자열도 서로 다른 개념에 연결될 수 있다.'));
+      meaning.append(node('h4','','단어의 여러 뜻을 구분하고 사진을 해당 개념에 배정한다'),node('p','imagenet-intro','이미지를 모으기 전에 어떤 뜻의 사례를 찾는지 정한다. 같은 문자열도 서로 다른 개념에 연결될 수 있다.'));
       const zoomBar=node('div','imagenet-zoom-controls'),zoom=node('button','imagenet-zoom','계층 그림 확대');zoom.type='button';zoom.setAttribute('aria-pressed','false');zoomBar.append(zoom,node('span','','확대하면 좌우로 움직여 볼 수 있습니다.'));
       const tree=node('div','imagenet-tree'),pathText=node('p','imagenet-path-text');
-      meaning.append(zoomBar,tree,pathText,node('h5','','이 의미로 묶은 서로 다른 모습'));
+      meaning.append(zoomBar,tree,pathText,node('h5','','같은 의미로 분류한 서로 다른 사진'));
       const meaningPhotos=node('div','imagenet-meaning-photos');meaning.append(meaningPhotos,node('p','imagenet-scope','개념과 사례를 살펴보도록 별도로 고른 사진입니다. ImageNet에 수록된 원본 표본이라는 뜻은 아닙니다.'));
 
       const collect=node('section','imagenet-collect');collect.setAttribute('aria-label','내 예시 사진 검토');
-      collect.append(node('h4','','찾아온 사진을, 이 뜻의 사례로 남겨도 될까?'),node('p','imagenet-intro','아래 후보를 하나씩 살펴보고 현재 고른 의미에 포함할지 표시해 보세요. 다른 의미의 사진이나 비슷해 보이는 다른 대상도 섞여 있습니다.'));
+      collect.append(node('h4','','이 사진이 선택한 단어 뜻에 맞는지 판단한다'),node('p','imagenet-intro','아래 후보를 하나씩 살펴보고 현재 고른 의미에 포함할지 표시해 보세요. 다른 의미의 사진이나 비슷해 보이는 다른 대상도 섞여 있습니다.'));
       const thumbnails=node('div','imagenet-candidates');thumbnails.setAttribute('role','group');thumbnails.setAttribute('aria-label','살펴볼 사진 후보');
       for(const item of config.candidates){
         const card=node('div','imagenet-candidate'),image=node('img');image.src=asset(item.file);image.alt=item.description;image.decoding='async';

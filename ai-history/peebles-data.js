@@ -7,7 +7,7 @@ const work={
   "id": "peebles-sora-development-2024",
   "year": 2024,
   "dateLabel": "2024년 Sora 연구·제품 공개에서 출발 · 2023–2026 연구·개발·종료 맥락",
-  "title": "DiT에서 Sora로: 영상의 표현을 창작 도구와 개발로 잇다",
+  "title": "DiT·Sora: 이미지 확산 Transformer에서 영상 생성·창작 도구 개발로",
   "summary": "DiT의 잠재 패치 표현과 Sora의 시공간 토큰을 출발점으로, 입력·생성·편집·검토·출처·제공 상태의 역할을 연결한다. 공동저자와 제품 팀의 기여, 2024·2025 공개와 2026 종료를 공식 기록으로 나눈다.",
   "type": "기업·연구 개발·모델·서비스·공식 자료",
   "track": "industry",
@@ -46,11 +46,11 @@ const work={
       "visual": {
         "id": "sora-research-product",
         "navLabel": "표현·개발·팀 연결",
-        "title": "배울 수 있는 영상의 표현에서, 의도를 다루는 창작 도구로",
+        "title": "DiT·Sora: 영상 표현·생성·편집·제공 상태를 비교하다",
         "caption": "DiT 원논문의 Fig.3와 Sora의 공식 기술보고·제품·시스템 카드를 참고해 직접 구성했습니다. 선택한 역할의 입출력·출처를 읽고, 패치 수와 시간 앵커를 직접 정한 사례로 비교하세요. 실제 영상을 생성하거나 모델 성능을 측정하지 않습니다."
       },
       "takeaway": {
-        "title": "지각할 경험을 표현하고, 결과를 다룰 개발의 접점을 만든다",
+        "title": "영상 생성 모델과 입력·편집·검토 도구의 역할을 구분한다",
         "text": "DiT와 Sora는 시각 자료를 계산 가능한 표현과 조건부 생성으로 연결했다. 제품은 입력·편집·평가·출처·제공 상태를 더했다. 논문에서 확인한 방법과 회사가 설명한 제품, 직접 구성한 사례를 나누면 연구가 어디까지 공개되었고 무엇이 남는지 읽을 수 있다."
       },
       "evidenceLabel": "연구와 제품의 기록 더 읽기",
@@ -141,7 +141,7 @@ const work={
     ]
   }
 };
-person.tagline="DiT·Sora의 시각 표현에서, 창작 도구와 개발의 경로로";
+person.tagline="DiT의 이미지 생성·Sora의 영상 생성 연구와 창작 도구 개발";
 person.intro="이미지의 잠재 표현을 Transformer로 다룬 DiT와 영상의 시공간 패치를 설명한 2024 Sora 보고서의 공동연구자다. 논문·코드·기술보고에 드러난 표현의 발상과 창작 도구로 옮겨간 개발 기록을 함께 읽는다.";
 if(!person.tags.includes('industry'))person.tags.push('industry');person.works.push(work);person.works.sort((a,b)=>a.year-b.year);
 window.ATLAS_PEEBLES_INDUSTRY_REVISION={personId:person.id,workId:work.id,visualId:"sora-research-product",sourceVersion:'0.49'};

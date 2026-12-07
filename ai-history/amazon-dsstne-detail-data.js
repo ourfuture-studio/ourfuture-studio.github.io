@@ -8,7 +8,7 @@
   'Kiuk Chung의 2016년 AWS 글은 이 모형을 실제 작업으로 만드는 다른 문제를 다룬다. 원자료를 분석하고 나누는 Spark는 CPU에서, 신경망 학습·예측은 GPU에서 실행된다. 한 행렬 연산씩 Spark에 맡기는 대신, 학습이나 예측 전체를 별도 GPU 컨테이너 작업으로 보내려 했다.',
   'CPU의 Spark/EMR은 자료를 S3에 놓고, ECS는 ECR의 이미지를 사용해 GPU 작업을 실행한다. 작업은 자료를 내려받아 명령을 수행하고 결과를 S3로 돌려보낸다. 자료의 이동과 실행 명령, 모델의 연결값은 서로 다른 흐름이다.',
   '학습과 추천 생성에서도 분산의 축이 달랐다. 큰 모델을 한 GPU에 담기 어려울 때는 연결값을 나누고 같은 학습 자료를 함께 읽는 모델 병렬을 사용한다. 학습한 뒤에는 같은 모델로 여러 이용자를 독립 처리할 수 있으므로 자료를 나눠 예측한다. GPU 개수가 늘었다고 같은 일을 같은 방식으로 나누는 것은 아니다.'
- ],visual:{id:'amazon-dsstne-recommendation',navLabel:'희소 표현·CPU와 GPU 역할',title:'함께 배우는 표현과, 나눠 실행하는 작업을 구분한다',caption:'AWS 공식 전체 구성도를 먼저 보고, 아래의 자체 신경망 계산·모델/자료 분할·실행 경로를 연결합니다. 작은 6→3→6 망은 직접 정한 연결값으로 계산하며 실제 DSSTNE·AWS·MovieLens 학습을 실행하지 않습니다.'},
+ ],visual:{id:'amazon-dsstne-recommendation',navLabel:'희소 표현·CPU와 GPU 역할',title:'DSSTNE·Spark: 희소 이력을 학습할 GPU 작업으로 넘기다',caption:'AWS 공식 전체 구성도를 먼저 보고, 아래의 자체 신경망 계산·모델/자료 분할·실행 경로를 연결합니다. 작은 6→3→6 망은 직접 정한 연결값으로 계산하며 실제 DSSTNE·AWS·MovieLens 학습을 실행하지 않습니다.'},
  takeaway:{title:'표현을 배우는 방법과 계산을 조직하는 방법이 함께 필요하다',text:'희소 이력에서 공유 신경망을 학습하는 발상과, CPU 자료 준비·GPU 실행·모델/자료 병렬의 역할을 나누어 보면 추천이 실제 시스템으로 이어지는 경로가 드러난다.'},
  technical:{title:'공식 모형·실행 구조·작은 계산의 범위를 더 읽기',paragraphs:[
   '2016-07-09 공식 글은 Kiuk Chung을 Amazon Personalization의 Software Development Engineer로 소개한다. 저술과 당시 직무를 확인한 것이며 DSSTNE 전체를 혼자 개발했다거나 DeepAR 공동저자라는 뜻은 아니다. 기존 인물의 동일한 2016년 기록을 보강했다.',

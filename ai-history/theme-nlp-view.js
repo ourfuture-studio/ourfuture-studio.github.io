@@ -1,9 +1,9 @@
 /* Language representation diagrams: a hypothesis, a document vector and a learned word vector are different objects. */
 (function(){
   'use strict';
-  const categories={foundations:'기초 가설·문서 표현',representation:'학습하는 단어 벡터',sequence:'순차 처리·문맥·번역',transformer:'Transformer 계열'};
+  const categories={foundations:'함께 쓰인 말·문서 검색의 기초',representation:'학습하는 단어 벡터',sequence:'문장 읽기·단어 정보·번역',transformer:'Transformer 계열'};
   const colors={input:'#8c9aac',comparison:'#a184a7',weighting:'#a184a7',projection:'#a184a7',token:'#8c9aac',term:'#8c9aac',context:'#a184a7',weight:'#a184a7',vector:'#2c6fb7',embedding:'#2c6fb7',matrix:'#a184a7',decompose:'#a184a7',recurrent:'#2c6fb7',attention:'#31949b',encoder:'#2c6fb7',decoder:'#b17a4c',objective:'#65758c',output:'#65758c'};
-  const stageLabels={input:'분석 대상',comparison:'관계 비교',weighting:'중요도 가중',projection:'저차원 변환',token:'토큰 입력',term:'단어·문서',context:'등장 환경',weight:'가중치',vector:'수치 표현',embedding:'학습한 공유 표현',matrix:'빈도·공기 행렬',decompose:'저차원 분해',recurrent:'시간 상태 전달',attention:'참고할 정보 결합',encoder:'입력 문맥 표현',decoder:'출력 순서 예측',objective:'학습·사용 목표',output:row=>row.id==='distributional-hypothesis'?'분포와 의미의 연관':row.category==='foundations'?'가중치·표현·비교 결과':'표현·예측 출력'};
+  const stageLabels={input:'분석 대상',comparison:'관계 비교',weighting:'중요도 가중',projection:'저차원 변환',token:'토큰 입력',term:'단어·문서',context:'등장 환경',weight:'가중치',vector:'수치 표현',embedding:'학습한 공유 표현',matrix:'빈도·가중치·동시출현 통계의 표',decompose:'저차원 분해',recurrent:'앞선 시점의 정보 전달',attention:'참고할 정보 결합',encoder:'입력 문장의 정보 만들기',decoder:'다음 출력 예측',objective:'학습·사용 목표',output:row=>row.id==='distributional-hypothesis'?'분포와 의미의 연관':row.category==='foundations'?'가중치·표현·비교 결과':'표현·예측 출력'};
   const svg=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
   function glyph(row){
     const s=svg('svg',{viewBox:'0 0 280 82','aria-hidden':'true',focusable:'false',class:'tm-nlp-glyph'});
@@ -29,7 +29,7 @@
         box(5,13,61,23,'문맥','token');arrow(69,24,91,24);box(96,13,58,23,'단어','embedding');text(220,28,'CBOW',11);
         box(5,49,61,23,'단어','embedding');arrow(69,60,91,60);box(96,49,58,23,'문맥','token');text(220,64,'Skip-gram',11);break;
       case 'global-cooccurrence':
-        matrix(9,9,5,5);arrow(81,37,107,37);text(193,30,'vᵢ · uⱼ + bᵢ + cⱼ',13);text(193,51,'≈ log Xᵢⱼ',13);text(191,77,'공기 통계를 맞추는 벡터',10);break;
+        matrix(9,9,5,5);arrow(81,37,107,37);text(193,30,'vᵢ · uⱼ + bᵢ + cⱼ',13);text(193,51,'≈ log Xᵢⱼ',13);text(191,77,'함께 나온 횟수의 로그값을 근사하는 벡터',10);break;
       case 'recurrent':
         path('M4 12 H274','#31949b',2.2);text(138,9,'c',10,'#31949b');for(let i=0;i<3;i++){box(16+i*91,29,64,33,['t−1','t','t+1'][i],'recurrent');if(i<2)arrow(81+i*91,46,105+i*91,46);path(`M${48+i*91} 12 V29`);}
         text(139,80,'1997 · 입력·출력 게이트',10);break;
@@ -55,8 +55,8 @@
   const shared=window.AtlasStructureView.create({
     type:'nlp',metadataKey:'nlpModel',getData:()=>window.AtlasNlpThemeData||{},glyph,stageColors:colors,stageLabels,noun:'개념·모델',
     nodeMeta:row=>categories[row.category]||row.family||'언어 표현',scopeFilter:(row,scope)=>!Object.hasOwn(categories,scope)||row.category===scope,
-    sectionTitle:row=>row.category==='foundations'?'표현과 비교 방식':'표현·학습 구조',
-    actionLabel:row=>row.category==='foundations'?'표현 방식 보기':'구조·목표 보기',
+    sectionTitle:row=>row.category==='foundations'?'무엇을 숫자로 바꾸고 비교하나':'입력·계산·학습 목표',
+    actionLabel:row=>row.category==='foundations'?'비교하는 대상 보기':'구조와 학습 목표 보기',
     figureCaption:row=>row.category==='foundations'?'원문 개념을 설명하는 자체 도식 · 원문의 계산 결과나 신경망 아키텍처가 아닙니다':'정보 흐름과 목표를 요약한 자체 도식 · 모든 층·연산·학습 결과를 그린 것은 아닙니다',
     originalSummary:'원문 그림 보기'
   });

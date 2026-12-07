@@ -19,7 +19,7 @@ Object.assign(w,{
       "visual": {
         "id": "detail-wang-meta-2025",
         "navLabel": "조직·학습·검증",
-        "title": "투자와 사람의 이동에서,모델 개발의 조건으로",
+        "title": "Meta·Scale: 투자·인물 이동과 모델의 학습·평가를 구분하다",
         "caption": "Scale2025 공지,Meta Q2 2025 공식 transcript,2026 Muse Spark의 Scaling Axes와 원도판의 학습/별도 평가 구분을 참고해 직접 그렸습니다. 공개된 조직·개발 역할을 연결하며,비공개 고객 자료 이동이나 계약의 실제 데이터 경로를 추정한 그림이 아닙니다."
       },
       "takeaway": {

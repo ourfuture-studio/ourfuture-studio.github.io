@@ -15,7 +15,7 @@
   window.AtlasEntries.register({
     id:'resolution',
     record:{
-      title:'Resolution · 논리의 추론을, 기계가 계산할 한 단계로',
+      title:'Resolution · 명제의 반대를 가정하고 모순을 찾아 증명하다',
       subtitle:'A Machine-Oriented Logic Based on the Resolution Principle',
       dateLabel:'1965 · Journal of the ACM 논문 출판',
       people:['J. Alan Robinson'],
@@ -27,7 +27,7 @@
     },
     content:{
       article:{
-        question:'기계가 알고 있는 지식으로,\n결론의 근거를 스스로 찾게 하려면?',
+        question:'증명할 결론의 부정을 전제에 더한 뒤,\n절과 변수 치환을 계산해 모순을 찾을 수 있을까?',
         opening:[
           '사람은 알고 있는 사실과 일반적인 규칙을 연결해 새로운 결론을 얻는다. 이때 같은 규칙도 어느 대상에 적용할지, 어떤 식들이 서로 이어지는지 찾아야 한다. 기계가 이런 추론을 하게 만들려면 지식을 어떤 형태로 적고, 무엇을 계산하도록 해야 할까?',
           'Robinson은 컴퓨터가 수행할 추론의 단위를 다시 설계하려 했다. 사람이 한눈에 납득하기 쉬운 작은 단계만 고집하기보다, 기계가 필요한 처리를 계산하고 그 적용이 올바른지 확인할 수 있는 원리를 만들려 했다. 1965년 논문은 항을 변수에 넣는 치환과 그 결과의 논리적 분석을 resolution이라는 한 과정으로 결합한다.',
@@ -38,12 +38,12 @@
         ],
         visual:{
           id:'resolution-original-proof',navLabel:'추론·치환·원문 증명',
-          title:'필요한 식을 맞추고, 남은 절에서 증명을 잇다',
+          title:'절을 단일화하고 추론을 반복해 빈 절에 이르는지 확인하다',
           caption:'기존 세미나 반박·단일화 보기와 원문 Example2의 증명을 연결합니다. 원문 보기에서는 C₁–C₉의 부모 절과 선택 부분집합을 실제로 계산하고 결과를 확인합니다.',
           stages:[
-            {id:'refute',label:'목표의 반대를 더하다',text:'알려진 사실과 규칙을 절로 적고, 증명하려는 목표의 부정을 더한다. 어떤 전제를 함께 요구하는지부터 확인한다.'},
+            {id:'refute',label:'결론의 부정을 전제에 추가',text:'알려진 사실과 규칙을 절로 적고, 증명하려는 목표의 부정을 더한다. 어떤 전제를 함께 요구하는지부터 확인한다.'},
             {id:'unify',label:'필요한 치환을 찾다',text:'서로 반대되는 리터럴의 항들을 맞춘다. 치환은 지운 자리뿐 아니라 남아 있는 절 전체에 적용된다.'},
-            {id:'derive',label:'모순까지 이어 가다',text:'부모 절과 제거한 리터럴, 남은 새 절을 한 단계씩 잇는다. 빈 절이 생기는 경우와 아직 목표가 따라오지 않는 경우를 비교한다.'}
+            {id:'derive',label:'빈 절에 이를 때까지 추론',text:'부모 절과 제거한 리터럴, 남은 새 절을 한 단계씩 잇는다. 빈 절이 생기는 경우와 아직 목표가 따라오지 않는 경우를 비교한다.'}
           ],
           premises:[
             {id:'seminar',label:'지식 세미나 A는 세미나다',clause:clause('seminar',literal('Seminar',false,a))},

@@ -8,7 +8,7 @@
   const rows=[
     {
       id:'warren-mcculloch',name:'Warren McCulloch',nameKo:'워런 매컬럭',aliases:['Warren S. McCulloch','Warren Sturgis McCulloch','워런 맥컬럭'],tags:['neural','symbolic'],
-      tagline:'생각을 묻는 질문을, 신경계의 연결로 가져오다',
+      tagline:'신경세포의 발화와 연결을 논리적 계산으로 표현하다',
       intro:'매컬럭은 의학과 신경생리학을 연구하며, 생각을 뇌의 활동과 연결에서 어떻게 설명할 수 있을지 물었다. 예일에서는 피질 영역 사이의 기능적 연결을 연구했고, Illinois Neuropsychiatric Institute에서 피츠와 1943년 논문을 썼다. 두 사람은 신경세포가 발화하는 사건을 참·거짓으로 표현하고, 연결이 만드는 반응을 논리 관계로 읽었다. 신경계에 대한 가정을 명확하게 적으면 어떤 연결이 어떤 계산을 가능하게 하는지 연구할 수 있다는 발상이었다. 이후 MIT RLE에서도 신경계와 정보 처리 연구를 이어갔다. 아래의 공동논문은 피츠의 인물 카드와 같은 기록으로 연결된다.',
       works:[work()]
     },

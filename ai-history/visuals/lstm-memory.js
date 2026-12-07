@@ -98,7 +98,7 @@
       let gap=12,allowDistractors=false,blockRead=false,stage='remember',current=0,expanded=false,disposed=false;
       let frames=makeScenario({gap,allowDistractors,blockRead}),states=trace(frames);
       const stagesBar=node('div','lstm-stage-controls');stagesBar.setAttribute('role','group');stagesBar.setAttribute('aria-label','기억과 학습 신호 살펴보기');
-      const scenario=node('section','lstm-scenario');scenario.append(node('span','lstm-kicker','A SIGNAL ACROSS TIME'),node('h4','','필요한 정보를 남기고, 나중에 꺼내 쓴다면?'),node('p','lstm-intro','남길 신호 하나를 받은 뒤 무관한 입력을 지나갑니다. 쓰기와 읽기의 문을 따로 조절하며 상태가 어디에 남는지 살펴보세요.'));
+      const scenario=node('section','lstm-scenario');scenario.append(node('span','lstm-kicker','A SIGNAL ACROSS TIME'),node('h4','','LSTM · 필요한 정보를 기억 상태에 저장하고 이후 출력에 사용한다'),node('p','lstm-intro','남길 신호 하나를 받은 뒤 무관한 입력을 지나갑니다. 쓰기와 읽기의 문을 따로 조절하며 상태가 어디에 남는지 살펴보세요.'));
       const choices=node('div','lstm-scenario-options'),gaps=node('div','lstm-gap-controls');gaps.setAttribute('role','group');gaps.setAttribute('aria-label','사이에 오는 무관한 입력 개수');gaps.append(node('span','lstm-small-label','사이의 입력'));
       const switches=node('div','lstm-switches'),noiseButton=node('button','', '무관한 입력도 쓰기'),readButton=node('button','','마지막 읽기 막기');noiseButton.type=readButton.type='button';noiseButton.setAttribute('aria-pressed','false');readButton.setAttribute('aria-pressed','false');switches.append(noiseButton,readButton);choices.append(gaps,switches);scenario.append(choices);
       const timeline=node('div','lstm-timeline');timeline.setAttribute('role','group');timeline.setAttribute('aria-label','시간순 입력과 선택한 시점');
@@ -112,7 +112,7 @@
       const status=node('p','lstm-explanation');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
       scene.append(moment,zoomBar,art,metrics,status,node('p','lstm-state-note','상태는 입력을 따라 바뀌는 활성값입니다. 학습 중 조정되는 연결 가중치와 구분해서 읽습니다. 출력은 상태를 h로 변환한 값이므로 처음 신호 0.8과 그대로 같지는 않습니다.'));
       const credit=node('section','lstm-credit');credit.setAttribute('aria-label','CEC 내부의 역방향 민감도 비교');credit.hidden=true;
-      const creditArt=node('div','lstm-credit-art'),creditTitle=node('h4','','나중의 오차가, 앞선 연결의 학습에 닿으려면?'),creditText=node('p','lstm-intro','상태를 남기는 것과, 그 상태를 만들었던 연결을 학습하는 것은 함께 풀어야 할 문제입니다. 여기서는 역방향 민감도가 한 경로에서 어떤 값들을 거쳐 곱해지는지만 비교합니다.');
+      const creditArt=node('div','lstm-credit-art'),creditTitle=node('h4','','뒤 시점에서 계산한 미분값이 앞 시점까지 얼마나 유지되는지 비교한다'),creditText=node('p','lstm-intro','상태를 남기는 것과, 그 상태를 만들었던 연결을 학습하는 것은 함께 풀어야 할 문제입니다. 여기서는 역방향 민감도가 한 경로에서 어떤 값들을 거쳐 곱해지는지만 비교합니다.');
       const creditSteps=node('p','lstm-credit-steps'),creditMetrics=node('div','lstm-gradient-metrics');
       function gradientMetric(title,cls){const box=node('div','lstm-gradient-metric '+cls),value=node('strong'),bar=node('div','lstm-gradient-bar'),fill=node('span');bar.append(fill);box.append(node('span','',title),value,bar);creditMetrics.append(box);return{value,fill};}
       const ordinary=gradientMetric('단계마다 0.5인 경로의 예','lstm-ordinary'),carousel=gradientMetric('CEC 내부의 1인 경로','lstm-carousel');

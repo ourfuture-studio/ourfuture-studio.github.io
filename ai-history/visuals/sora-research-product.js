@@ -16,7 +16,7 @@ function mount(host){
  const exampleToggle=button('직접 구성한 사례 접기',()=>{expanded=!expanded;renderExample();},'srp-toggle');exampleToggle.dataset.srpExample='toggle';
  const example=node('section','srp-example');example.setAttribute('aria-label','직접 정한 입력과 계산 사례');
  const timeline=node('section','srp-timeline'),scope=node('p','srp-scope'),sources=node('div','srp-sources'),bridge=node('section','srp-bridge');
- bridge.append(node('span','srp-eyebrow','기존 인물과 연구에서 이어 읽기'),node('h4','','연구와 기업·서비스의 다른 경로'),node('p','','인물·논문의 연결과 다른 기술을 비교하는 읽기 링크를 구분합니다. 비교 링크는 기업 간 협력이나 개인의 공동연구를 뜻하지 않습니다.'));
+ bridge.append(node('span','srp-eyebrow','기존 인물과 연구에서 이어 읽기'),node('h4','','Sora 연구·제품 서비스와 관련 조직'),node('p','','인물·논문의 연결과 다른 기술을 비교하는 읽기 링크를 구분합니다. 비교 링크는 기업 간 협력이나 개인의 공동연구를 뜻하지 않습니다.'));
  const links=node('div','srp-bridge-links');for(const item of core.bridges){const a=routeLink(item);a.dataset.srpBridge=item.id;links.append(a);}bridge.append(links);
  root.append(node('span','srp-eyebrow','RESEARCH REPRESENTATION / DEVELOPMENT / PEOPLE AND TEAMS'),tabs,title,intro,drawing,hint,roles,controls,detail,exampleToggle,example,timeline,scope,sources,bridge);
  for(const view of core.views){const b=button(view.label,()=>{viewId=view.id;selected=core.select(viewId,view.initial);renderView();},'srp-tab');b.dataset.srpView=view.id;tabs.append(b);}

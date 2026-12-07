@@ -10,7 +10,7 @@
     const tabs=el('nav','tig-tabs');tabs.setAttribute('aria-label','모방 게임과 학습하는 기계의 세 보기');
     const title=el('h4','tig-title'),intro=el('p','tig-intro'),content=el('div','tig-main'),roles=el('div','tig-roles');roles.setAttribute('role','group');roles.setAttribute('aria-label','원문 아이디어 선택');
     const detail=el('section','tig-detail');detail.setAttribute('aria-live','polite');const sources=el('div','tig-sources'),bridge=el('section','tig-bridges');
-    bridge.append(el('h5','','같은 인물의 다른 질문으로 이어 읽기'));for(const b of core.bridges){const a=el('a','',b.label+' ↗');a.href='#person='+b.personId+'&work='+b.workId;a.dataset.tigBridge=b.id;a.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();window.AtlasSearch?.reset(false);window.dispatchEvent(new CustomEvent('atlas:open-work',{detail:{personId:b.personId,workId:b.workId,filter:'all'}}));});bridge.append(a);}
+    bridge.append(el('h5','','튜링의 다른 연구 카드'));for(const b of core.bridges){const a=el('a','',b.label+' ↗');a.href='#person='+b.personId+'&work='+b.workId;a.dataset.tigBridge=b.id;a.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();window.AtlasSearch?.reset(false);window.dispatchEvent(new CustomEvent('atlas:open-work',{detail:{personId:b.personId,workId:b.workId,filter:'all'}}));});bridge.append(a);}
     root.append(tabs,title,intro,content,roles,detail,sources,bridge);
     for(const v of core.views){const b=button(v.label,()=>{viewId=v.id;roleId=v.initial;render();},'tig-tab');b.dataset.tigView=v.id;tabs.append(b);}
     function choose(id){core.select(viewId,id);roleId=id;renderDetail();}

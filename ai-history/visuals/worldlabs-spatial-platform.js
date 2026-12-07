@@ -19,7 +19,7 @@
     const example=node('section','wsp-example');example.setAttribute('aria-label','직접 구성한 두 공간 표현 사례');
     const timeline=node('section','wsp-timeline');timeline.setAttribute('aria-label','연구·제품·거래 발표의 시점을 나누어 읽기');
     const scope=node('p','wsp-scope'),sources=node('div','wsp-source-list'),bridge=node('section','wsp-bridge');
-    bridge.append(node('span','wsp-eyebrow','기존 인물·연구에서 이어 읽기'),node('h4','','데이터 연구에서 공간·로봇·계산 기반의 질문으로'),node('p','','ImageNet·Visual Genome은 기존 연구 카드로 이어집니다. 황·핀·피블스 카드는 서로 다른 문제를 비교하는 읽기 연결입니다. 이 연결 자체를 개인의 협업·지도 관계로 주장하지 않습니다.'));
+    bridge.append(node('span','wsp-eyebrow','기존 인물·연구에서 이어 읽기'),node('h4','','World Labs와 공간·로봇·GPU 연구의 관계'),node('p','','ImageNet·Visual Genome은 기존 연구 카드로 이어집니다. 황·핀·피블스 카드는 서로 다른 문제를 비교하는 읽기 연결입니다. 이 연결 자체를 개인의 협업·지도 관계로 주장하지 않습니다.'));
     const bridgeLinks=node('div','wsp-bridge-links');for(const item of core.bridges){const a=routeLink(item);a.dataset.wspBridge=item.id;bridgeLinks.append(a);}bridge.append(bridgeLinks);
     root.append(node('span','wsp-eyebrow','OBJECTS / RELATIONS / SPACE → WORLDS / PRODUCTS / EVIDENCE'),tabs,title,intro,drawing,hint,roles,controls,detail,toggle,example,timeline,scope,sources,bridge);
     for(const view of core.views){const b=button(view.label,()=>{viewId=view.id;selected=core.select(viewId,view.initial);render();},'wsp-tab');b.dataset.wspView=view.id;tabs.append(b);}

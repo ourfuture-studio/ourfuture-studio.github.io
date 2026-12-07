@@ -51,8 +51,8 @@
     {title:'Pepperdine University · Palmer Luckey 행사 소개',url:'https://www.pepperdine.edu/newsroom/articles/anduril-and-oculus-vr-founder-palmer-luckey-to-discuss-defense-technology-at-presidents-speaker-series.htm',location:'2024-09-10 대학 공식 행사 소개. Anduril의 설립자 역할과 2017년 회사 설립을 확인하는 보조 근거.'},
     ...priorSources.map(s=>({...s,location:'기존 Anduril 설립·러키 역할 기록의 출처를 보존했다. 후속 Lattice 구조의 근거는 위 공식 기술 자료를 따로 따른다.'}))
   ]};
-  person.tagline='가상현실에서, AI와 현장 시스템을 잇는 기업으로';
+  person.tagline='Oculus 가상현실 장치와 Anduril 현장 시스템 개발';
   person.intro='Oculus의 가상현실 제품과 Anduril의 설립·Lattice 플랫폼을 연도와 역할로 나누어 읽는다. 기존 Anduril 기록에서는 AI의 인식, 공통 상황 공유, 사람과 현장 시스템의 작업·상태 교환, Palantir와의 회사 간 협력을 자세히 살펴본다.';
-  Object.assign(work,{title:'Anduril과 Lattice: AI를 현장 시스템에 연결하다',dateLabel:'2017년 Anduril 설립에서 출발 · 2023년 Lattice 설명 · 2024년 Palantir 협력',type:'기업·플랫폼·공식 기술자료',summary:'여러 센서의 정보를 공통 상황으로 연결하고, 운영자와 현장 시스템이 작업·상태를 주고받게 하는 Lattice의 구조를 공식 자료로 읽는다. Palantir와의 협력은 현장 데이터에서 AI 개발·배포 기반으로 이어지는 회사 간 관계로 살펴본다.',caveat:'2017년은 기존 설립 기록의 기준 연도다. 후속 플랫폼 자료의 시점을 나누며, 회사가 설명한 구조와 직접 구성한 시설 점검 예시를 구분한다.',content,sources:[...priorSources,{title:'Anduril · Lattice 공식 설명',url:overview},{title:'Anduril·Palantir · 2024년 협력 발표',url:partnership}]});
+  Object.assign(work,{title:'Anduril Lattice: 센서 관측과 현장 시스템의 작업을 연결하다',dateLabel:'2017년 Anduril 설립에서 출발 · 2023년 Lattice 설명 · 2024년 Palantir 협력',type:'기업·플랫폼·공식 기술자료',summary:'여러 센서의 정보를 공통 상황으로 연결하고, 운영자와 현장 시스템이 작업·상태를 주고받게 하는 Lattice의 구조를 공식 자료로 읽는다. Palantir와의 협력은 현장 데이터에서 AI 개발·배포 기반으로 이어지는 회사 간 관계로 살펴본다.',caveat:'2017년은 기존 설립 기록의 기준 연도다. 후속 플랫폼 자료의 시점을 나누며, 회사가 설명한 구조와 직접 구성한 시설 점검 예시를 구분한다.',content,sources:[...priorSources,{title:'Anduril · Lattice 공식 설명',url:overview},{title:'Anduril·Palantir · 2024년 협력 발표',url:partnership}]});
   window.ATLAS_LUCKEY_REVISION={personId:person.id,workId:work.id,visualId:'lattice-field-operations',sourceVersion:'0.42'};
 })();

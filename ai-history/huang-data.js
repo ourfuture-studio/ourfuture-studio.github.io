@@ -28,7 +28,7 @@
       '신경망에서는 같은 종류의 계산이 예측을 만드는 순전파뿐 아니라 입력과 연결값의 기울기를 구하는 과정에도 나타난다. cuBLAS와 cuDNN 같은 라이브러리는 이런 수치 연산을 활용할 소프트웨어 층을 제공한다. 2012년 AlexNet 원논문은 큰 망을 두 GPU에 나누어 학습한 사례를 보여 준다. 모델·학습법을 만든 연구자와 계산 기반을 제공한 회사의 역할이 여기서 만난다.',
       '모형과 자료가 커지면 한 GPU 안의 계산만으로 이야기가 끝나지 않는다. 여러 GPU에 자료와 모형을 배치하고, 필요한 계산 결과를 교환하며, 다음 학습 단계에 맞추어야 한다. 아래 그림은 작은 행렬의 분해에서 학습의 기울기와 통신, 회사·연구·업무 플랫폼의 연결까지 이어진다. 젠슨 황의 회사 경영, CUDA 개발팀의 기술, 연구자의 모형을 서로 다른 역할로 읽어 보자.'
     ],
-    visual:{id:'cuda-ai-infrastructure',navLabel:'GPU·학습·인프라',title:'반복되는 계산을 나누고, 학습과 인프라로 연결하다',caption:'작은 행렬곱의 출력 칸을 선택해 입력·연결값·곱과 합을 살펴보세요. 학습과 여러 GPU의 기울기 교환, 기업·연구 연결을 이어서 볼 수 있습니다. 작은 행렬·목표·갱신 값은 직접 구성해 브라우저에서 산술을 계산하며 실제 CUDA 실행이나 GPU 성능 측정 결과와 구분합니다.'},
+    visual:{id:'cuda-ai-infrastructure',navLabel:'GPU·학습·인프라',title:'CUDA: 행렬의 곱·합을 GPU에 나누어 신경망 학습에 사용하다',caption:'작은 행렬곱의 출력 칸을 선택해 입력·연결값·곱과 합을 살펴보세요. 학습과 여러 GPU의 기울기 교환, 기업·연구 연결을 이어서 볼 수 있습니다. 작은 행렬·목표·갱신 값은 직접 구성해 브라우저에서 산술을 계산하며 실제 CUDA 실행이나 GPU 성능 측정 결과와 구분합니다.'},
     takeaway:{title:'학습할 모형과, 그 계산을 실행할 기반이 함께 필요하다',text:'신경망의 입력·연결값·기울기를 큰 배열의 반복 계산으로 표현하면 GPU의 병렬 처리와 연결할 수 있다. CUDA와 연산·통신 라이브러리는 그 계산을 장치와 시스템에서 실행하는 기반을 맡는다. 모형의 발상, 계산의 분해, 자료 이동과 통신을 함께 보아야 GPU가 AI 학습의 기반이 된 경로를 읽을 수 있다.'},
     technical:{title:'논리적 계산, 실제 실행, 원논문의 사례를 나누어 읽기',paragraphs:[
       '이 기록의 2006년은 NVIDIA 연혁과 현행 CUDA Introduction이 명시한 CUDA 도입 시점이다. 별도로 확인한 초기 Programming Guide v1.0의 표지 날짜는 2007-06-23이다. 도입 기록과 문서의 시점을 나누고, 현행 스레드 실행·라이브러리·통신 기능 전체를 2006년 제품의 구성으로 옮기지 않는다. NVIDIA의 1993년 공동설립과 2025년 GTC 기록은 기존 별도 항목에 남긴다.',
@@ -61,7 +61,7 @@
     {title:'Krizhevsky·Sutskever·Hinton · AlexNet 원논문',url:alexnet,location:'2012 · 제목·저자와 §3.2 Training on Multiple GPUs, Figure 2. 3GB 메모리 제약·두 GPU의 모형 분할·선택한 층 사이 통신. 자체 자료 병렬 예시와 구분했다.'},
     {title:'NVIDIA·Palantir · Operational AI 협력 발표',url:palantir,location:'2025-10-28 · News Summary·Advancing Operational Intelligence. CUDA-X·가속 계산·Nemotron과 Palantir Ontology/AIP의 연결을 다룬 회사 발표. 독립적인 효과 검증과 구분한다.'}
   ]};
-  person.tagline='GPU의 병렬 계산을 AI 학습과 인프라로 잇는 기업';
+  person.tagline='NVIDIA 공동창업과 GPU·CUDA·AI 계산 기반의 사업화';
   person.intro='NVIDIA 공동설립에서 출발해 그래픽스의 병렬 계산이 CUDA와 연산·통신 소프트웨어를 거쳐 AI 학습의 기반으로 이어지는 과정을 살펴본다. 황의 경영 역할, CUDA 개발팀, 모형을 연구한 저자와 후속 기업 협력을 날짜와 역할로 나누어 읽는다.';
   Object.assign(work,{title:'CUDA: GPU의 병렬 계산에서 AI 학습·인프라로',dateLabel:'2006년 CUDA 도입에서 출발 · 2007년 초기 가이드 · 후속 학습·통신 기반',type:'기업·계산 플랫폼·공식 기술자료',summary:'많은 입력과 연결값의 반복 계산을 GPU에 나누어 맡기고, CUDA·연산 라이브러리·여러 GPU의 통신으로 신경망 학습을 감당하려는 발상을 살펴본다. 작은 행렬 산술, AlexNet의 원논문 사례, Palantir와의 회사 협력을 구분해 연결한다.',caveat:'2006년은 CUDA 도입 기록의 기준 연도다. 작은 행렬·기울기·갱신은 직접 구성한 브라우저 산술이며 실제 CUDA 실행·GPU 속도 비교·대형 신경망 학습 결과와 구분한다.',content,sources:[...priorSources,{title:'NVIDIA · 신경망의 행렬곱 계산',url:dense},{title:'NVIDIA NCCL · 집단 통신',url:collectives},{title:'NVIDIA·Palantir · 2025년 협력 발표',url:palantir}]});
   window.ATLAS_HUANG_REVISION={personId:person.id,workId:work.id,visualId:'cuda-ai-infrastructure',sourceVersion:'0.45'};

@@ -17,8 +17,8 @@
         '이 과정을 여러 번 반복하면 가능한 미래의 경로들이 생긴다. 각 날짜의 분위수뿐 아니라 여러 날의 합도 경로별로 먼저 더해 살펴볼 수 있다. 한 번의 추측을 확정된 미래처럼 늘리는 대신, 앞에서 뽑힌 값이 뒤의 분포에도 영향을 주는 여러 경로를 유지하는 발상이다.',
         '아래 원도판과 네 화면을 연결해 읽어 보자. 공유 연결값과 개별 상태, 분포의 모양, 관측값과 샘플의 교체, 경로와 분위수를 나누었다. 화면의 작은 계산은 직접 정한 가우시안 자기회귀식이며, 논문의 LSTM을 학습하거나 판매 데이터를 재현한 결과는 아니다.'
       ],
-      visual:{id:'amazon-deepar-forecast',navLabel:'공유 학습·미래 분포',title:'여러 이력에서 배우고, 여러 미래를 펼치다',caption:'2017 v1 Figure 2와 §§3–3.4를 기준으로 다시 그린 네 관점입니다. 회색 원도판은 논문에서 발췌했고, 아래 색상 그림·수치·샘플은 별도로 구성했습니다.'},
-      takeaway:{title:'다른 시계열에서 배운 규칙으로, 한 대상의 여러 미래를 예측한다',text:'공유하는 것은 학습한 연결값이고, 대상마다 달라지는 것은 읽은 이력과 상태다. 분포에서 값을 뽑아 다시 입력하면 미래 전체의 경로를 만들고, 그 경로를 목적에 맞게 요약할 수 있다.'},
+      visual:{id:'amazon-deepar-forecast',navLabel:'공동 학습과 미래 예측',title:'같은 모델로 여러 대상을 학습하고 미래 값의 가능성을 계산하다',caption:'2017 v1 Figure 2와 §§3–3.4를 기준으로 다시 그린 네 관점입니다. 회색 원도판은 논문에서 발췌했고, 아래 색상 그림·수치·샘플은 별도로 구성했습니다.'},
+      takeaway:{title:'대상별 과거 값은 달라도 학습한 신경망의 연결값은 함께 사용한다',text:'공유하는 것은 학습한 연결값이고, 대상마다 달라지는 것은 읽은 이력과 상태다. 분포에서 값을 뽑아 다시 입력하면 미래 전체의 경로를 만들고, 그 경로를 목적에 맞게 요약할 수 있다.'},
       technical:{title:'공유 파라미터·분포·학습과 샘플링의 차이 더 읽기',paragraphs:[
         '판본 기준은 2017-04-13의 arXiv v1이다. 첫 페이지에는 Valentin Flunkert·David Salinas·Jan Gasthaus 세 저자와 앞 두 저자의 동등 기여가 표시되어 있다. 2020 International Journal of Forecasting 판은 David Salinas·Valentin Flunkert·Jan Gasthaus·Tim Januschowski 네 저자다. 2017년 날짜에 저널판의 저자 순서와 목록을 붙이지 않았다.',
         'v1 PDF 3쪽 Figure 2의 inputs → network → likelihood → samples가 이 카드의 중심이다. h는 이전 상태·이전 목표값·해당 시점의 공변량으로 계산한다. Θ는 시계열들을 가로질러 공유하는 파라미터이고, hᵢ,ₜ는 각 시계열과 시점에 따른 상태다. 공유 학습 자체가 시계열들 사이의 모든 동시 상관을 표현하는 다변량 결합분포를 뜻하지는 않는다.',
@@ -34,8 +34,8 @@
     },
     keyIdeas:[
       {title:'하나의 모형으로 여러 대상의 이력을 배운다',text:'관측값과 상태는 대상마다 다르지만 갱신 규칙의 연결값을 공유한다. 이력이 짧은 대상에도 관련 시계열에서 배운 패턴을 활용하려 했다.'},
-      {title:'정답 숫자 하나 대신 다음 값의 분포를 만든다',text:'어떤 값이 얼마나 가능할지 표현한다. 값의 종류에 맞는 분포를 고르는 일이 예측 문제의 일부다.'},
-      {title:'뽑은 미래가 다음 미래의 문맥이 된다',text:'관측값을 더는 알 수 없는 구간에서는 샘플을 되돌려 경로를 이어 간다. 여러 경로를 모으면 날짜별 범위와 기간 합의 불확실성을 따로 읽을 수 있다.'}
+      {title:'다음 시점에 나올 수 있는 값들의 확률분포를 예측한다',text:'어떤 값이 얼마나 가능할지 표현한다. 값의 종류에 맞는 분포를 고르는 일이 예측 문제의 일부다.'},
+      {title:'예측 분포에서 뽑은 값을 다음 시점의 입력으로 사용한다',text:'관측값을 더는 알 수 없는 구간에서는 샘플을 되돌려 경로를 이어 간다. 여러 경로를 모으면 날짜별 범위와 기간 합의 불확실성을 따로 읽을 수 있다.'}
     ],videos:[],references:[
       {title:'Flunkert·Salinas·Gasthaus · DeepAR (2017 v1)',url:paper,location:'11쪽 원고 중 PDF 1쪽 저자·동등 기여·소속, 3쪽 Figure 2·§3·식(1), 4쪽 §§3.1–3.4·식(2)와 분포·샘플링 설명을 직접 확인. Fig.2를 로컬 발췌.'},
       {title:'arXiv · 제출 이력',url:'https://arxiv.org/abs/1704.04110',location:'v1 2017-04-13, v2 2017-07-05, v3 2019-02-22. 최신 페이지의 저자 순서와 v1 PDF를 구분.'},
@@ -45,7 +45,7 @@
       {title:'DeepAR · 2020 저널판 서지',url:'https://doi.org/10.1016/j.ijforecast.2019.07.001',location:'International Journal of Forecasting 36(3), 1181–1191. 저자 네 명과 출판 시점을 출판사 기록에서 확인. 이 카드 도판은 2017 v1을 사용.'}
     ]
   };
-  const record={id:'amazon-deepar-2017',year:2017,dateLabel:'2017.04.13 · 최초 원고 v1',track:'neural',title:'여러 이력에서 여러 미래를 배우다',subtitle:'DeepAR · 확률적 시계열 예측',people:authors,summary:'관련된 여러 시계열로 하나의 RNN을 학습하고, 다음 값의 분포에서 샘플을 이어 미래 경로를 만든다.',detail:'각 대상의 이력과 상태는 따로 유지하면서 학습한 연결값을 공유한다. 이미 관찰한 구간에서는 실제 값을, 미래를 펼칠 때는 분포에서 뽑은 값을 다음 입력으로 삼는다.',question:'다른 상품에서 배운 패턴으로, 새 상품의 가능한 미래도 예측할 수 있을까?',visual:'sequence',authorNote:'2017 v1: Flunkert·Salinas 동등 기여, Gasthaus 공동저자. 2020 저널판의 네 저자와 구분.',sources:[{title:'DeepAR · 2017 v1 원문',url:paper},{title:'AWS · 2018 SageMaker 출시',url:launch}],caveat:'공유 RNN과 확률 예측의 아이디어를 원문으로 설명한다. 색상 화면은 직접 정한 가우시안 자기회귀식의 계산이며 LSTM 학습·원논문 실험·실제 판매 예측 결과가 아니다.',related:['lstm','seq2seq'],content};
+  const record={id:'amazon-deepar-2017',year:2017,dateLabel:'2017.04.13 · 최초 원고 v1',track:'neural',title:'DeepAR · 여러 대상의 과거 기록을 함께 학습해 미래 값을 예측하다',subtitle:'DeepAR · 확률적 시계열 예측',people:authors,summary:'관련된 여러 시계열로 하나의 RNN을 학습하고, 다음 값의 분포에서 샘플을 이어 미래 경로를 만든다.',detail:'각 대상의 이력과 상태는 따로 유지하면서 학습한 연결값을 공유한다. 이미 관찰한 구간에서는 실제 값을, 미래를 펼칠 때는 분포에서 뽑은 값을 다음 입력으로 삼는다.',question:'다른 상품에서 배운 패턴으로, 새 상품의 가능한 미래도 예측할 수 있을까?',visual:'sequence',authorNote:'2017 v1: Flunkert·Salinas 동등 기여, Gasthaus 공동저자. 2020 저널판의 네 저자와 구분.',sources:[{title:'DeepAR · 2017 v1 원문',url:paper},{title:'AWS · 2018 SageMaker 출시',url:launch}],caveat:'공유 RNN과 확률 예측의 아이디어를 원문으로 설명한다. 색상 화면은 직접 정한 가우시안 자기회귀식의 계산이며 LSTM 학습·원논문 실험·실제 판매 예측 결과가 아니다.',related:['lstm','seq2seq'],content};
   const sharedWork=()=>({...record,eventId:record.id,title:record.subtitle,type:'공동연구 논문',content});
   const chungWork={id:'amazon-dsstne-spark-2016',year:2016,dateLabel:'2016.07.09 · 공식 구현 해설',track:'industry',title:'DSSTNE와 Spark · 희소 추천 데이터에서 GPU 작업까지',type:'공식 기술 글',people:['Kiuk Chung'],summary:'Spark의 CPU 데이터 처리와 별도 GPU 학습·예측 작업을 연결해 대규모 추천 모형의 실행을 조직한다.',sources:[{title:'Kiuk Chung · AWS DSSTNE 기술 글',url:dsstne}],caveat:'글 작성자의 당시 역할과 소개한 구성을 다룬다. DSSTNE 전체의 단독 개발자, DeepAR 저자 또는 현재 소속으로 확장하지 않는다.',content:{article:{question:'상품은 많은데 구매 기록은 드문 추천 데이터를,\n어떻게 여러 GPU의 학습으로 이어 갈까?',opening:[
     '추천은 상품의 수만큼 모든 이용자의 평가가 채워져 있는 문제가 아니다. 각 이용자가 본 상품은 전체의 일부다. Chung의 2016년 AWS 글은 이런 희소한 자료와 큰 신경망이 GPU 메모리·시간의 제약에 부딪힌다는 상황에서 시작한다.',

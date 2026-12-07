@@ -70,17 +70,17 @@
     if(layerConfig){
       inspector=node('section','vision-system-layer-inspector');inspector.setAttribute('aria-label',layerConfig.title);
       inspector.append(node('h5','vision-system-layer-title',layerConfig.title),node('p','vision-system-layer-intro',layerConfig.intro));
-      const rail=node('div','vision-system-layer-rail');rail.setAttribute('role','group');rail.setAttribute('aria-label','시각계의 단서와 연결해 살펴볼 LeNet 층');
+      const rail=node('div','vision-system-layer-rail');rail.setAttribute('role','group');rail.setAttribute('aria-label','시각계에서 관찰한 수용장과 특징 선택성와 연결해 살펴볼 LeNet 층');
       for(const item of layerChoices){
         const button=node('button','vision-system-layer-button');button.type='button';button.dataset.layer=item.id;
         button.append(node('strong','',item.label),node('span','vision-system-layer-idea',item.idea),node('span','vision-system-layer-size',item.size));
         listen(button,()=>selectLayer(item.id,{notify:true}));layerButtons.push(button);rail.append(button);
       }
       layerStatus=node('div','vision-system-layer-status');layerStatus.setAttribute('role','status');layerStatus.setAttribute('aria-live','polite');layerStatus.setAttribute('aria-atomic','true');
-      layerEmpty=node('p','vision-system-layer-empty','층을 선택하면 시각계의 단서와 LeNet의 설계를 함께 볼 수 있습니다.');
+      layerEmpty=node('p','vision-system-layer-empty','층을 선택하면 시각계에서 관찰한 수용장과 특징 선택성와 LeNet의 국소 연결·공유 가중치·서브샘플링를 함께 볼 수 있습니다.');
       layerDetails=node('div','vision-system-layer-details');layerTag=node('span','vision-system-layer-tag');layerTitle=node('h6','vision-system-layer-heading');
       const columns=node('div','vision-system-layer-columns'),biological=node('div','vision-system-layer-column'),implementation=node('div','vision-system-layer-column');
-      biologicalText=node('p');implementationText=node('p');biological.append(node('h6','','시각계의 단서'),biologicalText);implementation.append(node('h6','','LeNet의 설계'),implementationText);columns.append(biological,implementation);
+      biologicalText=node('p');implementationText=node('p');biological.append(node('h6','','시각계에서 관찰한 수용장과 특징 선택성'),biologicalText);implementation.append(node('h6','','LeNet의 국소 연결·공유 가중치·서브샘플링'),implementationText);columns.append(biological,implementation);
       layerDetails.append(layerTag,layerTitle,columns);layerStatus.append(layerEmpty,layerDetails);
       layerSource=sourceLink(layerConfig.source);
       inspector.append(rail,layerStatus,node('p','vision-system-scope vision-system-layer-scope',layerConfig.scope),layerSource);pathway.append(inspector);

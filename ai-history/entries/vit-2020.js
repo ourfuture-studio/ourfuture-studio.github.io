@@ -3,7 +3,7 @@
  'use strict';
  const paper='https://arxiv.org/pdf/2010.11929v1',blog='https://research.google/blog/transformers-for-image-recognition-at-scale/',repo='https://github.com/google-research/vision_transformer';
  const content={article:{
-  question:'눈앞의 장면을 이해하는 데,\n이미지 전용 연결 구조가 반드시 필요할까?',
+  question:'이미지를 패치 벡터로 바꾸면,\n합성곱 대신 Transformer로 분류에 쓸 특징을 학습할 수 있을까?',
   opening:[
    'LeNet과 AlexNet은 가까운 화소를 함께 보고, 같은 필터를 여러 위치에 쓰며, 작은 시각 단서를 여러 층에서 조합했다. 사람의 시각에서 가져온 이 구조는 이미지의 특징을 배우는 데 강한 출발점을 준다. ViT 연구팀은 다른 질문을 던졌다. 그런 연결을 미리 많이 정하지 않고도, 이미지의 여러 부분이 서로 참고하며 무엇이 중요한지 배울 수 있을까?',
    '출발점은 사진을 단어로 번역하는 일이 아니다. 이미지를 작은 사각 패치로 나누고, 각 패치의 화소를 펼쳐 같은 선형 변환으로 벡터를 만든다. 문장에 단어 벡터가 나열되듯 패치 벡터를 나열하면, 기존 Transformer encoder가 그 사이의 관계를 계산할 수 있다. 패치가 무엇의 일부인지는 분류 정답의 오차로 연결값을 바꾸며 배운다.',
@@ -11,8 +11,8 @@
    '이 변화가 적은 자료에서도 항상 유리했던 것은 아니다. 원논문은 CNN에 들어 있는 국소성·이동에 관한 구조적 가정을 덜 두는 대신, 큰 사전학습 자료에서 관계를 배울 필요를 보여 준다. 충분한 자료에서 먼저 학습하고 새 분류 과제에 전체 망을 미세조정하는 경로까지 함께 읽어야 한다.',
    '2020년 첫 원고의 저자는 Google Research, Brain Team의 12명이다. 아래에는 세 공동저자 인물 기록을 연결했다. 이 기록은 세 사람의 단독 발명이나 현재 소속을 뜻하지 않으며, 최초 원고와 2021년 ICLR 출판을 구분한다.'
   ],
-  visual:{id:'vit-2020-patch-learning',navLabel:'패치에서 장면의 표현으로',title:'작은 이미지 조각들이, 서로를 참고하는 입력이 되다',caption:'원논문 Figure 1을 먼저 보고, 직접 그린 작은 그림으로 패치·선형 변환·위치·class token의 차이를 살펴보세요. 패치와 위치 계산은 직접 실행하지만 원래 ViT의 가중치나 분류 결과를 실행하는 화면은 아닙니다.'},
-  takeaway:{title:'무엇을 같은 대상으로 볼지, 이미지 조각의 관계에서 배우다',text:'ViT는 패치 하나를 단어 하나의 의미로 바꾸는 사전이 아니다. 여러 패치의 표현이 서로 참고하며 달라지는 계산을, 이미지 분류의 오차로 함께 학습하려 한 모델이다.'},
+  visual:{id:'vit-2020-patch-learning',navLabel:'패치 벡터·위치·class token',title:'이미지 패치를 벡터로 바꾸고 위치 정보·class token을 더하다',caption:'원논문 Figure 1을 먼저 보고, 직접 그린 작은 그림으로 패치·선형 변환·위치·class token의 차이를 살펴보세요. 패치와 위치 계산은 직접 실행하지만 원래 ViT의 가중치나 분류 결과를 실행하는 화면은 아닙니다.'},
+  takeaway:{title:'패치 간 어텐션으로 이미지 분류에 쓸 표현을 학습한다',text:'ViT는 패치 하나를 단어 하나의 의미로 바꾸는 사전이 아니다. 여러 패치의 표현이 서로 참고하며 달라지는 계산을, 이미지 분류의 오차로 함께 학습하려 한 모델이다.'},
   technical:{title:'원논문의 연결·학습 조건을 더 읽기',paragraphs:[
    '§3.1과 Figure 1은 H×W×C 이미지를 N개의 P×P 패치로 나누고, 각 패치를 길이 P²C 벡터로 펼친 뒤 학습 가능한 같은 행렬 E로 D차원에 투영한다. “패치 평균을 구한다”는 정의가 아니다. 아래 작은 계산에 쓰는 E는 우리가 세 출력을 비교하도록 직접 지정한 행렬이며 원모델의 학습된 투영이 아니다.',
    '패치 벡터 앞에 별도의 학습 가능한 class embedding을 붙이고, 전체 순서에 학습 가능한 1차원 위치 임베딩을 더한다. Class token의 encoder 출력에 최종 정규화를 적용한 표현이 분류 head로 전달된다. 처음의 class embedding, 여러 패치를 참고한 뒤의 출력, 사람이 읽을 수 있는 클래스 이름은 서로 다른 것이다.',
@@ -36,7 +36,7 @@
   {title:'arXiv · 최초 원고 이력',url:'https://arxiv.org/abs/2010.11929v1',location:'첫 제출 2020-10-22와 v1/v2를 확인했다. 이후 ICLR 2021 출판과 최초 원고의 연도를 구분한다.'},
   {title:'ViT · 후속 v2 표제의 ICLR 2021 출판 표기',url:'https://arxiv.org/pdf/2010.11929v2#page=1',location:'v2 첫 페이지의 Published as a conference paper at ICLR 2021을 확인했다. 본문·그림 위치와 비교 기준은 위의 2020년 v1이며 판본별 쪽수를 섞지 않는다.'}
  ]};
- const record={id:'vit-2020',year:2020,dateLabel:'2020-10-22 최초 원고 · ICLR 2021',track:'neural',title:'이미지 조각의 관계에서, 장면의 표현을 배우다',subtitle:'Vision Transformer · An Image is Worth 16x16 Words',people:['Alexey Dosovitskiy','Lucas Beyer','Alexander Kolesnikov'],authorNote:'Google Research, Brain Team의 12명 공동저자 연구다. 연결한 세 사람은 원고의 동등 기술 기여 표시를 가진 공동저자 일부이며, 전체 저자나 개인별 단독 발명을 뜻하지 않는다.',summary:'이미지를 패치 벡터의 열로 표현하고, 위치와 class token을 더한 Transformer encoder가 시각 관계를 학습하도록 했다.',detail:'원문 Figure 1의 패치 투영·위치·class token·encoder·분류 경로를 읽고, 작은 벡터 계산과 전체 미세조정의 차이를 직접 살펴본다.',question:content.article.question,visual:'network',sources:[{title:'ViT · 2020 v1 원문',url:paper},{title:'Google Research · 공식 설명',url:blog}],caveat:'2020년 첫 ViT 원고를 기준으로 한다. 세 인물은 열두 공동저자의 일부다. 원본 구조 그림과 자체 16×16 그림·3차원 계산을 구분하며 원래 ViT의 가중치·학습·정확도·속도를 실행하지 않는다. 2026년에 확인한 공식 코드의 후속 변경과 당시 구조를 구분한다.',related:['lenet','alexnet','transformer','bert'],content};
+ const record={id:'vit-2020',year:2020,dateLabel:'2020-10-22 최초 원고 · ICLR 2021',track:'neural',title:'ViT · 이미지를 작은 조각으로 나눠 Transformer로 분류하다',subtitle:'Vision Transformer · An Image is Worth 16x16 Words',people:['Alexey Dosovitskiy','Lucas Beyer','Alexander Kolesnikov'],authorNote:'Google Research, Brain Team의 12명 공동저자 연구다. 연결한 세 사람은 원고의 동등 기술 기여 표시를 가진 공동저자 일부이며, 전체 저자나 개인별 단독 발명을 뜻하지 않는다.',summary:'이미지를 패치 벡터의 열로 표현하고, 위치와 class token을 더한 Transformer encoder가 시각 관계를 학습하도록 했다.',detail:'원문 Figure 1의 패치 투영·위치·class token·encoder·분류 경로를 읽고, 작은 벡터 계산과 전체 미세조정의 차이를 직접 살펴본다.',question:content.article.question,visual:'network',sources:[{title:'ViT · 2020 v1 원문',url:paper},{title:'Google Research · 공식 설명',url:blog}],caveat:'2020년 첫 ViT 원고를 기준으로 한다. 세 인물은 열두 공동저자의 일부다. 원본 구조 그림과 자체 16×16 그림·3차원 계산을 구분하며 원래 ViT의 가중치·학습·정확도·속도를 실행하지 않는다. 2026년에 확인한 공식 코드의 후속 변경과 당시 구조를 구분한다.',related:['lenet','alexnet','transformer','bert'],content};
  if((window.TIMELINE_DATA||[]).some(x=>x.id===record.id))throw Error('Duplicate ViT 2020 record.');
  (window.TIMELINE_DATA=window.TIMELINE_DATA||[]).push(record);window.AtlasEntries.register({id:record.id,record:{...record},content});window.AtlasVit2020Entry=record;
 })();

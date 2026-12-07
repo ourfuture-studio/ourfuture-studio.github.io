@@ -6,7 +6,7 @@
   const fmt=v=>v===null?'미정의':Number(v).toFixed(3);
   const coord=v=>'('+v.join(', ')+')';
   const btn=(label,fn)=>{const b=el('button','',label);b.type='button';b.addEventListener('click',fn);return b;};
-  const presets=[{label:'로봇 + 검색',value:[1,1]},{label:'로봇에 비중',value:[3,1]},{label:'검색에 비중',value:[1,3]},{label:'용어 없는 질의',value:[0,0]}];
+  const presets=[{label:'로봇 + 검색',value:[1,1]},{label:'로봇 3 · 검색 1',value:[3,1]},{label:'로봇 1 · 검색 3',value:[1,3]},{label:'둘 다 0 · 비교할 용어 없음',value:[0,0]}];
   function mount(host,visual={}){
     const core=window.AtlasDocumentVectorSpaceCore;
     if(!core)throw new Error('Load document-vector-space-core.js before the visual.');
@@ -18,14 +18,14 @@
     ];
     const nav=el('nav','vsm-nav');nav.setAttribute('aria-label','벡터 공간 모델 살펴보기');
     const stageText=el('p','vsm-stage-copy'),intro=el('p','vsm-scope','직접 작성한 문서 3개 · 본문의 “로봇”, “검색”만 세었습니다. 좌표의 순서는 (로봇, 검색)입니다.');
-    const controls=el('section','vsm-controls');controls.append(el('h4','','질문에서 어느 용어에 비중을 둘까요?'));
+    const controls=el('section','vsm-controls');controls.append(el('h4','','검색에서 “로봇”과 “검색”을 얼마나 중요하게 볼까요?'));
     const presetBox=el('div','vsm-presets'),presetButtons=[];
     presets.forEach((preset,i)=>{const b=btn(preset.label,()=>{query=[...preset.value];syncControls();update(true);});b.dataset.vsmPreset=String(i);presetBox.append(b);presetButtons.push(b);});
     const sliders=el('div','vsm-sliders'),sliderInputs=[];
     core.terms.forEach((term,i)=>{
       const label=el('label','vsm-slider'),caption=el('span'),output=el('output','',String(query[i])),input=el('input');
       input.type='range';input.min='0';input.max='4';input.step='1';input.value=String(query[i]);input.dataset.vsmWeight=String(i);
-      caption.append(el('span','',term+'의 질의 가중치'),output);input.setAttribute('aria-label',term+'의 질의 가중치');
+      caption.append(el('span','',term+' 단어의 중요도(가중치)'),output);input.setAttribute('aria-label',term+' 단어의 중요도(가중치)');
       input.addEventListener('input',()=>{query[i]=Number(input.value);output.value=input.value;output.textContent=input.value;update(true);});
       label.append(caption,input);sliders.append(label);sliderInputs.push({input,output});
     });
@@ -34,23 +34,23 @@
     repeat.append(check,el('span','','문서 A의 본문 전체를 두 번 반복하기 · 두 좌표 ×2'));
     const reset=btn('처음 값으로',()=>{query=[1,1];scaleA=1;selected='a';syncControls();update(true);});reset.className='vsm-reset';reset.dataset.vsmControl='reset';
     controls.append(presetBox,sliders,repeat,reset);
-    const documents=el('section','vsm-documents'),documentCards=el('div','vsm-document-grid');documents.append(el('h4','','어떤 단어를 세었나요?'),el('p','','문서 제목은 식별용입니다. 아래 본문에서만 정확히 같은 용어를 세며, 다른 단어는 이 두 축에 넣지 않습니다.'),documentCards);
+    const documents=el('section','vsm-documents'),documentCards=el('div','vsm-document-grid');documents.append(el('h4','','어떤 단어를 세었나요?'),el('p','','문서 제목은 세지 않습니다. 본문에서 “로봇”과 “검색”이 나온 횟수만 세어 (로봇, 검색) 순서의 숫자로 적습니다.'),documentCards);
     const docButtons=[];
     core.documents.forEach(d=>{
       const card=btn('',()=>{selected=d.id;update(true);});card.className='vsm-document';card.dataset.vsmDocument=d.id;
       card.append(el('strong','',d.label),el('span','vsm-document-text',d.text));
       const counts=el('span','vsm-counts');card.append(counts);documentCards.append(card);docButtons.push({button:card,counts,id:d.id});
     });
-    const comparison=el('section','vsm-comparison');comparison.append(el('h4','','기준과 변경 후를 같은 축에서 비교합니다'));
+    const comparison=el('section','vsm-comparison');comparison.append(el('h4','','질문과 문서의 위치·점수를 변경 전후로 비교하기'));
     const plots=el('div','vsm-plots'),beforePlot=el('div'),afterPlot=el('div');plots.append(beforePlot,afterPlot);comparison.append(plots);
     const legend=el('div','vsm-legend');for(const [key,label]of[['a','문서 A'],['b','문서 B'],['c','문서 C'],['q','질의 Q']]){const item=el('span','vsm-key vsm-key-'+key,label);legend.append(item);}comparison.append(legend);
-    const calculations=el('section','vsm-calculations');calculations.append(el('h4','','선택한 문서의 좌표가 점수로 이어집니다'),el('p','','위 문서를 누르면 같은 문서의 변경 전후 계산을 비교합니다. 0.001 단위로 표시하며 순위는 반올림 전 값으로 계산합니다.'));
+    const calculations=el('section','vsm-calculations');calculations.append(el('h4','','선택한 문서의 코사인 점수는 어떻게 계산할까?'),el('p','','위 문서를 누르면 같은 문서의 변경 전후 계산을 비교합니다. 0.001 단위로 표시하며 순위는 반올림 전 값으로 계산합니다.'));
     const calcGrid=el('div','vsm-calc-grid'),beforeCalc=el('div'),afterCalc=el('div');calcGrid.append(beforeCalc,afterCalc);calculations.append(calcGrid);
     const ranking=el('section','vsm-ranking');ranking.append(el('h4','','코사인으로 정렬한 검색 순위'));
     const rankTable=el('div','vsm-rank-table'),meaning=el('div','vsm-meaning');ranking.append(rankTable,meaning);
-    const limits=el('details','vsm-limits');limits.append(el('summary','','같은 좌표라도, 같은 뜻일까요?'));
+    const limits=el('details','vsm-limits');limits.append(el('summary','','단어 횟수가 같아도 어순과 뜻은 다를 수 있습니다'));
     const orderA='로봇 검색',orderB='검색 로봇';
-    limits.append(el('p','',`“${orderA}”와 “${orderB}”은 모두 ${coord(core.tf(orderA))}입니다. 단어를 세기만 하면 순서가 사라집니다. 부정·관계·선택하지 않은 용어도 이 좌표만으로 읽을 수 없습니다.`),el('p','','이 실습의 높은 코사인은 선택한 두 용어의 비중이 비슷하다는 뜻입니다. 이용자에게 실제로 유용한 자료인지는 별도 판단이 필요합니다.'));
+    limits.append(el('p','',`“${orderA}”와 “${orderB}”은 모두 ${coord(core.tf(orderA))}입니다. 단어를 세기만 하면 순서가 사라집니다. 부정·관계·선택하지 않은 용어도 이 좌표만으로 읽을 수 없습니다.`),el('p','','이 실습의 코사인이 높으면 문서에서 센 두 용어의 비율이 검색 질문의 비율과 비슷하다는 뜻입니다. 문서가 실제로 필요한 내용을 담았는지는 따로 읽어 판단해야 합니다.'));
     const source=el('p','vsm-source'),link=el('a','','Salton·Wong·Yang (1975) §1·Fig.1 원문 ↗');link.href='https://userpages.cs.umbc.edu/nicholas/676/papers/p613-salton.pdf#page=2';link.target='_blank';link.rel='noopener noreferrer';source.append(link,document.createTextNode(' · 원문의 3차원 벡터 발상을 두 용어로 다시 그렸습니다. 원문 도판·실험 결과를 복제한 그림이 아닙니다. TF는 §2(PDF p.3).'));
     const live=el('p','vsm-live');live.setAttribute('role','status');live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');
     root.append(nav,stageText,intro,controls,documents,comparison,calculations,ranking,limits,source,live);host.append(root);
@@ -95,11 +95,11 @@
       const top=state.ordered.filter(r=>r.rank===1).map(r=>r.id.toUpperCase()).join('·');
       let explanation;
       if(query.every(v=>v===0))explanation='질의에 두 용어가 모두 없습니다. 내적은 0이지만 코사인은 0이 아니라 미정의입니다. 질의의 길이가 0이므로 비교할 방향이 없어 순위를 표시하지 않습니다.';
-      else if(query[0]===query[1])explanation=`질의의 두 용어 비중이 같습니다. C의 (2, 2)는 같은 방향이라 코사인 1이고, A와 B는 대칭이라 공동 2위입니다. 질의를 같은 배수로 바꾸어도 이 순위는 유지됩니다.`;
-      else explanation=`현재 1위는 ${top}입니다. 질의에서 “${query[0]>query[1]?'로봇':'검색'}”의 비중이 더 커져 그 비중을 더 닮은 문서 쪽으로 질문의 방향이 기울었습니다. 점수는 두 용어 비중의 가까움이며 실제 유용성의 확률이 아닙니다.`;
+      else if(query[0]===query[1])explanation=`질문은 “로봇”과 “검색”을 똑같이 중요하게 봅니다. C에도 두 용어가 각각 2번 나와 비율이 같으므로 코사인 1로 1위입니다. A의 (3, 1)과 B의 (1, 3)은 두 가중치 차이가 서로 반대여서 점수가 같고 공동 2위입니다. 질문의 두 값을 함께 같은 배수로 늘려도 순위는 같습니다.`;
+      else explanation=`현재 1위는 ${top}입니다. 질의에서 “${query[0]>query[1]?'로봇':'검색'}”의 가중치가 더 큽니다. 1위 문서는 두 용어의 비율이 현재 질문에 가장 가깝습니다. 문서에서 센 두 단어의 횟수를 단순히 더해 순위를 정하는 것은 아닙니다. 점수는 이 두 용어를 사용한 비율의 비교값이며, 실제로 유용한 문서일 확률은 아닙니다.`;
       const a=state.rows.find(r=>r.id==='a'),aUnscaled=core.compare(a.base,query);
       meaning.replaceChildren(el('strong','','결과를 이렇게 읽습니다'),el('p','',explanation));
-      if(scaleA===2)meaning.append(el('p','vsm-length-proof',query.every(v=>v===0)?'A의 길이를 두 배로 늘려도 길이 0인 질의의 코사인을 정의할 수 없습니다.':`같은 현재 질의에서 A의 본문 반복 전후: 내적 ${aUnscaled.dot} → ${a.dot}, 문서 길이 ${fmt(aUnscaled.documentNorm)} → ${fmt(a.documentNorm)}, 코사인 ${fmt(aUnscaled.cosine)} → ${fmt(a.cosine)}. 분자·분모가 함께 두 배가 되어 방향과 순위는 그대로입니다.`));
+      if(scaleA===2)meaning.append(el('p','vsm-length-proof',query.every(v=>v===0)?'A의 길이를 두 배로 늘려도 길이 0인 질의의 코사인을 정의할 수 없습니다.':`같은 현재 질의에서 A의 본문 반복 전후: 내적 ${aUnscaled.dot} → ${a.dot}, 문서 길이 ${fmt(aUnscaled.documentNorm)} → ${fmt(a.documentNorm)}, 코사인 ${fmt(aUnscaled.cosine)} → ${fmt(a.cosine)}. A의 “로봇:검색” 비율이 같아 코사인과 순위가 그대로입니다. 계산에서는 분자와 분모가 함께 두 배가 됩니다.`));
       root.dataset.vsmQuery=query.join(',');root.dataset.vsmScale=String(scaleA);root.dataset.vsmSelected=selected;
       root.dataset.vsmResults=JSON.stringify(state.rows.map(r=>({id:r.id,vector:r.vector,dot:r.dot,norm:r.documentNorm,cosine:r.cosine,rank:r.rank})));
       if(announce)live.textContent=`질의 ${coord(query)}. ${query.every(v=>v===0)?'코사인과 순위 미정의.':'현재 1위 '+top+'.'} 문서 A 본문 ${scaleA}회. 선택 문서 ${selected.toUpperCase()}.`;

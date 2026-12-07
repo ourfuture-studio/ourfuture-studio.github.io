@@ -81,7 +81,7 @@
     p.works.forEach((w,index)=>{const b=node('button','',String(w.year));b.type='button';b.style.setProperty('--tag-color',colors[w.track]||colors.foundations);b.setAttribute('aria-label',w.year+'년 '+w.title+' 기록으로 이동');b.addEventListener('click',()=>{const target=panel.querySelectorAll('.person-work')[index];const heading=target.querySelector('h4');heading.tabIndex=-1;heading.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});jumps.append(b);});
     window.AtlasPersonBackground?.render(panel,p.id,id=>byId.get(id));
     panel.append(jumps,node('p','person-intro',p.intro));
-    const heading=node('div','person-timeline-heading');heading.append(node('h3','','연도로 읽는 연구 기록'),node('span','mono','SELECTED WORKS'));panel.append(heading);
+    const heading=node('div','person-timeline-heading');heading.append(node('h3','','연도별 연구와 주요 기록'),node('span','mono','SELECTED WORKS'));panel.append(heading);
     const timeline=node('ol','person-timeline');
     for(const w of p.works){
       const item=node('li','person-work');item.dataset.work=w.id;
@@ -98,7 +98,7 @@
         const b=node('button','work-study-link','핵심·예시·자료 읽기');b.type='button';b.append(node('span','','↗'));
         b.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('atlas:open-work',{detail:{personId:p.id,workId:w.id}})));body.append(b);
       }
-      if(w.eventId){const b=node('button','work-event-link','연구 흐름에서 보기 ↗');b.type='button';b.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('atlas:open-event',{detail:{id:w.eventId}})));body.append(b);}
+      if(w.eventId){const b=node('button','work-event-link','전체 연구 연표에서 보기 ↗');b.type='button';b.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('atlas:open-event',{detail:{id:w.eventId}})));body.append(b);}
       item.append(year,body);timeline.append(item);
     }
     panel.append(timeline,node('p','person-scope-note','표시한 연도는 논문·보고서·발표 등 해당 기록의 연도입니다. 대표 연구를 골라 수록했으며, 연구 기록의 세로선은 연도순 읽기를 뜻합니다.'+(window.AtlasPersonBackground?.get(p.id)?' 인물 관계는 위에서 지도·공동연구·영향 등의 유형과 근거를 따로 표시합니다.':'')));

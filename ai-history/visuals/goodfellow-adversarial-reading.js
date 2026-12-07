@@ -8,7 +8,7 @@
   const source=value=>{const a=el('a','ga-source',value.title+' ↗');a.href=value.url;a.target='_blank';a.rel='noopener noreferrer';return a;};
   const button=(label,fn,attrs)=>{const b=el('button','',label);b.type='button';for(const[k,v]of Object.entries(attrs))b.setAttribute(k,String(v));b.addEventListener('click',()=>{const focused=document.activeElement===b;fn();if(focused&&!b.isConnected){const key=Object.keys(attrs).find(k=>k.startsWith('data-ga-'));if(key)root.querySelector('['+key+'="'+attrs[key]+'"]')?.focus({preventScroll:true});}});return b;};
   function render(){if(disposed)return;root.replaceChildren();Object.assign(root.dataset,{gaView:view,gaObservation:data.observations[observation].id,gaStep:data.steps[step].id,gaCase:data.comparisons[comparison].id});
-   const intro=el('div','ga-intro');intro.append(el('span','ga-eyebrow','PERCEPTION · GRADIENT · ROBUSTNESS'),el('h4','','배운 판단에서, 약한 방향을 찾아보다'),el('p','','사람에게 비슷한 입력과 모델에게 비슷한 입력은 어떻게 다를까? 원도판의 결과와, 그 약점을 찾고 다시 학습하려던 아이디어를 구분해 읽는다.'));root.append(intro);
+   const intro=el('div','ga-intro');intro.append(el('span','ga-eyebrow','PERCEPTION · GRADIENT · ROBUSTNESS'),el('h4','','입력을 조금 바꿨을 때 예측이 크게 달라지는 방향을 찾는다'),el('p','','사람에게 비슷한 입력과 모델에게 비슷한 입력은 어떻게 다를까? 원도판의 결과와, 그 약점을 찾고 다시 학습하려던 아이디어를 구분해 읽는다.'));root.append(intro);
    const views=el('div','ga-views');for(const[id,title]of[['source','원문 그림 읽기'],['gradient','왜 작은 변화가 쌓일까'],['comparison','공격과 학습의 차이']])views.append(button(title,()=>{view=id;render();},{'data-ga-view':id,'aria-pressed':view===id}));root.append(views);
    const body=el('section','ga-body');
    if(view==='source'){

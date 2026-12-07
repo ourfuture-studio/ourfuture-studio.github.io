@@ -7,7 +7,7 @@ const work={
   "id": "yang-kimi-platform-2025",
   "year": 2025,
   "dateLabel": "2025년 Kimi K2 공개에서 출발 · 2019 연구·2026 현행 서비스 문서와 구분",
-  "title": "Kimi K2·Moonshot AI: 문맥과 도구 사용을 서비스의 작업으로 잇다",
+  "title": "Moonshot AI·Kimi K2: 도구 호출 제안·앱 실행·결과 응답을 구분하다",
   "summary": "Transformer-XL의 문맥 표현과 K2의 도구 궤적·후학습을 비교하고, 모형의 호출 제안·앱의 실제 실행·결과 메시지·사용자 응답을 연결한다. 개인·팀·회사, 공개 가중치와 현행 API를 근거와 시점에 맞춰 구분한다.",
   "type": "기업·연구 개발·모델·서비스·공식 자료",
   "track": "industry",
@@ -45,7 +45,7 @@ const work={
       "visual": {
         "id": "kimi-model-service",
         "navLabel": "문맥·도구·서비스",
-        "title": "기억할 표현과 행동의 궤적, 실행을 맡는 애플리케이션을 잇다",
+        "title": "Kimi K2: 문맥·도구 호출·앱 실행·결과 메시지를 연결하다",
         "caption": "Transformer-XL Fig.2와 Kimi K2 Fig.8, 공식 API의 도구 호출 과정을 참고한 자체 개념도입니다. 모형의 호출 제안과 앱의 실제 실행을 나누고, 직접 정한 수량·문맥 예산을 바꾸어 결과를 살펴보세요. 실제 모델 추론·학습·외부 API 호출은 하지 않습니다."
       },
       "takeaway": {
@@ -140,7 +140,7 @@ const work={
     ]
   }
 };
-person.tagline="긴 문맥과 도구 사용 연구에서, 모델·앱·서비스의 연결로";
+person.tagline="긴 문맥의 상태 재사용과 Kimi K2의 도구 사용 학습";
 person.intro="Transformer-XL에서 긴 문맥을 연결하는 표현을 연구했고, Kimi K2 기여자 명단에 참여가 기록되어 있다. 문맥의 계산과 도구 사용 후학습을 출발점으로 Moonshot AI 팀의 공개 모형과 서비스 경로를 연결해 본다.";
 if(!person.tags.includes('industry'))person.tags.push('industry');person.works.push(work);person.works.sort((a,b)=>a.year-b.year);
 window.ATLAS_YANG_INDUSTRY_REVISION={personId:person.id,workId:work.id,visualId:"kimi-model-service",sourceVersion:'0.49'};

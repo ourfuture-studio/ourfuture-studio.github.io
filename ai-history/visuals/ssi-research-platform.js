@@ -16,7 +16,7 @@
   const exampleToggle=button('작은 사례 접기',()=>{exampleOpen=!exampleOpen;renderExample();},'ssp-example-toggle');exampleToggle.dataset.sspExampleToggle='';
   const example=node('section','ssp-example');example.setAttribute('aria-label','직접 구성한 작은 표현·계산 사례');
   const scope=node('p','ssp-scope'),sources=node('div','ssp-sources'),bridge=node('section','ssp-bridge');
-  bridge.append(node('span','ssp-eyebrow','기존 연구와 인물·기업에서 이어 읽기'),node('h4','','방법의 근거에서, 그 방법을 연구한 사람과 조직으로'),node('p','','공동연구는 원논문으로, 회사 역할·협력은 공식 발표로 확인합니다. ‘비교 읽기’는 다른 접근을 함께 읽는 링크이며 새 회사 협력 관계를 뜻하지 않습니다.'));
+  bridge.append(node('span','ssp-eyebrow','기존 연구와 인물·기업에서 이어 읽기'),node('h4','','SSI의 연구 목표와 관련 연구자·조직'),node('p','','공동연구는 원논문으로, 회사 역할·협력은 공식 발표로 확인합니다. ‘비교 읽기’는 다른 접근을 함께 읽는 링크이며 새 회사 협력 관계를 뜻하지 않습니다.'));
   const links=node('div','ssp-bridge-links');for(const link of core.bridges)links.append(routeLink(link));bridge.append(links);
   root.append(node('span','ssp-eyebrow','LEARNING REPRESENTATIONS / RESEARCH QUESTIONS / ORGANIZATIONS AND CONDITIONS'),tabs,title,intro,drawing,hint,roles,controls,detail,exampleToggle,example,scope,sources,bridge);
   for(const view of core.views){const b=button(view.label,()=>{viewId=view.id;selected=core.select(viewId,view.initial);const index=core.views.indexOf(view);if(index<2){exampleId=core.examples[index].id;choiceId=core.examples[index].choices[0].id;}render();},'ssp-tab');b.dataset.sspView=view.id;tabs.append(b);}

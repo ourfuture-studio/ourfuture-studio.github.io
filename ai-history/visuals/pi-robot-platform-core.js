@@ -668,7 +668,7 @@
       "filter": "industry"
     }
   ],
-  "title": "Physical Intelligence: 빠르게 배우는 모형에서 로봇의 행동과 배포로",
+  "title": "Physical Intelligence: 시각·언어 입력을 로봇의 연속 행동으로 연결하다",
   "personId": "chelsea-finn",
   "workId": "finn-physical-intelligence-2024"
 };

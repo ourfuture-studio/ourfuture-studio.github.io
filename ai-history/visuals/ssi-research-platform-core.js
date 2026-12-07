@@ -651,7 +651,7 @@
       "filter": "industry"
     }
   ],
-  "title": "SSI: 배운 표현을 키우는 연구에서 능력·안전·계산 기반으로",
+  "title": "SSI: 능력·안전 연구 목표와 NVIDIA 협력 발표",
   "personId": "ilya-sutskever",
   "workId": "sutskever-ssi-2024"
 };

@@ -80,7 +80,7 @@
       const stages=node('div','alexnet-stage-controls');stages.setAttribute('role','group');stages.setAttribute('aria-label','특징을 배우는 시각 살펴보기');
       const stageText=node('p','alexnet-stage-text');
       const combine=node('section','alexnet-combine'),learned=node('section','alexnet-learned'),train=node('section','alexnet-train');
-      const architecture=node('section','alexnet-architecture');architecture.setAttribute('aria-label','원문에 따른 층별 구조');architecture.append(node('h4','','부분의 반응을, 다음 층에서 함께 본다'));
+      const architecture=node('section','alexnet-architecture');architecture.setAttribute('aria-label','원문에 따른 층별 구조');architecture.append(node('h4','','여러 층의 특징을 차례로 계산하는 AlexNet 구조'));
       const layerList=node('ol','alexnet-layers');
       for(const [index,item] of config.layers.entries()){
         const li=node('li'),button=node('button','alexnet-layer-button');li.dataset.layer=item.id;li.dataset.kind=item.kind;button.type='button';button.dataset.layer=item.id;

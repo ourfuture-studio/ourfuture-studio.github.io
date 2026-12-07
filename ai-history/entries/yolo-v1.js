@@ -15,7 +15,7 @@
       ],
       visual:{
         id:'yolo-unified',navLabel:'종류와 위치를 함께 예측하다',
-        title:'한 장면의 표현에서, 종류와 위치를 함께 내는 출력으로',
+        title:'전체 이미지에서 종류 점수와 경계 상자를 함께 예측하다',
         caption:'원논문의 아키텍처를 먼저 읽고, 직접 만든 예측표에서 같은 격자 칸의 상자와 종류 점수가 어떻게 연결되는지 살펴봅니다. 점수 문턱과 겹침 처리를 바꾸는 계산은 실제 사진 인식이나 YOLO 학습을 실행한 결과와 구분합니다.',
         architecture:{
           input:'448×448×3',convolutions:24,fullyConnected:2,grid:7,boxesPerCell:2,classes:20,output:'7×7×30',
@@ -31,7 +31,7 @@
         }
       },
       takeaway:{
-        title:'지능의 한 부분을, 함께 배울 수 있는 출력으로 정의하다',
+        title:'물체의 종류와 위치를 같은 신경망의 출력으로 함께 학습한다',
         text:'무엇이 보이는지와 어디에 있는지를 별개의 후속 질문으로만 두지 않고, 같은 시각적 표현에서 함께 예측하게 했다. 어떤 출력을 정하고 어떤 오차로 학습할지가 기계가 익힐 능력과 구조의 제약을 함께 만든다.'
       },
       technical:{
@@ -53,8 +53,8 @@
     },
     keyIdeas:[
       {title:'종류와 위치를 같은 표현에서 함께 예측한다',text:'종류를 알아내는 특징과 좌표를 맞히는 특징을 완전히 따로 만들지 않는다. 이미지 전체에서 얻은 표현을 두 출력에 함께 쓰고, 탐지의 오차로 앞선 연결까지 조정하려 했다.'},
-      {title:'격자는 출력의 책임을 나누는 약속이다',text:'물체 중심이 속한 칸에 책임을 둔다. 같은 칸은 두 상자와 하나의 종류 벡터를 내므로, 상자마다 독립적인20종류 분류기가 달린 구조와 다르다. 이 선택이 단순한 출력과 가까운 물체에 대한 제약을 함께 만든다.'},
-      {title:'한 번의 신경망 평가에도, 검출을 고르는 판단은 남는다',text:'망이 함께 낸 후보를 점수로 걸러 내고 겹친 후보를 정리한다. 문턱을 높이면 남는 검출이 줄 수 있고, 겹침 기준을 바꾸면 같은 물체의 중복과 이웃 물체의 제거 사이에 차이가 생긴다.'},
+      {title:'물체 중심이 놓인 격자 칸이 해당 물체의 예측을 담당한다',text:'물체 중심이 속한 칸에 책임을 둔다. 같은 칸은 두 상자와 하나의 종류 벡터를 내므로, 상자마다 독립적인20종류 분류기가 달린 구조와 다르다. 이 선택이 단순한 출력과 가까운 물체에 대한 제약을 함께 만든다.'},
+      {title:'신경망 출력 후 점수 문턱과 겹침 처리로 검출을 고른다',text:'망이 함께 낸 후보를 점수로 걸러 내고 겹친 후보를 정리한다. 문턱을 높이면 남는 검출이 줄 수 있고, 겹침 기준을 바꾸면 같은 물체의 중복과 이웃 물체의 제거 사이에 차이가 생긴다.'},
       {title:'빠른 인식과 정밀한 위치는 함께 검토해야 한다',text:'처리 속도만으로 좋은 탐지를 정의할 수 없다. 작은 물체가 모인 장면, 낯선 배치와 정확한 경계에서의 실패를 구조와 학습 목표에 연결해 읽어야 한다.'}
     ],
     videos:[],
@@ -65,7 +65,7 @@
       {title:'Joseph Redmon · 저자의 논문·공동연구 목록',url:'https://pjreddie.com/',location:'Publications의 초기 YOLO 제목·네 공동저자·CVPR2016 서지와 저자 공개 PDF 연결을 확인했다. 현재 홈페이지를 초기 구현의 보존본이나 당시 실험 실행 결과로 표시하지 않는다.'}
     ]
   };
-  const record={id:'yolo-v1',year:2016,dateLabel:'2015-06-08 초고 · 2016 CVPR 출판',track:'neural',title:'한 장면에서, 종류와 위치를 함께 예측하다',subtitle:'YOLO · You Only Look Once',people:['Joseph Redmon','Santosh Divvala','Ross Girshick','Ali Farhadi'],authorNote:'Redmon·Divvala·Girshick·Farhadi 네 사람의 공동연구다. 인물 카드는 같은 원논문을 공유하며 특정 한 사람의 단독 발명으로 표시하지 않는다.',summary:'이미지 전체에서 얻은 표현으로 물체의 종류와 경계 상자를 함께 예측하도록 탐지를 하나의 신경망 학습 문제로 구성했다.',detail:'24개의 합성곱층과 두 완전연결층이 장면을7×7×30 출력으로 바꾼다. 같은 칸의 상자·신뢰도와 종류의 관계, 함께 학습하는 오차와 공간 제약을 원논문 아키텍처에서 읽는다.',question:content.article.question,visual:'network',sources:[{title:'Redmon 외 · CVPR2016 공식 논문',url:paper},{title:'arXiv · 2015년 초고와2016년 수정',url:preprint}],caveat:'초기 YOLO의 CVPR2016 공식판을 기준으로 한다. 원도판은 Figure3의 내용과 전체 캡션을 보존했다. 아래 고정 예측표·상자·문턱·동률 규칙은 직접 만든 계산이며 실제 YOLO 추론·학습·활성 지도·정확도·속도 시험이 아니다. 정답 IoU를 쓰는 학습 비교와 새 입력의 예측값을 쓰는 추론을 구분한다.',related:['alexnet','imagenet','lenet'],content};
+  const record={id:'yolo-v1',year:2016,dateLabel:'2015-06-08 초고 · 2016 CVPR 출판',track:'neural',title:'YOLO v1 · 하나의 신경망으로 물체의 종류와 위치를 함께 예측하다',subtitle:'YOLO · You Only Look Once',people:['Joseph Redmon','Santosh Divvala','Ross Girshick','Ali Farhadi'],authorNote:'Redmon·Divvala·Girshick·Farhadi 네 사람의 공동연구다. 인물 카드는 같은 원논문을 공유하며 특정 한 사람의 단독 발명으로 표시하지 않는다.',summary:'이미지 전체에서 얻은 표현으로 물체의 종류와 경계 상자를 함께 예측하도록 탐지를 하나의 신경망 학습 문제로 구성했다.',detail:'24개의 합성곱층과 두 완전연결층이 장면을7×7×30 출력으로 바꾼다. 같은 칸의 상자·신뢰도와 종류의 관계, 함께 학습하는 오차와 공간 제약을 원논문 아키텍처에서 읽는다.',question:content.article.question,visual:'network',sources:[{title:'Redmon 외 · CVPR2016 공식 논문',url:paper},{title:'arXiv · 2015년 초고와2016년 수정',url:preprint}],caveat:'초기 YOLO의 CVPR2016 공식판을 기준으로 한다. 원도판은 Figure3의 내용과 전체 캡션을 보존했다. 아래 고정 예측표·상자·문턱·동률 규칙은 직접 만든 계산이며 실제 YOLO 추론·학습·활성 지도·정확도·속도 시험이 아니다. 정답 IoU를 쓰는 학습 비교와 새 입력의 예측값을 쓰는 추론을 구분한다.',related:['alexnet','imagenet','lenet'],content};
   if((window.TIMELINE_DATA||[]).some(e=>e.id===record.id))throw Error('Duplicate early-YOLO timeline record.');
   (window.TIMELINE_DATA=window.TIMELINE_DATA||[]).push(record);
   window.AtlasEntries.register({id:record.id,record:{...record},content});

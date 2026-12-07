@@ -13,7 +13,7 @@
     const detail=node('section','palantir-detail');detail.setAttribute('aria-label','선택한 항목의 입력·역할·출력');detail.setAttribute('aria-live','polite');
     const exampleToggle=button('재고·주문 예시 접기',()=>{showExample=!showExample;renderSelection();},'palantir-example-toggle');exampleToggle.dataset.palantirExample='toggle';
     const example=node('section','palantir-example'),scope=node('p','palantir-scope'),sourceRows=node('div','palantir-source-list'),bridge=node('section','palantir-bridge');
-    bridge.append(node('span','palantir-eyebrow','같은 기업·인프라 목록에서 이어 읽기'),node('h4','','창업과 자본에서, 현장 시스템까지'),node('p','','틸과의 공동창업 관계는 틸 카드로, Anduril의 Lattice와 현장 연결은 러키 카드로 이어집니다. 인물과 회사의 역할을 구분하며 같은 목록을 유지합니다.'));
+    bridge.append(node('span','palantir-eyebrow','같은 기업·인프라 목록에서 이어 읽기'),node('h4','','Palantir 공동창업자·투자자·현장 시스템의 관계'),node('p','','틸과의 공동창업 관계는 틸 카드로, Anduril의 Lattice와 현장 연결은 러키 카드로 이어집니다. 인물과 회사의 역할을 구분하며 같은 목록을 유지합니다.'));
     const bridgeLinks=node('div','palantir-bridge-links');bridgeLinks.append(personLink('피터 틸','peter-thiel'),personLink('팔머 러키','palmer-luckey'),workLink('틸 카드 · 기업·자본·AI 인프라','peter-thiel','thiel-capital-infrastructure-2003'),workLink('러키 카드 · Anduril·Lattice','palmer-luckey','luckey-anduril-2017'));bridge.append(bridgeLinks);
     root.append(node('span','palantir-eyebrow','DATA → BUSINESS CONTEXT → AI → GOVERNED CHANGE'),tabs,title,intro,drawing,hint,roles,controls,detail,exampleToggle,example,scope,sourceRows,bridge);
     for(const view of core.views){const b=button(view.label,()=>{viewId=view.id;selection=core.select(viewId,view.initial);render();},'palantir-tab');b.dataset.palantirView=view.id;tabs.append(b);}

@@ -81,7 +81,7 @@
       let stage='representation',bits=[1,0,1,1,0,1],disposed=false;
       const controls=node('div','backprop-controls');controls.setAttribute('role','group');controls.setAttribute('aria-label','무늬와 내부 표현의 관계 살펴보기');
       const grid=node('div','backprop-grid'),figure=node('figure','backprop-network'),heading=node('figcaption');
-      heading.append(node('span','backprop-kicker','PATTERN → REPRESENTATION'),node('h4','','가운데에서는 무엇을 보게 됐을까?'));
+      heading.append(node('span','backprop-kicker','PATTERN → REPRESENTATION'),node('h4','','은닉층은 어떤 입력 패턴에 반응할까?'));
       const art=node('div','backprop-drawing');
       const pattern=node('div','backprop-inputs');pattern.setAttribute('role','group');pattern.setAttribute('aria-label','여섯 칸 무늬 바꾸기');
       const presets=node('div','backprop-presets');presets.setAttribute('role','group');presets.setAttribute('aria-label','무늬 선택');
@@ -89,7 +89,7 @@
       const inputHint=node('p','backprop-input-hint','칸을 눌러 무늬를 바꿔 보세요. 가운데 점선은 대칭축입니다.');
       figure.append(heading,art,pattern,presets,weightLegend,inputHint);
 
-      const explanation=node('div','backprop-concepts');explanation.append(node('span','backprop-kicker','WHAT WAS TAUGHT'),node('h4','','끝의 정답으로, 안쪽의 기준을 배운다'));
+      const explanation=node('div','backprop-concepts');explanation.append(node('span','backprop-kicker','WHAT WAS TAUGHT'),node('h4','','출력 오차를 줄이면서 은닉층의 연결 가중치를 학습한다'));
       const sections=[];
       function section(group,index,title){const block=node('div','backprop-step');block.dataset.group=group;const body=node('div','backprop-step-body');body.append(node('h5','',title));block.append(node('span','backprop-step-index','0'+index),body);explanation.append(block);sections.push(block);return body;}
       const taught=section('perception',1,'알려 준 것은 대칭 여부'),goal=node('strong','backprop-target');taught.append(goal,node('p','','입력 무늬마다 원하는 최종 답을 준다.'));

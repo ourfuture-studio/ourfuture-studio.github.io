@@ -23,7 +23,7 @@
     const example=node('section','ccp-example');example.setAttribute('aria-label','직접 작성한 원칙 적용 사례');
     const timeline=node('section','ccp-timeline');timeline.setAttribute('aria-label','연구·제품·문서의 시점');
     const scope=node('p','ccp-scope'),sourceRows=node('div','ccp-source-list'),bridge=node('section','ccp-bridge');
-    bridge.append(node('span','ccp-eyebrow','기존 인물·논문·기업 카드에서 이어 읽기'),node('h4','','원칙을 연구한 팀에서, 모델을 배우고 제공하는 기반으로'),node('p','','다리오와 젠슨 황의 기업 기록은 기업·인프라 목록으로 이어집니다. Bai·Kaplan과 원논문은 연구를 읽는 경로로 이동합니다. 인물 카드가 없는 참여자는 선택한 항목의 공식 자료에서 확인할 수 있습니다.'));
+    bridge.append(node('span','ccp-eyebrow','기존 인물·논문·기업 카드에서 이어 읽기'),node('h4','','Constitutional AI 연구와 Claude 학습·서비스의 관계'),node('p','','다리오와 젠슨 황의 기업 기록은 기업·인프라 목록으로 이어집니다. Bai·Kaplan과 원논문은 연구를 읽는 경로로 이동합니다. 인물 카드가 없는 참여자는 선택한 항목의 공식 자료에서 확인할 수 있습니다.'));
     const bridgeLinks=node('div','ccp-bridge-links');
     bridgeLinks.append(personLink('다리오 아모데이','dario-amodei','industry'),eventLink(),personLink('Yuntao Bai','yuntao-bai','all'),personLink('Jared Kaplan','jared-kaplan','all'),workLink('젠슨 황 · NVIDIA·CUDA 상세','jensen-huang','huang-cuda-2006'));
     bridge.append(bridgeLinks);
@@ -74,7 +74,7 @@
     }
     function renderExample() {
       example.replaceChildren();const item=core.example(principleId);example.dataset.ccpPrinciplePanel=principleId;
-      example.append(node('span','ccp-eyebrow','직접 작성한 사례 · 실제 Claude의 응답이나 원논문 예시가 아닙니다'),node('h5','','원하는 행동을, 수정할 사례와 비교할 기준으로 옮기다'));
+      example.append(node('span','ccp-eyebrow','직접 작성한 사례 · 실제 Claude의 응답이나 원논문 예시가 아닙니다'),node('h5','','원하는 답변의 원칙을 정하고 수정·비교할 사례를 만든다'));
       const principles=node('div','ccp-principles');principles.setAttribute('role','group');principles.setAttribute('aria-label','직접 작성한 원칙 선택');
       for(const id of core.principleIds){const principle=core.example(id),choice=button(principle.label,()=>{principleId=id;renderExample();},'ccp-principle');choice.dataset.ccpPrinciple=id;choice.setAttribute('aria-pressed',String(principleId===id));principles.append(choice);}example.append(principles);
       const criterion=node('div','ccp-criterion');criterion.dataset.ccpCriterion=principleId;criterion.append(node('span','ccp-eyebrow','이번에 선택한 기준 · 원문의 직접 인용이 아닌 자체 표현'),node('p','',item.criterion));example.append(criterion);

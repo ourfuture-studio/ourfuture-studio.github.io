@@ -7,8 +7,8 @@
   "id": "finn-physical-intelligence-2024",
   "year": 2024,
   "dateLabel": "2024년 π0 공개를 기준으로 · 2017–2026 연구·모델·API 맥락",
-  "title": "Physical Intelligence: 빠르게 배우는 모형에서 로봇의 행동과 배포로",
-  "summary": "기존 MAML·π0.5 연구 기록을 보존하며 Physical Intelligence의 모델·데이터·로봇 연결과 API 제공 경로를 잇는다. 적응의 시작점, 언어 하위 목표와 연속 행동, 로봇별 실행·평가 조건을 공동 연구와 시점별 원문으로 읽는다.",
+  "title": "Physical Intelligence: 시각·언어 입력을 로봇의 연속 행동으로 연결하다",
+  "summary": "MAML의 빠른 적응, π0.5의 언어 하위 목표·연속 행동과 Physical Intelligence의 로봇별 실행·평가 및 API 제공을 비교한다. 공동연구의 방법과 회사의 제공 경로를 시점별 원문에 따라 구분한다.",
   "type": "기업·연구 조직·모델·제공 경로·공식 자료",
   "track": "industry",
   "people": [
@@ -54,8 +54,8 @@
       "referencesLabel": "연구·회사·제품 원문의 확인 위치",
       "visual": {
         "id": "pi-robot-platform",
-        "navLabel": "연구·조직·현장",
-        "title": "Physical Intelligence: 빠르게 배우는 모형에서 로봇의 행동과 배포로",
+        "navLabel": "MAML·로봇 행동·API",
+        "title": "Physical Intelligence: 시각·언어 입력을 로봇의 연속 행동으로 연결하다",
         "caption": "원논문과 공식 자료를 참고해 직접 그린 역할·관계 그림입니다. 각 항목을 눌러 핵심 아이디어와 근거를 읽고, 직접 구성한 작은 사례에서 가정을 바꾸어 보세요."
       },
       "takeaway": {
@@ -153,8 +153,8 @@
     "videos": []
   }
 };
- person.tagline="새 과제의 빠른 학습에서 시각·언어·로봇 행동과 플랫폼으로";
- person.intro="기존 MAML·π0.5 연구 기록을 보존하며 Physical Intelligence의 모델·데이터·로봇 연결과 API 제공 경로를 잇는다. 적응의 시작점, 언어 하위 목표와 연속 행동, 로봇별 실행·평가 조건을 공동 연구와 시점별 원문으로 읽는다.";
+ person.tagline="MAML의 빠른 적응과 시각·언어 기반 로봇 행동 학습";
+ person.intro="MAML의 빠른 적응, π0.5의 언어 하위 목표·연속 행동과 Physical Intelligence의 로봇별 실행·평가 및 API 제공을 비교한다. 공동연구의 방법과 회사의 제공 경로를 시점별 원문에 따라 구분한다.";
  if(!person.tags.includes('industry'))person.tags.push('industry');
  person.works.push(work);person.works.sort((a,b)=>a.year-b.year);
  window.ATLAS_FINN_REVISION={personId:person.id,workId:work.id,visualId:"pi-robot-platform",sourceVersion:'0.49'};

@@ -3,22 +3,22 @@
 window.AtlasEntries.register({
   id:'lenet',
   record:{
-    title:'시각 피질의 아이디어를, 글자를 읽는 망으로',
+    title:'LeNet-5 · 시각계에서 착안한 구조로 손글씨를 인식하다',
     summary:'생물 시각계의 국소 수용장과 특징 반응의 계층에서 영감을 얻어 망을 구성하고, 글자 정답의 오차로 특징을 찾는 연결값까지 학습했다.',
     detail:'',question:'',
     caveat:'1998년 LeCun·Bottou·Bengio·Haffner의 종합 논문을 다룬다. 원논문의 전체 구조 도판과 직접 만든 설명·계산을 함께 다룬다. 직접 만든 계산은 원래 학습된 LeNet-5의 인식 결과나 성능을 재현하지 않는다.'
   },
   content:{
     article:{
-      question:'생물은 어떻게 보고,\n기계는 그 방식에서 무엇을 배울까?',
+      question:'시각 피질의 국소 수용장과 특징 선택성에서 착안해,\n손글씨를 인식하는 신경망을 어떻게 구성했을까?',
       opening:[
-        'Hubel과 Wiesel은 고양이의 시각 피질에서 시야의 작은 영역에 놓인 선과 경계의 기울기에 따라 반응이 달라지는 뉴런을 연구했다. 이런 국소 수용장과 특징 선택성은 생물의 보는 방식을 신경망의 구조로 옮기는 단서가 됐다.',
+        'Hubel과 Wiesel은 고양이의 시각 피질에서 시야의 국소 영역의 필터 반응에 놓인 선과 경계의 기울기에 따라 반응이 달라지는 뉴런을 연구했다. 이런 국소 수용장과 특징 선택성은 생물의 보는 방식을 신경망의 구조로 옮기는 단서가 됐다.',
         'Fukushima의 Neocognitron은 단순세포·복잡세포의 구상에서 영감을 받아, 특징에 반응하는 층과 그 반응을 모으는 층을 쌓았다. 작은 특징을 찾고, 위치 변화의 영향을 줄이며, 다음 층에서 더 넓은 관계를 다루려는 발상이다.',
         'LeNet은 이 흐름에서 국소 연결·공유 가중치·서브샘플링을 결합한 구조를 쓰고, 문자 정답의 오차를 역전파해 특징을 찾는 연결값까지 학습했다. 시각 시스템에서 가져온 구조의 단서와 경험에서 배우는 방법을 연결한 것이다.'
       ],
       visual:{
-        id:'shared-features',navLabel:'시각에서 신경망으로',
-        title:'시각 피질의 관찰이, 망의 구조가 되기까지',
+        id:'shared-features',navLabel:'시각계의 단서·LeNet 층·필터 계산',
+        title:'시각계에서 착안한 LeNet 층과 5×5 필터의 특징값을 비교하다',
         caption:'먼저 원논문 Fig.2에서 LeNet-5의 전체 층과 연결을 확인하세요. 이어서 시각 피질의 실험과 경로를 살펴보고, 이 관찰이 각 층의 설계에 어떻게 이어지는지 연결합니다.',
         visionSystem:{
           experiment:{
@@ -57,27 +57,27 @@ window.AtlasEntries.register({
                 biological:'생물은 망막에서 빛을 신경 신호로 바꾸어 시각 경로에 전달한다. 위의 망막 표시는 입력이 어디서 시작되는지 비교하는 배경이다.',
                 implementation:'LeNet-5는 32×32 영상의 화소 값을 받는다. 망막의 세포와 회로를 재현한 입력층은 아니다. 준비된 글자 영상에서 인식을 시작하도록 정한 표현이다.',
                 source:{title:'저자 보관본 p.7 · 입력과 Fig.2',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=7'}},
-              {id:'c1',label:'C1',size:'6 × 28 × 28',idea:'국소 특징 찾기',title:'C1 · 작은 영역에서 찾은 특징을 여러 위치에서',visionStage:'v1',kind:'inspired',
-                biological:'시각 피질의 일부 뉴런은 시야의 작은 영역에 놓인 선의 기울기에 선택적으로 반응한다. 국소 수용장과 특징 선택성이 작은 부분에서 특징을 찾는 발상의 단서다.',
+              {id:'c1',label:'C1',size:'6 × 28 × 28',idea:'국소 특징 찾기',title:'C1 · 같은 필터로 여러 위치의 국소 특징 계산',visionStage:'v1',kind:'inspired',
+                biological:'시각 피질의 일부 뉴런은 시야의 국소 영역의 필터 반응에 놓인 선의 기울기에 선택적으로 반응한다. 국소 수용장과 특징 선택성이 작은 부분에서 특징을 찾는 발상의 단서다.',
                 implementation:'각 단위가 입력의 5×5 영역을 본다. 한 지도 안에서는 같은 25개 가중치와 편향을 여러 위치에서 공유하며, 서로 다른 기준을 배우는 6개의 특징 지도를 만든다. 가중치 공유는 망에 넣은 설계 제약이다.',
                 source:{title:'저자 보관본 pp.6–7 · 국소 수용장·공유 가중치와 C1',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=7'}},
-              {id:'s2',label:'S2',size:'6 × 14 × 14',idea:'주변 반응 모으기',title:'S2 · 특징의 정확한 위치를 덜 세밀하게',visionStage:'v1',kind:'inspired',
+              {id:'s2',label:'S2',size:'6 × 14 × 14',idea:'주변 반응 모으기',title:'S2 · 근처 특징값을 모아 위치 해상도 축소',visionStage:'v1',kind:'inspired',
                 biological:'복잡세포의 반응은 선이 수용장 안의 조금 다른 위치에 놓여도 유지되는 경우가 있었다. 주변의 특징 반응을 모아 위치 변화의 영향을 줄인다는 발상이 Neocognitron의 계층과 이어진다.',
                 implementation:'C1의 각 지도에서 2×2 반응을 묶는다. 합에 학습 계수를 곱하고 편향과 비선형 함수를 적용해 14×14로 줄인다. 원래 LeNet의 서브샘플링이며 최대 풀링으로 바꿔 읽지 않는다.',
                 source:{title:'저자 보관본 pp.6–7 · 서브샘플링과 S2',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=7'}},
-              {id:'c3',label:'C3',size:'16 × 10 × 10',idea:'특징들의 관계 결합',title:'C3 · 앞서 찾은 부분 특징을 함께',visionStage:'higher',kind:'inspired',
+              {id:'c3',label:'C3',size:'16 × 10 × 10',idea:'특징들의 관계 결합',title:'C3 · 앞선 특징 지도들을 합성곱으로 결합',visionStage:'higher',kind:'inspired',
                 biological:'작은 특징의 반응을 층을 거치며 결합한다는 계층의 발상이다. 위 그림의 여러 시각 영역은 이 배경을 보여 주며, C3의 특정한 뇌 위치를 가리키지 않는다.',
                 implementation:'선택된 S2 지도들의 5×5 영역을 함께 보아 16개 지도를 만든다. 모든 지도를 전부 연결하지 않는 부분 연결은 파라미터 수와 특징의 다양성을 고려한 설계다.',
                 source:{title:'저자 보관본 pp.7–8 · C3와 Table I',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=7'}},
-              {id:'s4',label:'S4',size:'16 × 5 × 5',idea:'결합한 반응 모으기',title:'S4 · 결합한 특징의 위치 정보도 모아서',visionStage:'higher',kind:'inspired',
+              {id:'s4',label:'S4',size:'16 × 5 × 5',idea:'결합한 반응 모으기',title:'S4 · 결합한 특징값을 모아 위치 해상도 축소',visionStage:'higher',kind:'inspired',
                 biological:'특징을 찾는 단계와 그 반응을 모으는 단계를 반복한다는 계층의 발상을 한 번 더 적용한다. 뇌의 네 번째 시각 영역이라는 뜻의 이름은 아니다.',
                 implementation:'C3의 각 지도에서 2×2 영역을 다시 묶어 16개의 5×5 지도를 만든다. 더 넓은 배치의 특징을 다루면서 위치를 표현하는 공간 크기는 줄어든다.',
                 source:{title:'저자 보관본 p.8 · S4',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=8'}},
-              {id:'c5',label:'C5',size:'120 × 1 × 1',idea:'넓은 특징 조합',title:'C5 · 남은 특징 지도를 넓게 함께',visionStage:'overview',kind:'engineering',
+              {id:'c5',label:'C5',size:'120 × 1 × 1',idea:'넓은 특징 조합',title:'C5 · 앞선 특징 지도의 전체 공간 범위 결합',visionStage:'overview',kind:'engineering',
                 biological:'부분에서 더 넓은 특징 조합으로 나아간다는 계층의 생각을 배경으로 삼는다. 여기서는 C5에 대응하는 특정 고등 시각 영역을 정해 강조하지 않는다.',
                 implementation:'16개 S4 지도 전체에 걸친 5×5 연결로 120개의 1×1 반응을 만든다. 고정된 32×32 입력에서는 완전 연결과 동등하지만 원문은 합성곱층 C5로 설명한다.',
                 source:{title:'저자 보관본 p.8 · C5',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=8'}},
-              {id:'f6',label:'F6',size:'84',idea:'문자 표현 설계',title:'F6 · 문자를 비교할 표현으로',visionStage:'overview',kind:'engineering',
+              {id:'f6',label:'F6',size:'84',idea:'문자 표현 설계',title:'F6 · 문자를 비교할 84개 값 계산',visionStage:'overview',kind:'engineering',
                 biological:'시각계에서 얻은 구조의 단서를 문자인식 과제에 맞추어 이어 가는 부분이다. F6의 84개 단위에 특정한 뇌 영역을 대응시키지는 않는다.',
                 implementation:'C5와 완전히 연결된 84개 단위를 둔다. 84라는 크기는 출력의 기준 벡터를 7×12 문자 비트맵으로 설계한 이유와 연결된다. 뇌 영역의 이름이나 세포 수에서 정한 값이 아니다.',
                 source:{title:'저자 보관본 p.8 · F6와 7×12 기준 코드',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=8'}},
@@ -87,17 +87,17 @@ window.AtlasEntries.register({
                 source:{title:'저자 보관본 p.8 · 유클리드 RBF 출력',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=8'}}
             ]
           },
-          bridge:{title:'층의 구조와, 그 안에서 배울 특징을 함께',text:'이 구조의 학습 가능한 가중치는 글자 정답에서 얻은 오차로 조정한다. 출력 쪽의 오차가 앞선 특징층의 연결 조정에도 쓰이므로, 국소적으로 무엇을 찾고 어떤 조합을 구분에 사용할지도 학습의 대상이 된다.'}
+          bridge:{title:'합성곱 구조를 정하고 필터·연결값은 정답 오차로 학습',text:'이 구조의 학습 가능한 가중치는 글자 정답에서 얻은 오차로 조정한다. 출력 쪽의 오차가 앞선 특징층별 특징 결합 조정에도 쓰이므로, 국소적으로 무엇을 찾고 어떤 조합을 구분에 사용할지도 학습의 대상이 된다.'}
         },
         stages:[
-          {id:'local',label:'작은 영역',text:'한 단위는 작은 이웃 영역을 본다. 가까운 화소들의 관계에서 획 같은 부분 특징을 찾도록 연결 범위를 정했다.'},
-          {id:'shared',label:'같은 기준',text:'어느 위치에서도 같은 필터값을 쓴다. 입력을 옆으로 옮기면 특징 지도의 반응 위치도 따라 움직이는 것을 살펴볼 수 있다.'},
-          {id:'hierarchy',label:'층의 연결',text:'초기 특징을 모으고 다시 결합하면서 더 넓은 영역의 관계를 다룬다. 아래 그림은 논문 Fig.2의 전체 구조이며, 위 계산은 첫 특징 지도의 원리를 살핀 부분이다.'}
+          {id:'local',label:'국소 영역의 필터 반응',text:'한 단위는 작은 이웃 영역을 본다. 가까운 화소들의 관계에서 획 같은 부분 특징을 찾도록 연결 범위를 정했다.'},
+          {id:'shared',label:'필터 가중치 공유',text:'어느 위치에서도 같은 필터값을 쓴다. 입력을 옆으로 옮기면 특징 지도의 반응 위치도 따라 움직이는 것을 살펴볼 수 있다.'},
+          {id:'hierarchy',label:'층별 특징 결합',text:'초기 특징을 모으고 다시 결합하면서 더 넓은 영역의 관계를 다룬다. 아래 그림은 논문 Fig.2의 전체 구조이며, 위 계산은 첫 특징 지도의 원리를 살핀 부분이다.'}
         ],
         scope:'화면의 획과 필터값은 원리를 살펴보도록 직접 정했습니다. LeNet-5의 학습된 가중치나 숫자 인식 결과는 아닙니다.',
         source:{title:'LeCun 외 (1998) · §II.A–B, 저자 보관본 pp.6–8·Fig.2를 바탕으로 재구성',url:'https://leon.bottou.org/publications/pdf/ieee-1998.pdf#page=7'}
       },
-      takeaway:{title:'시각에서 얻은 구조의 단서에, 학습을 연결했다',text:'국소 수용장과 특징 반응의 계층이라는 생물 시각계의 아이디어를 망의 설계에 반영했다. 그 구조 안에서 무엇을 보고 글자를 구분할지는 정답의 오차로 학습한다. LeNet을 이해하는 출발점은 이 연결이다.'},
+      takeaway:{title:'시각계에서 착안한 구조의 연결값을 글자 정답의 오차로 학습했다',text:'국소 수용장과 특징 반응의 계층이라는 생물 시각계의 아이디어를 망의 설계에 반영했다. 그 구조 안에서 무엇을 보고 글자를 구분할지는 정답의 오차로 학습한다. LeNet을 이해하는 출발점은 이 연결이다.'},
       technical:{
         title:'원문의 구조·공유 가중치·화면 계산 더 읽기',
         paragraphs:[
@@ -116,7 +116,7 @@ window.AtlasEntries.register({
     },
     keyIdeas:[
       {title:'획의 정확한 좌표보다, 특징들의 배치를 보려 했다',text:'원문은 위쪽의 가로 획 끝과 모서리, 아래쪽의 세로 획 끝을 함께 보면 숫자 7을 알아볼 수 있다는 예를 든다. 각 특징의 정확한 좌표보다 서로의 대략적인 배치가 인식에 유용하다는 관점이다. 서브샘플링은 위치 정보를 덜 세밀하게 만들어 작은 이동의 영향을 줄이려는 설계다.'},
-      {title:'공유한 기준에는 여러 위치의 학습 신호가 모인다',text:'같은 연결값을 여러 위치에서 사용하므로, 학습할 때도 그 위치들의 기여가 같은 파라미터에 모인다. 위치마다 독립된 필터를 따로 두는 것보다 적은 공유값으로 이미지를 살필 수 있다.'},
+      {title:'같은 필터의 가중치를 여러 위치의 오차로 함께 학습한다',text:'같은 연결값을 여러 위치에서 사용하므로, 학습할 때도 그 위치들의 기여가 같은 파라미터에 모인다. 위치마다 독립된 필터를 따로 두는 것보다 적은 공유값으로 이미지를 살필 수 있다.'},
       {title:'84개의 단위에는 문자 코드의 설계도 담겨 있다',text:'논문은 출력의 기준 벡터를 7×12 문자 비트맵으로 설계해 84개 성분을 썼다. 모양이 닮아 혼동하기 쉬운 문자들의 코드도 비슷하게 두어, 후단의 문맥 판단에 연결하려 했다. F6의 84라는 크기에는 이런 설계 이유가 있다.'},
       {title:'글자를 어디서 자를지도 전체 인식 문제의 일부였다',text:'논문은 잘린 4의 오른쪽을 1로, 잘린 8의 오른쪽을 3으로 볼지 모호한 경우를 든다. 문자 하나씩의 판단과 함께 분할·인식·문맥 모듈을 문자열 전체의 오차로 학습하려는 GTN 구상을 제시한다. 1998년 연구의 범위는 숫자 한 장의 분류보다 넓었다.'}
     ],

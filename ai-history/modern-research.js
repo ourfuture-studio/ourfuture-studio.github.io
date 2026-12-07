@@ -316,7 +316,7 @@
       ['CBOW·Skip-gram 연구 공동저자', 'Negative sampling·구 표현 후속 논문 공동저자'],
       '2013년의 초기 원고와 후속 논문을 구분한다. 후속 논문에는 Ilya Sutskever가 참여했으며 초기 원고와 저자 목록이 다르다.',
       ['word2vec'], { aliases: ['Tomáš Mikolov'] }),
-    profile('ashish-vaswani', 'Ashish Vaswani', '아시시 바스와니', 'Attention을 중심에 둔 시퀀스 구조',
+    profile('ashish-vaswani', 'Ashish Vaswani', '아시시 바스와니', 'Transformer: 어텐션으로 문맥 정보를 결합하는 구조',
       ['2017 Transformer 논문 공동저자'],
       '여덟 공동저자의 Attention Is All You Need를 연결한다. 기존 연표의 Transformer 카드를 재사용하며 attention 자체의 단독 최초 발명으로 소개하지 않는다.',
       ['transformer']),

@@ -104,7 +104,7 @@
       const enabled=new Set(['program','profiles','venues']),stageButtons=[],candidateButtons=new Map(),checkButtons=[],requestSelects=new Map(),sourceInputs=new Map(),sourceCards=new Map();
       const nav=group('웹의 정보에서 조건을 만족하는 조합까지','semweb-stage-controls'),stageText=el('p','semweb-stage-text');
       const connect=el('section','semweb-panel'),sourceGrid=el('div','semweb-sources-grid');
-      connect.append(el('h4','','서로 다른 페이지의 정보를, 연결할 수 있는 기록으로'),el('p','semweb-prose','행사 안내에는 시간과 발표자가, 발표자 페이지에는 이번 발표의 언어가, 장소 안내에는 참여 방식이 적혀 있습니다. 어떤 자료를 함께 읽을지 선택해 보세요.'),sourceGrid);
+      connect.append(el('h4','','웹페이지의 정보를 개념과 관계로 표현한다'),el('p','semweb-prose','행사 안내에는 시간과 발표자가, 발표자 페이지에는 이번 발표의 언어가, 장소 안내에는 참여 방식이 적혀 있습니다. 어떤 자료를 함께 읽을지 선택해 보세요.'),sourceGrid);
       const sourceDetails=el('div','semweb-source-details');
       for(const kind of ['program','profiles','venues']){
         const source=config.sources[kind],card=el('section','semweb-source-card'),label=el('label','semweb-source-toggle'),input=el('input'),head=el('span');input.type='checkbox';input.checked=true;input.dataset.source=kind;head.append(el('strong','',source.label),el('span','',source.description||'직접 작성한 이 보기의 공지 자료'));label.append(input,head);card.append(label);sourceInputs.set(kind,input);sourceCards.set(kind,card);
@@ -116,12 +116,12 @@
       }
       connect.append(el('p','semweb-keypoint','화면의 이름을 비교해 붙이지 않습니다. 행사에서 가리킨 발표자·장소 식별자를 각 출처의 같은 식별자와 연결합니다.'),disclosure('각 페이지의 식별자와 기록 더 보기',sourceDetails));
       const interpret=el('section','semweb-panel'),mappingLabel=el('label','semweb-mapping-toggle'),mappingCheck=el('input'),mappingWords=el('span'),mappingRows=el('div','semweb-mappings');mappingCheck.type='checkbox';mappingCheck.checked=true;mappingCheck.dataset.mapping='enabled';mappingWords.append(el('strong','','분류 이름의 대응을 명시하기'),el('span','','대응을 끄면 다른 이름이 같은 뜻이라고 저절로 판단하지 않습니다.'));mappingLabel.append(mappingCheck,mappingWords);
-      interpret.append(el('h4','','표기가 다른 개념은, 어떤 관계인지 먼저 명시하다'),el('p','semweb-prose','분류 코드가 다르면 글자의 생김새만으로 뜻을 맞추기 어렵습니다. 이 보기에서는 사람이 정한 대응으로 공지의 분류를 요청의 공통 개념에 연결합니다.'),mappingLabel,mappingRows);
+      interpret.append(el('h4','','서로 다른 용어가 같은 개념인지 관계를 명시한다'),el('p','semweb-prose','분류 코드가 다르면 글자의 생김새만으로 뜻을 맞추기 어렵습니다. 이 보기에서는 사람이 정한 대응으로 공지의 분류를 요청의 공통 개념에 연결합니다.'),mappingLabel,mappingRows);
       for(const m of config.mappings){const line=el('div','semweb-mapping-row');line.append(el('div','',pretty(m.from)),el('span','semweb-map-arrow','→'),el('div','',pretty(m.to)));if(m.note)line.append(el('p','',m.note));mappingRows.append(line);}
       const mappingState=el('p','semweb-keypoint'),mappingImpact=el('p','semweb-note');interpret.append(mappingState,mappingImpact,el('p','semweb-note','이 대응은 예시를 위해 사람이 작성했습니다. 온톨로지를 자동 발견하거나 임의의 단어 뜻을 추측하는 기능은 아닙니다.'));
       listen(mappingCheck,'change',()=>{mappingsEnabled=mappingCheck.checked;recompute();});
       const compose=el('section','semweb-panel'),requestGrid=el('div','semweb-request-grid'),requestWindow=el('p','semweb-note'),summary=el('div','semweb-summary'),candidateGrid=group('조건과 근거를 살펴볼 행사 선택','semweb-candidates'),empty=el('p','semweb-empty','행사 시간표가 없어 후보를 구성할 자료가 없습니다. 이것은 행사가 없다는 뜻이 아닙니다.'),result=el('div','semweb-result'),resultHeading=el('h5'),resultStatus=el('strong','semweb-result-status'),join=el('div','semweb-join'),checks=group('각 조건을 판단한 근거 선택','semweb-checks'),proof=el('section','semweb-proof');
-      compose.append(el('h4','','내 조건과 여러 출처의 기록을 함께 읽다'),el('p','semweb-prose','요청을 바꾸고 각 후보가 왜 남거나 제외되는지 살펴보세요. 공지가 빠진 항목은 조건이 틀렸다는 판단과 구분해 표시합니다.'),requestGrid,requestWindow,summary,candidateGrid,empty,result);result.append(resultHeading,resultStatus,join,checks,proof);
+      compose.append(el('h4','','요청 조건을 여러 출처의 기록과 비교해 답을 찾는다'),el('p','semweb-prose','요청을 바꾸고 각 후보가 왜 남거나 제외되는지 살펴보세요. 공지가 빠진 항목은 조건이 틀렸다는 판단과 구분해 표시합니다.'),requestGrid,requestWindow,summary,candidateGrid,empty,result);result.append(resultHeading,resultStatus,join,checks,proof);
       for(const [key,field,title] of [['topics','topic','주제'],['languages','language','발표 언어'],['latestEnds','latestEnd','종료 시각까지'],['modes','mode','참여 방식']]){
         const label=el('label','semweb-request'),select=el('select');select.dataset.request=field;for(const option of config.requestOptions[key]){const o=el('option','',option.label);o.value=String(option.value);select.append(o);}select.value=String(request[field]);label.append(el('span','',title),select);requestGrid.append(label);requestSelects.set(field,select);listen(select,'change',()=>{request[field]=field==='latestEnd'?Number(select.value):select.value;recompute();});
       }

@@ -31,8 +31,8 @@
   }
   const DEFAULT_ZOOM=.6,MIN_ZOOM=.05,MAX_ZOOM=1.6;
   const modelThemes={
-    cnn:{view:()=>window.AtlasCnnView,title:'CNN · 구조로 보는 모델의 변화',selection:'선택한 CNN 모델',countLabel:'개 모델',defaultTarget:'lenet',placeholder:'예: LeNet, ResNet, 잔차, 2016',scopes:[['all','모든 CNN 모델'],['classification','이미지 분류'],['detection','물체 탐지'],['linked','기존 상세 카드가 있는 모델']]},
-    nlp:{view:()=>window.AtlasNlpView,title:'NLP · 언어를 표현하는 방법의 변화',selection:'선택한 NLP 개념·모델',countLabel:'개 개념·모델',defaultId:'distributional-hypothesis',placeholder:'예: 분포 가설, 문서 벡터, Word2Vec, 문맥',scopes:[['all','모든 개념·모델'],['foundations','기초 가설·문서 표현'],['representation','학습하는 단어 벡터'],['sequence','순차 처리·문맥·번역'],['transformer','Transformer 계열'],['linked','기존 상세 카드가 있는 항목']]}
+    cnn:{view:()=>window.AtlasCnnView,title:'CNN · 이미지 처리 구조가 달라진 과정',selection:'선택한 CNN 모델',countLabel:'개 모델',defaultTarget:'lenet',placeholder:'예: LeNet, ResNet, 잔차, 2016',scopes:[['all','모든 CNN 모델'],['classification','이미지 분류'],['detection','물체 탐지'],['linked','기존 상세 카드가 있는 모델']]},
+    nlp:{view:()=>window.AtlasNlpView,title:'NLP · 문서 검색부터 단어 예측·번역까지',selection:'선택한 NLP 개념·모델',countLabel:'개 개념·모델',defaultId:'distributional-hypothesis',placeholder:'예: 분포 가설, 문서 벡터, Word2Vec, 문맥',scopes:[['all','모든 개념·모델'],['foundations','함께 쓰인 말·문서 검색의 기초'],['representation','학습하는 단어 벡터'],['sequence','순차 처리·문맥·번역'],['transformer','Transformer 계열'],['linked','기존 상세 카드가 있는 항목']]}
   };
   const structureTheme=()=>modelThemes[state.map]||null;
   const state={map:'gallery',query:'',track:'all',fromYear:'',toYear:'',scope:'enhanced',edge:'',selectedModel:'',zoom:DEFAULT_ZOOM,active:false};
@@ -137,9 +137,9 @@
     const root=typeof options.root==='string'?document.querySelector(options.root):options.root||document.getElementById('theme-maps-shell');
     if(!root||!window.AtlasThemeMapCore)return null;
     config={...options,root};root.classList.add('theme-maps-shell');root.setAttribute('aria-label','테마별 지도');
-    const heading=el('header','tm-heading');heading.append(el('span','tm-eyebrow','AI 과거와 미래 · 테마별 지도'),el('h2','','테마별로 보는 AI 역사'),el('p','','얼굴과 관계로 인물을 찾고, 구조와 아이디어로 기술을 따라갑니다.'));
+    const heading=el('header','tm-heading');heading.append(el('span','tm-eyebrow','AI 과거와 미래 · 테마별 지도'),el('h2','','테마별로 보는 AI 역사'),el('p','','인물을 눌러 연구 기록을 보고, 기술·CNN·NLP 지도에서 구조와 학습 목표를 비교하세요.'));
     const gallery=el('div','tm-gallery');const counts={};
-    for(const[kind,title,copy]of [['people','인물의 계보','누가 누구를 가르쳤고, 함께 연구했을까요?'],['technology','기술과 아이디어의 계보','계산·논리·학습은 어떻게 이어졌을까요?'],['cnn','CNN 모델의 계보','층을 쌓고, 나누고, 건너뛰며 무엇이 달라졌을까요?'],['nlp','NLP · 표현과 모델','문서·단어·문맥을 어떻게 수치로 표현했을까요?']]){
+    for(const[kind,title,copy]of [['people','인물과 연구 관계','누가 누구를 가르쳤고, 함께 연구했을까요?'],['technology','기술의 변화와 관련 연구','계산·논리·학습은 어떻게 이어졌을까요?'],['cnn','CNN 모델 구조 비교','층의 수, 병렬 경로, 잔차 연결을 모델별로 비교합니다.'],['nlp','NLP · 검색·단어 예측·번역','문서 검색과 단어 예측·번역에서 입력과 학습 목표를 비교합니다.']]){
       const b=btn('','tm-gallery-card',()=>setMap(kind));b.setAttribute('aria-label',title+' 열기');b.append(makePreview(kind),el('h3','',title),el('p','',copy));
       counts[kind]=el('span','tm-gallery-count');b.append(counts[kind],el('span','tm-gallery-action','지도 열기'));gallery.append(b);
     }
@@ -147,7 +147,7 @@
     const panelTop=el('div','tm-panel-top'),panelHeading=el('h3');panelHeading.tabIndex=-1;
     panelTop.append(panelHeading,btn('테마 목록','tm-back',()=>setMap('gallery')));
     const tabs=el('div','tm-map-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','지도 선택');const mapTabs=[];
-    for(const[kind,title]of [['people','인물 계보'],['technology','기술 계보'],['cnn','CNN 모델편'],['nlp','NLP 표현·모델편']]){const b=btn(title,'',()=>setMap(kind));b.dataset.map=kind;tabs.append(b);mapTabs.push(b);}
+    for(const[kind,title]of [['people','인물 관계'],['technology','기술 변화'],['cnn','CNN 모델편'],['nlp','NLP 표현·모델편']]){const b=btn(title,'',()=>setMap(kind));b.dataset.map=kind;tabs.append(b);mapTabs.push(b);}
     const intro=el('p','tm-intro');
     const controls=el('div','tm-controls');
     const query=el('input');query.type='search';query.setAttribute('aria-label','테마 지도에서 검색');query.autocomplete='off';query.addEventListener('input',change);
@@ -275,7 +275,7 @@
     config.root.dataset.map=state.map;
     if(isGallery)return;
     const selectedTheme=structureTheme(),isStructure=!!selectedTheme;ui.workspace.classList.toggle('is-structure',isStructure);ui.structureInspector.hidden=!isStructure;ui.structureInspector.setAttribute('aria-label',selectedTheme?.selection||'선택한 모델·표현');
-    ui.panelHeading.textContent=state.map==='people'?'생각을 잇는 사람들':isStructure?selectedTheme.title:'지능을 구현한 아이디어들';
+    ui.panelHeading.textContent=state.map==='people'?'연구로 연결된 인물들':isStructure?selectedTheme.title:'AI 기술의 주요 연구와 변화';
     ui.intro.textContent=state.map==='people'?'얼굴과 대표 연구 연도를 따라가며 인물 관계를 읽습니다. 인물을 누르면 기존 인물 카드가 열립니다.':isStructure?'항목을 선택하면 표현·구조를 비교하고, 연결된 상세 카드와 원문을 확인합니다.':'기호와 작은 구조도에서 아이디어의 차이를 찾습니다. 연구를 누르면 기존 원문·시각화 카드가 열립니다.';
     disposers.forEach(fn=>fn());disposers=[];ui.stage.replaceChildren();ui.credits.replaceChildren();ui.edgeDetail.hidden=true;
     const invalid=state.fromYear&&state.toYear&&Number(state.fromYear)>Number(state.toYear);
@@ -295,7 +295,7 @@
     for(const kind of legendKinds){const entry=el('span','tm-legend-item');entry.style.setProperty('--tm-edge-color',relationColors[kind]);entry.dataset.kind=kind;entry.append(el('i'),document.createTextNode(relationLabels[kind]));ui.legend.append(entry);}
     ui.reading.textContent=state.map==='people'?'현재 등록된 첫 연구 연도로 정렬하고 기간을 고릅니다. 생몰연도나 영향력 순위가 아닙니다. 선은 출처가 있는 관계이며, 사진 촬영 연도와 연구 연도는 다를 수 있습니다.':'선은 기존 카드에 등록된 함께 읽을 연구입니다. 직접 영향·최초 발명·성능 우열을 뜻하지 않습니다. 작은 그림은 개념 요약이며 전체 모델 아키텍처는 상세 카드에서 읽습니다.';
     if(state.map==='cnn')ui.reading.textContent='모델을 선택하면 구조와 핵심 아이디어를 비교합니다. 실선은 원문에 명시된 설계 배경, 점선은 구조 아이디어의 비교입니다. 연도는 화면의 논문 판본을 기준으로 하며 초고·학회 차이는 선택 패널에 표시합니다. 합성곱은 파랑, 풀링·서브샘플링은 회색, 완전연결은 보라로 그렸습니다.';
-    if(state.map==='nlp')ui.reading.textContent='기초 가설·문서 표현, 단어 벡터, 순차 처리, Transformer의 네 갈래 안에서 연도순으로 배치했습니다. 실선은 원문이 밝힌 참고 배경, 점선은 개념 비교입니다. 분포 가설은 표현을 바라보는 관점이며, VSM·단어 임베딩·문맥 표현을 같은 알고리즘으로 보지 않습니다.';
+    if(state.map==='nlp')ui.reading.textContent='함께 쓰인 말·문서 검색의 기초, 단어 벡터, 순차 처리, Transformer의 네 갈래 안에서 연도순으로 배치했습니다. 실선은 원문이 밝힌 참고 배경, 점선은 개념 비교입니다. 분포 가설은 표현을 바라보는 관점이며, VSM·단어 임베딩·문맥 표현을 같은 알고리즘으로 보지 않습니다.';
     ui.eras.querySelectorAll('button').forEach(b=>{const on=b.dataset.from===String(state.fromYear)&&b.dataset.to===String(state.toYear);b.setAttribute('aria-pressed',String(on));});
     if(state.map==='people'&&window.AtlasPortraits){
       const used=rows.filter(r=>window.AtlasPortraits.resolve({id:r.id,name:r.name,nameKo:r.nameKo}));

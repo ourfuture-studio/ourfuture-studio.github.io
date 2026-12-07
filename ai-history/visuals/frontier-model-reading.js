@@ -10,7 +10,7 @@
    const source=value=>{const a=el('a','fm-source',value.title+' ↗');a.href=value.url;a.target='_blank';a.rel='noopener noreferrer';return a;};
    const personId=options.modelKey==='qwen3'?'junyang-lin':'liang-wenfeng',personName=personId==='junyang-lin'?'린쥔양':'량원펑';
    function render(){if(disposed)return;root.replaceChildren();root.dataset.fmModel=options.modelKey;root.dataset.fmView=view;root.dataset.fmStage=data.stages[stage].id;root.dataset.fmCase=data.comparisons[comparison].id;
-    const intro=el('section','fm-intro');intro.append(el('span','fm-eyebrow','IDEA · ORIGINAL SOURCE'),el('h4','','원도판에서, 지능을 구현하려던 선택을 읽다'),el('p','',data.intro));root.append(intro);
+    const intro=el('section','fm-intro');intro.append(el('span','fm-eyebrow','IDEA · ORIGINAL SOURCE'),el('h4','','원문 도판에서 모델 구조나 학습 절차를 확인한다'),el('p','',data.intro));root.append(intro);
     const nav=el('div','fm-views');for(const[id,label]of[['reading','원자료에서 읽을 지점'],['comparison','조건과 역할 비교'],['connections','이어지는 연구']])nav.append(button(label,()=>{view=id;render();},{'data-fm-view':id,'aria-pressed':view===id}));root.append(nav);
     const body=el('section','fm-body');
     if(view==='reading'){
@@ -21,7 +21,7 @@
      const nav=el('div','fm-case-nav');for(const[i,item]of data.comparisons.entries())nav.append(button(item.title,()=>{comparison=i;render();},{'data-fm-case':item.id,'aria-pressed':comparison===i}));body.append(nav);const item=data.comparisons[comparison];body.append(el('h5','',item.title),el('p','',item.description));
      const wrap=el('div','fm-table-view');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','모델의 조건과 역할 비교, 안에서 가로 이동');const table=el('table'),head=el('tr');head.append(el('th','','읽을 조건·역할'),el('th','','원문에서 확인한 내용'));table.append(head);for(const row of item.rows){const tr=el('tr');tr.append(el('th','',row.label),el('td','',row.value));table.append(tr);}wrap.append(table);body.append(wrap);if(item.source)body.append(source(item.source));
     }else{
-     body.append(el('h5','','아이디어가 달라지는 지점을 함께 읽기'),el('p','','아래 연결은 연구를 비교하며 읽는 경로입니다. 인물 사이의 공동연구나 지도 관계는 각 인물 카드의 근거에서 따로 확인할 수 있습니다.'));
+     body.append(el('h5','','함께 비교할 관련 모델과 연구'),el('p','','아래 연결은 연구를 비교하며 읽는 경로입니다. 인물 사이의 공동연구나 지도 관계는 각 인물 카드의 근거에서 따로 확인할 수 있습니다.'));
      const links=el('div','fm-research-links');for(const item of data.related||[]){const a=el('a','fm-related',item.label+' →');a.href=item.type==='person'?'#person='+item.id:item.type==='work'?'#person='+item.personId+'&work='+item.id:'#event='+item.id;a.dataset.fmRelated=item.id;links.append(a);}body.append(links);
      const person=el('a','fm-related',personName+' 인물·연구 기록 →');person.href='#person='+personId;person.dataset.fmPerson=personId;body.append(person);
     }

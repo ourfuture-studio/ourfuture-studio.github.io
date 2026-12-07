@@ -53,7 +53,7 @@ window.ATLAS_INDUSTRY_PROFILES = [
       },
       {
         id: 'huang-gtc-2025', year: 2025, dateLabel: '2025 · GTC 기조연설',
-        title: '칩과 데이터센터를 함께 설명하는 산업 발표',
+        title: 'GTC 2025·Dynamo: GPU·문맥 캐시·요청 배치를 함께 설계하다',
         summary: 'GTC 2025에서 Huang은 GPU, 연결망, 저장장치 등 AI 계산 기반에 관한 NVIDIA의 제품과 계획을 설명했다. 이는 기업의 기술·사업 발표이며 전망을 실현된 성과와 구분해 읽는다.',
         type: '조직·제품 기록', track: 'foundations',
         people: ['Jensen Huang', 'NVIDIA 개발·제품팀'],

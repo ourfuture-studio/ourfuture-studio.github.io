@@ -5,7 +5,7 @@
  if(!person||person.works.some(w=>w.id==='fei-atlas-world-model-2026'))throw Error('The existing Fei-Fei Li profile and an unapplied2026 record are required.');
  const atlas='https://worldlabs.ai/blog/atlas',release='https://worldlabs.ai/atlas',updates='https://worldlabs.ai/blog',frameboy='https://worldlabs.ai/blog/atlas-realtime',about='https://worldlabs.ai/about';
  const content={article:{
-  question:'사진 한 장의 바깥으로 카메라를 옮길 때,\n이전에 본 공간과 새로 상상한 부분을 어떻게 함께 다룰까?',
+  question:'사진 한 장의 바깥으로 카메라를 옮길 때,\n이전에 관측한 공간과 새로 생성한 부분을 어떻게 함께 다룰까?',
   evidenceLabel:'공식 자료 더 읽기',referencesLabel:'Atlas의 공식 구조 설명·공개 기록·연구 미리보기',
   opening:[
    '사진에 보이는 가림판 뒤에는 무엇이 있을까? 한 장의 영상에는 보이지 않는 면이 있다. 새로운 시점을 만드는 프로그램은 이전에 본 부분의 관계를 유지하면서도 아직 관측하지 않은 부분을 채워야 한다. 이때 그럴듯하게 생성한 모습과 관측으로 확인한 모습은 같은 근거를 갖지 않는다.',
@@ -37,6 +37,6 @@
   {title:'World Labs · 공식 공동설립팀 소개',url:about,location:'2026-11-15 조회. Fei-Fei Li·Justin Johnson·Ben Mildenhall·Christoph Lassner 공동설립. 회사 팀의 모형 성과를 한 사람의 단독 발명으로 귀속하지 않음.'}
  ]};
  person.intro+=' 2026년에는 Atlas의 공간 문맥과 공개 도구를 별도 기록으로 이어 읽는다. 카메라가 붙은 관측을 함께 쓰는 문제, 보이지 않은 부분의 생성과 실제 관측으로 제한되는 부분, 모형의 생성과 렌더러·API의 역할을 나누어 살핀다.';
- person.works.push({id:'fei-atlas-world-model-2026',year:2026,dateLabel:'2026-11-12 Atlas 공개 · 09-01 구조 설명·11-05 연구 미리보기와 구분',title:'Atlas: 관측을 공간 문맥으로 연결하고, 새 시점과3D 세계로 이어가다',summary:'World Labs의2026년 Atlas 구조·공개 도구를 따라, 이미지·카메라·깊이를 함께 쓰려던 아이디어를 읽는다. 직접 만든 가림 장면에서 관측을 모을 때와 최근 한 장만 남길 때의 제약을 비교하고, 생성한 부분과 관측의 근거를 나눈다.',type:'공식 기술·모형·제품 공개',track:'neural',people:['Fei-Fei Li','World Labs Team'],authorNote:'World Labs Team의 공식 기술·제품 자료와 리의 공동설립 역할을 연결한 기록이다. 공동설립자 한 명이 Atlas 전체를 단독 설계·발명했다는 뜻이 아니다.',sources:[{title:'World Labs · Atlas 구조 설명',url:atlas},{title:'World Labs ·2026-11-12공개 기록',url:updates},{title:'World Labs · Atlas 도구·API',url:release}],caveat:'2026년 공식 회사 설명을 바탕으로 한 기록이다. 새 시점의 외관 일관성을 물리 법칙·로봇 행동의 정확성까지 입증한 결과로 확대하지 않는다. 아래 광선·색·가설 비교는 직접 만든 고정 자료이며 Atlas 학습·추론·재구성·API 실행이 아니다.',content});
+ person.works.push({id:'fei-atlas-world-model-2026',year:2026,dateLabel:'2026-11-12 Atlas 공개 · 09-01 구조 설명·11-05 연구 미리보기와 구분',title:'Atlas: 이미지·카메라·깊이를 공간 문맥으로 모아 새 시점을 생성하다',summary:'World Labs의2026년 Atlas 구조·공개 도구를 따라, 이미지·카메라·깊이를 함께 쓰려던 아이디어를 읽는다. 직접 만든 가림 장면에서 관측을 모을 때와 최근 한 장만 남길 때의 제약을 비교하고, 생성한 부분과 관측의 근거를 나눈다.',type:'공식 기술·모형·제품 공개',track:'neural',people:['Fei-Fei Li','World Labs Team'],authorNote:'World Labs Team의 공식 기술·제품 자료와 리의 공동설립 역할을 연결한 기록이다. 공동설립자 한 명이 Atlas 전체를 단독 설계·발명했다는 뜻이 아니다.',sources:[{title:'World Labs · Atlas 구조 설명',url:atlas},{title:'World Labs ·2026-11-12공개 기록',url:updates},{title:'World Labs · Atlas 도구·API',url:release}],caveat:'2026년 공식 회사 설명을 바탕으로 한 기록이다. 새 시점의 외관 일관성을 물리 법칙·로봇 행동의 정확성까지 입증한 결과로 확대하지 않는다. 아래 광선·색·가설 비교는 직접 만든 고정 자료이며 Atlas 학습·추론·재구성·API 실행이 아니다.',content});
  person.works.sort((a,b)=>a.year-b.year);
 })();

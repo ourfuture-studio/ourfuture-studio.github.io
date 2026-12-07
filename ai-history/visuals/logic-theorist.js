@@ -124,7 +124,7 @@
       let stage='substitute',axiomId='1.2',disposed=false;
       const controls=node('div','logic-controls');controls.setAttribute('role','group');controls.setAttribute('aria-label','증명의 구조와 치환 살펴보기');
       const grid=node('div','logic-grid'),structure=node('figure','logic-structure'),heading=node('figcaption');
-      heading.append(node('span','logic-kicker','CANDIDATE'),node('h4','','구조는 단서가 된다'));
+      heading.append(node('span','logic-kicker','CANDIDATE'),node('h4','','목표와 정리의 논리 구조가 비슷한 후보를 찾는다'));
       const target=node('div','logic-target');target.append(node('span','','증명할 정리 2.01'),node('code','',format(goal)));
       const tree=node('div','logic-tree');
       const candidates=node('div','logic-candidates');candidates.setAttribute('role','group');candidates.setAttribute('aria-label','비교할 공리 선택');

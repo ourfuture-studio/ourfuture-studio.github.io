@@ -86,13 +86,13 @@
       const premiseNote=node('p','advice-premise-note');premise.append(label,premiseNote);
 
       const grid=node('div','advice-grid'),scene=node('figure','advice-scene'),sceneTitle=node('figcaption');
-      sceneTitle.append(node('span','advice-kicker','SITUATION'),node('h4','','같은 상황, 기호로 적은 지식'));
+      sceneTitle.append(node('span','advice-kicker','SITUATION'),node('h4','','현재 상황을 사실과 논리식으로 적는다'));
       const art=node('div','advice-map');art.innerHTML=drawing();
       const facts=node('div','advice-facts');
       const factPosition=node('code','','at(I, desk)'),factCar=node('code','advice-car-fact','at(car, home)'),factGoal=node('code','advice-goal','want(at(I, airport))');
       facts.append(factPosition,factCar,factGoal);
       scene.append(sceneTitle,art,facts);
-      const proof=node('div','advice-proof');proof.append(node('span','advice-kicker','REASONING'),node('h4','','알고 있는 것에서 다음 행동으로'));
+      const proof=node('div','advice-proof');proof.append(node('span','advice-kicker','REASONING'),node('h4','','사실과 규칙으로 실행할 행동을 추론한다'));
 
       function step(number,title,group){const row=node('div','advice-step');row.dataset.group=group;const body=node('div','advice-step-body');row.append(node('span','advice-step-index',number),body);body.append(node('h5','',title));proof.append(row);return{row,body};}
       const knowledge=step('01','사실과 목표를 함께 둔다','knowledge');

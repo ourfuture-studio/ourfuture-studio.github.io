@@ -17,8 +17,8 @@
         '더 작은 모델로 옮기는 증류는 또 다른 경로다. R1이 만든 풀이 자료로 Qwen2.5·Llama 계열을 지도 미세조정한다. 큰 R1에 적용한 강화학습을 그대로 작은 모델마다 실행했다는 뜻이 아니다. 이 카드는 2025년 1월 첫 보고서의 세 경로를 구분해 읽는다.'
       ],
       visual:{
-        id:'frontier-model-reading',modelKey:'deepseek-r1',navLabel:'답변 묶음·보상·학습 경로 읽기',
-        title:'R1의 GRPO를, 앞선 DeepSeekMath 원도판과 연결해서 읽기',
+        id:'frontier-model-reading',modelKey:'deepseek-r1',navLabel:'답변 보상·학습 단계 비교',
+        title:'GRPO의 답변별 보상 비교와 R1-Zero·R1·증류의 학습 단계를 살펴보다',
         caption:'표시하는 PPO/GRPO 비교 원도판은 R1 자체의 그림이 아니라, R1이 인용한 2024년 DeepSeekMath Figure 4(PDF p.13)다. R1 v1의 §2.2.1·식(1)–(3)과 §2.3–2.4로 연결해 그 활용과 학습 경로를 읽는다.',
         reading:{
           intro:'먼저 2024년 선행 도판에서 질문 하나가 여러 답변과 보상으로 갈라지는 GRPO 경로를 찾는다. 이어 R1 보고서로 돌아와 어떤 보상을 썼는지, Zero·최종 R1·증류 모델의 학습이 어떻게 다른지 살펴본다. 이 화면에서 답변 생성이나 보상 최적화를 실행하지 않는다.',
@@ -36,7 +36,7 @@
           related:[{id:'deepseek-v3',type:'event',label:'DeepSeek-V3 · 추론 학습의 기초 모델'},{id:'instructgpt',type:'event',label:'InstructGPT · 시범과 보상으로 응답을 조정'}]
         }
       },
-      takeaway:{title:'정답 신호에서 풀이 행동을 배우되, 출발점과 평가 기준을 남긴다',text:'R1의 질문은 완성된 풀이를 모두 모방시키는 것에 그치지 않고, 여러 시도의 결과를 확인하며 풀이 행동을 학습할 수 있는가였다. 최종 시스템은 보상만으로 설명되지 않는다. 기초 모델, 초기 시범, 선별 자료와 일반 응답 학습이 함께 들어간다.'},
+      takeaway:{title:'답변의 보상으로 풀이를 학습하고 기반 모델·학습 단계·평가 조건을 구분한다',text:'R1의 질문은 완성된 풀이를 모두 모방시키는 것에 그치지 않고, 여러 시도의 결과를 확인하며 풀이 행동을 학습할 수 있는가였다. 최종 시스템은 보상만으로 설명되지 않는다. 기초 모델, 초기 시범, 선별 자료와 일반 응답 학습이 함께 들어간다.'},
       technical:{
         title:'최초 보고서의 학습 신호와 증류를 더 읽기',
         paragraphs:[
@@ -54,7 +54,7 @@
     keyIdeas:[
       {title:'풀이를 모두 적어 주는 대신, 결과를 확인하는 신호를 쓴다',text:'확인 가능한 문제에서 여러 답변의 보상을 비교해 생성 정책을 학습한다. 채점할 수 있는 범위가 이 접근의 조건이며 결과 보상이 풀이의 모든 문장을 증명하지는 않는다.'},
       {title:'사전학습과 추론 중심 사후학습은 다른 기여다',text:'R1-Zero도 이미 언어를 학습한 V3-Base에서 시작한다. 초기 SFT를 생략한 실험을 지식·데이터·사람의 설계가 전혀 없는 학습으로 설명하지 않는다.'},
-      {title:'더 작은 모델로의 전달은 자료를 통한 별도 학습이다',text:'증류 모델은 R1이 만든 풀이 자료와 기존 Qwen·Llama 기반을 결합한다. 큰 R1의 구조·가중치·강화학습 이력을 그대로 복제한 모델이 아니다.'}
+      {title:'생성한 풀이 자료로 작은 모델을 별도로 지도학습한다',text:'증류 모델은 R1이 만든 풀이 자료와 기존 Qwen·Llama 기반을 결합한다. 큰 R1의 구조·가중치·강화학습 이력을 그대로 복제한 모델이 아니다.'}
     ],
     videos:[],
     references:[
@@ -64,7 +64,7 @@
       {title:'DeepSeek-R1 · 공식 공개 저장소',url:repo,location:'Introduction·Model Summary·Distill Models 표의 Zero/최종 R1/증류 구분, Qwen2.5와 Llama 기반 모델의 정확한 이름을 대조한다. 현재 설치·추론 안내를 직접 실행한 결과로 제시하지 않는다.'}
     ]
   };
-  const record={id:'deepseek-r1',year:2025,dateLabel:'2025-01-22 · 최초 보고서 v1',track:'neural',title:'여러 풀이의 결과를 확인하며, 추론을 더 배우다',subtitle:'DeepSeek-R1 · R1-Zero · GRPO · Distillation',people:['Liang Wenfeng','Daya Guo','Zhihong Shao'],authorNote:'DeepSeek-AI 팀의 공동연구다. v1 Appendix A는 Daya Guo·Zhihong Shao를 core contributors, Wenfeng Liang을 contributors에 기재한다. 연결한 세 이름은 전체 저자 명단이 아니며 창업자 한 사람의 발명으로 표시하지 않는다.',summary:'사전학습된 V3-Base 위에서 여러 답변의 보상을 비교해 추론 행동을 학습했다. 초기 SFT가 없는 R1-Zero, 네 단계의 최종 R1, Qwen·Llama 기반 지도학습 증류를 구분한다.',detail:'2025년 1월 첫 보고서의 GRPO·보상·cold start·선별 자료 SFT·후속 RL과 증류를 읽는다. GRPO 원도판은 2024년 DeepSeekMath Figure 4라는 출처와 시점을 유지한다.',question:content.article.question,visual:'probability',sources:[source,mathSource,{title:'DeepSeek-R1 · 공식 저장소',url:repo}],caveat:'2025년 1월 최초 보고서 v1에 한정한다. GRPO 비교 그림은 R1이 인용한 2024년 DeepSeekMath 원도판이다. R1-Zero의 초기 SFT 생략을 사전학습·사람의 설계 부재로 해석하지 않는다. 출력된 풀이가 실제 내부 사고의 충실한 기록이거나 항상 옳다는 증거는 아니다. 실제 생성·학습·성능 실험을 실행하지 않는다.',related:['deepseek-v3','instructgpt'],content};
+  const record={id:'deepseek-r1',year:2025,dateLabel:'2025-01-22 · 최초 보고서 v1',track:'neural',title:'DeepSeek-R1 · 답변별 보상을 비교해 문제 풀이를 학습하다',subtitle:'DeepSeek-R1 · R1-Zero · GRPO · Distillation',people:['Liang Wenfeng','Daya Guo','Zhihong Shao'],authorNote:'DeepSeek-AI 팀의 공동연구다. v1 Appendix A는 Daya Guo·Zhihong Shao를 core contributors, Wenfeng Liang을 contributors에 기재한다. 연결한 세 이름은 전체 저자 명단이 아니며 창업자 한 사람의 발명으로 표시하지 않는다.',summary:'사전학습된 V3-Base 위에서 여러 답변의 보상을 비교해 추론 행동을 학습했다. 초기 SFT가 없는 R1-Zero, 네 단계의 최종 R1, Qwen·Llama 기반 지도학습 증류를 구분한다.',detail:'2025년 1월 첫 보고서의 GRPO·보상·cold start·선별 자료 SFT·후속 RL과 증류를 읽는다. GRPO 원도판은 2024년 DeepSeekMath Figure 4라는 출처와 시점을 유지한다.',question:content.article.question,visual:'probability',sources:[source,mathSource,{title:'DeepSeek-R1 · 공식 저장소',url:repo}],caveat:'2025년 1월 최초 보고서 v1에 한정한다. GRPO 비교 그림은 R1이 인용한 2024년 DeepSeekMath 원도판이다. R1-Zero의 초기 SFT 생략을 사전학습·사람의 설계 부재로 해석하지 않는다. 출력된 풀이가 실제 내부 사고의 충실한 기록이거나 항상 옳다는 증거는 아니다. 실제 생성·학습·성능 실험을 실행하지 않는다.',related:['deepseek-v3','instructgpt'],content};
   if((window.TIMELINE_DATA||[]).some(row=>row.id===record.id))throw new Error('Duplicate DeepSeek-R1 timeline record.');
   (window.TIMELINE_DATA=window.TIMELINE_DATA||[]).push(record);
   window.AtlasEntries.register({id:record.id,record:{...record},content});

@@ -15,8 +15,8 @@
         '이 카드의 기준은 2024년 12월 기술 보고서 첫 판이다. DeepSeek-AI 팀의 공동연구이며, 창업자 량원펑과 공동 기여자 다마이 다이를 인물 연결의 출발점으로 표시한다. 두 사람이 모든 구성요소를 단독으로 만들었다는 의미는 아니다.'
       ],
       visual:{
-        id:'frontier-model-reading',modelKey:'deepseek-v3',navLabel:'기억·선택·예측을 나누어 읽기',
-        title:'MLA와 MoE의 원도판에서, 다른 계산 부담을 찾아보기',
+        id:'frontier-model-reading',modelKey:'deepseek-v3',navLabel:'문맥 압축·전문가 선택·예측',
+        title:'MLA의 문맥 압축과 MoE의 전문가 선택을 구조도에서 비교하다',
         caption:'기본 아키텍처는 DeepSeek-V3 v1의 Figure 2다. MTP는 같은 보고서의 별도 Figure 3과 §2.2로 연결한다. 버튼은 원자료의 의미와 범위를 바꾸어 읽으며, 실제 모델의 라우팅·활성값·생성을 실행하지 않는다.',
         reading:{
           intro:'Figure 2의 Attention 쪽에서는 과거 토큰을 어떤 형태로 저장하는지, Expert 쪽에서는 현재 토큰에 어느 신경망 부분을 사용하는지 읽는다. 두 선택은 같은 절약 장치가 아니다. MTP는 이 기본 구조에 더한 학습 목표로 따로 살펴본다.',
@@ -33,7 +33,7 @@
           related:[{id:'transformer',type:'event',label:'Transformer · 문맥을 참고하는 기본 구조'},{id:'deepseek-r1',type:'event',label:'DeepSeek-R1 · 기초 모델 위에서 추론을 학습'}]
         }
       },
-      takeaway:{title:'규모를 키우는 일은, 모든 연결을 매번 쓰는 일과 다르다',text:'V3는 언어 예측을 배우는 모델의 크기와 토큰마다 실행할 계산을 나누고, 문맥 저장과 학습 신호도 함께 설계했다. 계산 효율은 구조 하나의 결과가 아니라 메모리·통신·학습 체계가 맞물린 결과로 읽어야 한다.'},
+      takeaway:{title:'전체 매개변수 수와 토큰 하나를 처리할 때 쓰는 매개변수 수를 구분한다',text:'V3는 언어 예측을 배우는 모델의 크기와 토큰마다 실행할 계산을 나누고, 문맥 저장과 학습 신호도 함께 설계했다. 계산 효율은 구조 하나의 결과가 아니라 메모리·통신·학습 체계가 맞물린 결과로 읽어야 한다.'},
       technical:{
         title:'아키텍처·학습·비용을 구분해서 읽기',
         paragraphs:[
@@ -49,7 +49,7 @@
       }
     },
     keyIdeas:[
-      {title:'기억할 표현과 실행할 연결을 나누어 설계한다',text:'MLA는 문맥을 다시 볼 때 남길 정보를, MoE는 현재 토큰에 쓸 연결을 다룬다. 모델이 클수록 두 부담을 구분해 생각할 필요가 있다.'},
+      {title:'MLA는 문맥 저장량을 줄이고 MoE는 토큰별 계산 모듈을 고른다',text:'MLA는 문맥을 다시 볼 때 남길 정보를, MoE는 현재 토큰에 쓸 연결을 다룬다. 모델이 클수록 두 부담을 구분해 생각할 필요가 있다.'},
       {title:'전문가는 사람이 적은 규칙 목록이 아니다',text:'연결주의 모델 안에서 학습되는 부분망이다. 희소한 선택 구조라는 이유만으로 심볼릭 추론이나 사람이 정한 직업별 분업으로 분류하지 않는다.'},
       {title:'기초 모델과 대화 응답은 같은 학습 단계가 아니다',text:'언어 예측으로 만든 표현을 기반으로, 시범과 보상으로 응답을 다듬는다. R1에서는 이 기반 위에서 추론 중심 사후학습을 더 깊게 다룬다.'}
     ],
@@ -60,7 +60,7 @@
       {title:'DeepSeek-V3 · 공식 모델 공개 저장소',url:repo,location:'Introduction·Model Summary·Model Downloads에서 전체/활성 규모, Base와 사후학습 모델, R1 계열 자료를 활용하는 설명을 대조한다. 현재 저장소의 설치 안내를 2024년 실험을 직접 재현한 증거로 사용하지 않는다.'}
     ]
   };
-  const record={id:'deepseek-v3',year:2024,dateLabel:'2024-12-27 · 기술 보고서 v1',track:'neural',title:'모든 연결을 매번 쓰지 않고, 큰 언어모델을 배우다',subtitle:'DeepSeek-V3 · MLA · MoE · MTP',people:['Liang Wenfeng','Damai Dai'],authorNote:'DeepSeek-AI의 공동연구다. Appendix A Research & Engineering에 Wenfeng Liang·Damai Dai를 포함한 팀의 기여가 기재된다. 여기에 연결한 두 인물은 전체 저자 명단이 아니며, 창업자 역할과 각 방법의 단독 발명을 동일시하지 않는다.',summary:'문맥의 키·값을 압축하는 MLA, 토큰별 일부 전문가를 쓰는 MoE, 추가 토큰 예측을 함께 학습하는 MTP로 규모와 실행 계산을 나누어 설계했다.',detail:'2024년 첫 보고서의 Figure 2에서 MLA와 DeepSeekMoE를 읽고, 별도 Figure 3의 MTP와 사전·사후학습을 연결한다. 전체 파라미터와 활성 파라미터, 구조와 시스템 비용을 구분한다.',question:content.article.question,visual:'network',sources:[source,{title:'DeepSeek-V3 · 공식 저장소',url:repo}],caveat:'2024년 12월 arXiv v1에 한정한다. 원도판의 의미를 읽는 화면이며 실제 모델 추론·학습·라우팅 측정은 실행하지 않는다. 일부 파라미터 활성화가 전체 모델의 저장·통신 비용을 없애지는 않는다. 회사 전체 비용·최신 모델의 성능으로 일반화하지 않는다.',related:['transformer','deepseek-r1'],content};
+  const record={id:'deepseek-v3',year:2024,dateLabel:'2024-12-27 · 기술 보고서 v1',track:'neural',title:'DeepSeek-V3 · 토큰마다 일부 전문가 신경망을 선택해 처리하다',subtitle:'DeepSeek-V3 · MLA · MoE · MTP',people:['Liang Wenfeng','Damai Dai'],authorNote:'DeepSeek-AI의 공동연구다. Appendix A Research & Engineering에 Wenfeng Liang·Damai Dai를 포함한 팀의 기여가 기재된다. 여기에 연결한 두 인물은 전체 저자 명단이 아니며, 창업자 역할과 각 방법의 단독 발명을 동일시하지 않는다.',summary:'문맥의 키·값을 압축하는 MLA, 토큰별 일부 전문가를 쓰는 MoE, 추가 토큰 예측을 함께 학습하는 MTP로 규모와 실행 계산을 나누어 설계했다.',detail:'2024년 첫 보고서의 Figure 2에서 MLA와 DeepSeekMoE를 읽고, 별도 Figure 3의 MTP와 사전·사후학습을 연결한다. 전체 파라미터와 활성 파라미터, 구조와 시스템 비용을 구분한다.',question:content.article.question,visual:'network',sources:[source,{title:'DeepSeek-V3 · 공식 저장소',url:repo}],caveat:'2024년 12월 arXiv v1에 한정한다. 원도판의 의미를 읽는 화면이며 실제 모델 추론·학습·라우팅 측정은 실행하지 않는다. 일부 파라미터 활성화가 전체 모델의 저장·통신 비용을 없애지는 않는다. 회사 전체 비용·최신 모델의 성능으로 일반화하지 않는다.',related:['transformer','deepseek-r1'],content};
   if((window.TIMELINE_DATA||[]).some(row=>row.id===record.id))throw new Error('Duplicate DeepSeek-V3 timeline record.');
   (window.TIMELINE_DATA=window.TIMELINE_DATA||[]).push(record);
   window.AtlasEntries.register({id:record.id,record:{...record},content});

@@ -30,12 +30,12 @@
   window.AtlasEntries.register({
     id:'constitutional-ai',
     record:{
-      title:'사람이 쓴 원칙을, AI가 답을 고치는 기준으로 옮기다',
+      title:'Constitutional AI · 사람이 정한 원칙으로 답을 고치고 비교해 학습하다',
       subtitle:'Constitutional AI(헌법적 AI) · 비평·수정과 RLAIF',
       dateLabel:'2022-12-15 · arXiv v1·공식 연구 소개',
       people:['Yuntao Bai','Jared Kaplan','Dario Amodei'],
       authorNote:'51명 공동연구 중 세 인물만 연결했다. 별표는 연락저자 표시이며 전체 저자·기여는 더 읽기와 원문 §7에 있다.',
-      summary:'말로 쓴 기준은 답의 어떤 부분을 바꿀 수 있을까? 원칙을 선택해 초안의 문제 구절, 비평, 수정 답과 응답 쌍의 비교를 연결한다.',
+      summary:'사람이 정한 원칙으로 초안의 문제 구절을 비평하고 수정한 답을 학습에 사용한다. 원칙에 따른 응답 쌍의 비교 판단은 선호 학습 자료로 구분한다.',
       detail:'',question:'',
       related:['instructgpt','chatgpt','ltn'],
       sources:[{title:'Bai 외 · Constitutional AI: Harmlessness from AI Feedback · arXiv v1',url:paper},{title:'Anthropic · 2022-12-15 공식 연구 소개',url:announcement},{title:'공식 논문 보조 자료 · prompts / evals / samples',url:repository}],
@@ -50,7 +50,7 @@
           '사람이 쓴 기준을 AI가 많은 응답에 적용하게 하려는 발상이다. 유용성의 인간 피드백은 계속 사용했다. 원칙의 선택과 적용 결과를 함께 살펴야 하며, 원칙을 적었다는 사실만으로 모든 상황에서 그 기준을 지킨다고 결론 내릴 수는 없다.'
         ],
         visual:{
-          id:'constitutional-feedback',navLabel:'원칙에서 학습 자료로',
+          id:'constitutional-feedback',navLabel:'원칙별 수정·선호 비교',
           title:'같은 초안을, 서로 다른 원칙으로 검토하다',
           caption:'직접 쓴 두 원칙을 바꾸며 문제 구절과 준비된 비평·수정 답을 읽어 보세요. 이어 같은 응답 쌍을 비교해, 답을 고치는 자료와 선호를 배우는 자료의 차이를 살펴봅니다.',
           stages:[
@@ -91,7 +91,7 @@
           scope:'직접 정한 원칙과 문장을 연결해 읽는 화면이다. 표기한 비평·수정·선호는 준비된 자료이며 실제 AI 출력, 학습된 점수, 인간 평가 결과로 표시하지 않는다. 학습 단계 사이의 자료 흐름을 보여 주되 원논문의 훈련이나 성과를 재현하지 않는다.',
           source:at(5,'§1.2 · 원칙을 매개로 한 두 단계')
         },
-        takeaway:{title:'원칙의 문장과, 그 문장을 적용한 판단을 함께 살피다',text:'같은 답도 어떤 표현을 문제 삼고 어떤 대안을 남기는지에 따라 달라진다. 원칙은 검토의 출발점이며 그 적용 결과도 검토 대상이다. 비평을 읽을 수 있다는 사실과 그 비평이 옳다는 판단을 구분하면, 응답을 수정하는 자료와 선호를 배우는 자료가 무엇을 담는지 더 분명해진다.'},
+        takeaway:{title:'원칙에 따른 수정 답과 응답 비교를 서로 다른 학습 자료로 쓴다',text:'같은 답도 어떤 표현을 문제 삼고 어떤 대안을 남기는지에 따라 달라진다. 원칙은 검토의 출발점이며 그 적용 결과도 검토 대상이다. 비평을 읽을 수 있다는 사실과 그 비평이 옳다는 판단을 구분하면, 응답을 수정하는 자료와 선호를 배우는 자료가 무엇을 담는지 더 분명해진다.'},
         technical:{
           title:'원문 범위와 학습 자료를 더 읽기',
           paragraphs:[

@@ -19,7 +19,7 @@ Object.assign(w,{
       "visual": {
         "id": "detail-musk-xai-spacex-2026",
         "navLabel": "인수·물리 조건·계획",
-        "title": "회사의 결합과, 계산을 운영할 조건은 다른 단계다",
+        "title": "SpaceX·xAI: 인수 기록과 궤도 계산의 전력·방열 조건을 구분하다",
         "caption": "xAI의 인수 공지와 SpaceX2026-06 원문 PDF의 사업·통합 위험·궤도 계산 계획을 참고해 직접 그렸습니다. 궤도 부분의 선은 회사가 제안한 연결이며 운영 중인 AI 위성망의 배선도가 아닙니다. 역할과 조건을 눌러 원문 위치를 확인하세요."
       },
       "takeaway": {

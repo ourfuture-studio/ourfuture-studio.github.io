@@ -16,7 +16,7 @@
     const timeline=node('section','grok-cs-timeline');timeline.setAttribute('aria-label','발표 시점별 기록');
     const toggle=button('요청 구조 예시 접기',()=>{showExample=!showExample;renderSelection();},'grok-cs-example-toggle');toggle.dataset.grokExample='toggle';
     const example=node('section','grok-cs-example'),scope=node('p','grok-cs-scope'),sources=node('div','grok-cs-source-list'),bridge=node('section','grok-cs-bridge');
-    bridge.append(node('span','grok-cs-eyebrow','기존 인물·기업 카드에서 이어 읽기'),node('h4','','xAI의 학습 시스템에서, NVIDIA의 병렬 계산 기반으로'),node('p','','머스크 카드의 조직·제품 기록과 황 카드의 GPU·CUDA 기록을 연결합니다. 아래 인물과 상세 카드로 이동해도 기업·인프라 목록이 유지됩니다.'));
+    bridge.append(node('span','grok-cs-eyebrow','기존 인물·기업 카드에서 이어 읽기'),node('h4','','xAI의 모델 학습과 NVIDIA GPU의 역할'),node('p','','머스크 카드의 조직·제품 기록과 황 카드의 GPU·CUDA 기록을 연결합니다. 아래 인물과 상세 카드로 이동해도 기업·인프라 목록이 유지됩니다.'));
     const links=node('div','grok-cs-bridge-links');links.append(personLink('일론 머스크','elon-musk'),personLink('젠슨 황','jensen-huang'),workLink('젠슨 황 · NVIDIA·CUDA 상세','jensen-huang','huang-cuda-2006'));bridge.append(links);
     root.append(node('span','grok-cs-eyebrow','COMPUTE + NETWORK + OPERATIONS → LEARNED MODEL → RESPONSE SERVICE'),tabs,title,intro,drawing,hint,roles,controls,detail,timeline,toggle,example,scope,sources,bridge);
     for(const v of core.views){const b=button(v.label,()=>{viewId=v.id;selected=core.select(viewId,v.initial);render();},'grok-cs-tab');b.dataset.grokView=v.id;tabs.append(b);}

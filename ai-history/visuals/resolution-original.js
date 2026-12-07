@@ -13,7 +13,7 @@
    const listen=(n,type,fn)=>{n.addEventListener(type,fn);listeners.push(()=>n.removeEventListener(type,fn));};
    const button=(label,fn,action)=>{const b=el('button','',label);b.type='button';if(action)b.dataset.rrAction=action;b.addEventListener('click',fn);return b;};
    for(const item of [...config.stages,{id:'paper',label:'원문 C1–C9를 계산하다'}]){const b=button(item.label,()=>{view=item.id;update();});b.dataset.rrView=item.id;nav.append(b);}
-   intro.append(el('span','rr-kicker','원문의 세 추론 · 선택 → 단일화 → 남은 절'),el('h4','','한 쌍을 지우는 것보다 넓은, 원문의 resolution'),el('p','','원문 Example 2의 C7은 음 리터럴 두 개와 양 리터럴 한 개를 함께 같은 원자로 맞춥니다. 필요한 치환을 구하고, 선택하지 않은 자리에도 그 치환을 적용해 새 절을 얻습니다. 이 계산을 C8과 C9까지 이어 빈 절에 도달하는지 확인합니다.'));
+   intro.append(el('span','rr-kicker','원문의 세 추론 · 선택 → 단일화 → 남은 절'),el('h4','','원문의 절과 단일화 과정을 따라 resolution을 계산한다'),el('p','','원문 Example 2의 C7은 음 리터럴 두 개와 양 리터럴 한 개를 함께 같은 원자로 맞춥니다. 필요한 치환을 구하고, 선택하지 않은 자리에도 그 치환을 적용해 새 절을 얻습니다. 이 계산을 C8과 C9까지 이어 빈 절에 도달하는지 확인합니다.'));
    root.append(nav,intro,paper,legacy);host.append(root);
    const cleanup=window.AtlasVisuals.get('resolution-refutation').mount(legacy,config);
    function resetSelection(){if(step){const p=path.example.plans[step-1];leftSelection=[...p.leftSelection];rightSelection=[...p.rightSelection];}else{leftSelection=[];rightSelection=[];}expanded=false;}
