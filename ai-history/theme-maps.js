@@ -3,7 +3,7 @@
   'use strict';
   const labels={neural:'연결주의 AI',symbolic:'심볼릭 AI',hybrid:'결합 연구',foundations:'기초·다른 연구',industry:'기업·인프라',unknown:'다른 연구'};
   const relationLabels={advisor:'지도 관계',collaboration:'공동연구',influence:'영향',cofounder:'공동창업',debate:'논쟁',institution:'기관 인연',related:'함께 읽을 연구','cnn-citation':'원문에 명시된 설계 배경','cnn-comparison':'구조 아이디어 비교','nlp-citation':'원문에 명시된 참고·설계 배경','nlp-comparison':'개념·표현 방식 비교'};
-  const relationColors={advisor:'#2c6fb7',collaboration:'#697586',influence:'#739b9b',cofounder:'#8b739f',debate:'#b5785a',institution:'#7b8d70',related:'#9baabd','cnn-citation':'#2c6fb7','cnn-comparison':'#9baabd','nlp-citation':'#2c6fb7','nlp-comparison':'#9baabd'};
+  const relationColors={advisor:'var(--tm-accent)',collaboration:'var(--tm-muted)',influence:'var(--tm-art-teal)',cofounder:'var(--tm-art-purple)',debate:'var(--tm-art-orange)',institution:'var(--tm-gold)',related:'var(--tm-art-line)','cnn-citation':'var(--tm-accent)','cnn-comparison':'var(--tm-art-line)','nlp-citation':'var(--tm-accent)','nlp-comparison':'var(--tm-art-line)'};
   // Presentation aliases never decide which records exist or where a card opens.
   const shortTitles={
     'turing-computable-numbers':'튜링 계산 모형','turing-ace-proposal':'ACE · 범용 계산기 설계','turing-intelligent-machinery':'비조직 기계와 학습','turing-computing-machinery':'튜링 테스트',
@@ -117,7 +117,7 @@
     if(modelThemes[kind]?.view()?.preview)return modelThemes[kind].view().preview();
     const preview=el('div','tm-preview tm-preview-'+kind);preview.setAttribute('aria-hidden','true');
     const graphic=svg('svg',{viewBox:'0 0 360 156',focusable:'false'});
-    const line=(x1,y1,x2,y2)=>graphic.append(svg('path',{d:`M${x1} ${y1} V${(y1+y2)/2} H${x2} V${y2}`,stroke:'#a6b7ca','stroke-width':2,fill:'none'}));
+    const line=(x1,y1,x2,y2)=>graphic.append(svg('path',{d:`M${x1} ${y1} V${(y1+y2)/2} H${x2} V${y2}`,stroke:'var(--tm-art-line)','stroke-width':2,fill:'none'}));
     line(78,50,180,103);line(281,50,180,103);line(78,50,281,50);preview.append(graphic);
     const entries=kind==='people'?[['geoffrey-hinton','힌턴'],['ilya-sutskever','수츠케버'],['alex-krizhevsky','크리제프스키']]:[['transformer','Attention'],['backprop','Gradient'],['deepproblog','Logic']];
     const locs=[[31,14],[235,14],[133,88]];
@@ -200,20 +200,20 @@
     const supported=new Set(['lambda','tape','threshold','gradient','conv','attention','memory','graph','logic','reward','network','hybrid']);
     let kind=supported.has(row.mapGlyph)?row.mapGlyph:/deep.*problog|nscl|hybrid|ltn|kbann|cilp/.test(k)?'hybrid':/church|lambda/.test(k)?'lambda':/turing|comput|계산모형/.test(k)?'tape':/backprop|gradient/.test(k)?'gradient':/perceptron|mcculloch/.test(k)?'threshold':/lenet|alexnet|conv|cnn|yolo|시각/.test(k)?'conv':/reinforce|rlhf|instruct|constitutional|feedback|보상/.test(k)?'reward':/transformer|attention|bert|gpt|qwen|어텐션/.test(k)?'attention':/lstm|seq2seq|recurrent|기억/.test(k)?'memory':/ontology|rdf|sparql|semantic|owl|온톨로지/.test(k)?'graph':/logic|prolog|resolution|strips|advice|논리|증명/.test(k)?'logic':'network';
     const s=svg('svg',{viewBox:'0 0 112 80','aria-hidden':'true',focusable:'false',fill:'none'});
-    const path=(d,c='#8c9fb5',w=1.8)=>s.append(svg('path',{d,stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
-    const box=(x,y,w,h,c='#2c6fb7',fill='none')=>s.append(svg('rect',{x,y,width:w,height:h,rx:2,stroke:c,'stroke-width':1.6,fill}));
-    const dot=(x,y,r=4,c='#2c6fb7')=>s.append(svg('circle',{cx:x,cy:y,r,fill:c}));
-    const text=(x,y,t,size=12)=>{const n=svg('text',{x,y,'text-anchor':'middle',fill:'#2c6fb7','font-size':size,'font-family':'sans-serif'});n.textContent=t;s.append(n);};
-    if(kind==='lambda'){text(55,33,'λx.f(x)',21);path('M19 55 H92 L86 50 M92 55 L86 60','#2c6fb7');text(55,75,'f',12);}
-    else if(kind==='threshold'){dot(9,18);dot(9,60);path('M14 18 L49 39 M14 60 L49 39');s.append(svg('circle',{cx:61,cy:39,r:13,stroke:'#2c6fb7','stroke-width':2}));text(61,44,'Σ',16);path('M75 39 H105 L99 34 M105 39 L99 44','#2c6fb7');path('M83 57 H91 V49 H102','#2c6fb7');}
-    else if(kind==='gradient'){for(const[x,y]of [[12,20],[12,52],[55,10],[55,36],[55,62],[99,36]])dot(x,y,4);for(const y of [20,52])for(const yy of [10,36,62])path(`M12 ${y} L55 ${yy}`);for(const y of [10,36,62])path(`M55 ${y} L99 36`);path('M99 73 H13 L19 67 M13 73 L19 79','#2c6fb7',2);text(67,78,'∂L',11);}
-    else if(kind==='tape'){for(let i=0;i<4;i++){box(7+i*24,15,24,24,i===1?'#2c6fb7':'#9aaabe');text(19+i*24,32,['1','0','1','…'][i],12);}path('M43 41 V53');box(29,54,29,21);text(43,69,'q');path('M65 64 H101 L96 59 M101 64 L96 69','#2c6fb7');}
-    else if(kind==='conv'){for(let i=0;i<4;i++)box(7+i*20,15+i*5,15,49-i*9,i===0?'#2c6fb7':'#9aaabe');path('M88 39 H102');dot(103,24,3);dot(103,54,3);path('M91 39 L103 24 M91 39 L103 54');}
-    else if(kind==='attention'){for(let i=0;i<3;i++){box(7+i*35,6,28,20);text(21+i*35,20,['Q','K','V'][i],11);}path('M21 28 L56 38 M56 28 V38 M91 28 L56 38');for(let r=0;r<3;r++)for(let c=0;c<4;c++)box(24+c*17,43+r*10,13,7,r===c?'#2c6fb7':'#aab8c7',r===c?'#2c6fb7':'none');}
-    else if(kind==='memory'){path('M3 22 H108 L102 17 M108 22 L102 27','#2c6fb7',2);box(44,10,23,24);text(56,27,'c');box(17,53,23,20);text(29,68,'i');box(79,53,23,20);text(91,68,'o');path('M29 51 V40 H55 V35 M91 24 V51');}
+    const path=(d,c='var(--tm-art-line)',w=1.8)=>s.append(svg('path',{d,stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    const box=(x,y,w,h,c='var(--tm-accent)',fill='none')=>s.append(svg('rect',{x,y,width:w,height:h,rx:2,stroke:c,'stroke-width':1.6,fill}));
+    const dot=(x,y,r=4,c='var(--tm-accent)')=>s.append(svg('circle',{cx:x,cy:y,r,fill:c}));
+    const text=(x,y,t,size=12)=>{const n=svg('text',{x,y,'text-anchor':'middle',fill:'var(--tm-accent)','font-size':size,'font-family':'sans-serif'});n.textContent=t;s.append(n);};
+    if(kind==='lambda'){text(55,33,'λx.f(x)',21);path('M19 55 H92 L86 50 M92 55 L86 60','var(--tm-accent)');text(55,75,'f',12);}
+    else if(kind==='threshold'){dot(9,18);dot(9,60);path('M14 18 L49 39 M14 60 L49 39');s.append(svg('circle',{cx:61,cy:39,r:13,stroke:'var(--tm-accent)','stroke-width':2}));text(61,44,'Σ',16);path('M75 39 H105 L99 34 M105 39 L99 44','var(--tm-accent)');path('M83 57 H91 V49 H102','var(--tm-accent)');}
+    else if(kind==='gradient'){for(const[x,y]of [[12,20],[12,52],[55,10],[55,36],[55,62],[99,36]])dot(x,y,4);for(const y of [20,52])for(const yy of [10,36,62])path(`M12 ${y} L55 ${yy}`);for(const y of [10,36,62])path(`M55 ${y} L99 36`);path('M99 73 H13 L19 67 M13 73 L19 79','var(--tm-accent)',2);text(67,78,'∂L',11);}
+    else if(kind==='tape'){for(let i=0;i<4;i++){box(7+i*24,15,24,24,i===1?'var(--tm-accent)':'var(--tm-art-line)');text(19+i*24,32,['1','0','1','…'][i],12);}path('M43 41 V53');box(29,54,29,21);text(43,69,'q');path('M65 64 H101 L96 59 M101 64 L96 69','var(--tm-accent)');}
+    else if(kind==='conv'){for(let i=0;i<4;i++)box(7+i*20,15+i*5,15,49-i*9,i===0?'var(--tm-accent)':'var(--tm-art-line)');path('M88 39 H102');dot(103,24,3);dot(103,54,3);path('M91 39 L103 24 M91 39 L103 54');}
+    else if(kind==='attention'){for(let i=0;i<3;i++){box(7+i*35,6,28,20);text(21+i*35,20,['Q','K','V'][i],11);}path('M21 28 L56 38 M56 28 V38 M91 28 L56 38');for(let r=0;r<3;r++)for(let c=0;c<4;c++)box(24+c*17,43+r*10,13,7,r===c?'var(--tm-accent)':'var(--tm-art-line)',r===c?'var(--tm-accent)':'none');}
+    else if(kind==='memory'){path('M3 22 H108 L102 17 M108 22 L102 27','var(--tm-accent)',2);box(44,10,23,24);text(56,27,'c');box(17,53,23,20);text(29,68,'i');box(79,53,23,20);text(91,68,'o');path('M29 51 V40 H55 V35 M91 24 V51');}
     else if(kind==='graph'){for(const[a,b,c,d]of [[20,18,55,10],[20,18,14,61],[20,18,60,44],[55,10,95,25],[60,44,95,25],[60,44,88,68],[14,61,60,44]])path(`M${a} ${b} L${c} ${d}`);for(const[x,y]of [[20,18],[55,10],[14,61],[60,44],[95,25],[88,68]])dot(x,y,5);}
     else if(kind==='logic'){box(5,9,37,23);box(69,9,37,23);text(23,25,'A∨B',11);text(88,25,'¬B',12);path('M23 35 L56 53 L88 35');box(41,53,30,23);text(56,69,'A',13);}
-    else if(kind==='reward'){for(let i=0;i<3;i++){box(5,5+i*24,22,18);text(16,18+i*24,['A','B','C'][i],10);}text(61,19,'A > B',11);path('M32 42 H63');s.append(svg('circle',{cx:87,cy:42,r:13,stroke:'#2c6fb7','stroke-width':2}));text(87,47,'r',14);path('M87 57 V71 H49 L54 66 M49 71 L54 76');}
+    else if(kind==='reward'){for(let i=0;i<3;i++){box(5,5+i*24,22,18);text(16,18+i*24,['A','B','C'][i],10);}text(61,19,'A > B',11);path('M32 42 H63');s.append(svg('circle',{cx:87,cy:42,r:13,stroke:'var(--tm-accent)','stroke-width':2}));text(87,47,'r',14);path('M87 57 V71 H49 L54 66 M49 71 L54 76');}
     else {const layers=kind==='hybrid'?[[[9,19],[9,61]],[[41,40]],[[84,20],[84,60]]]:[[[10,20],[10,60]],[[52,10],[52,40],[52,70]],[[100,40]]];for(let i=0;i<layers.length-1;i++)for(const a of layers[i])for(const b of layers[i+1])path(`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`);for(const layer of layers)for(const[x,y]of layer)dot(x,y,4);if(kind==='hybrid'){box(74,7,25,26);box(74,47,25,26);text(87,25,'p',12);text(87,65,'q',12);}}
     return s;
   }
@@ -251,7 +251,7 @@
     let shown=0;
     for(const edge of edges){
       const a=map.get(edge.fromId||edge.fromPersonId),b=map.get(edge.toId||edge.toPersonId);if(!a||!b)continue;
-      const kind=edge.kind||'related',color=relationColors[kind]||'#9baabd';let points;
+      const kind=edge.kind||'related',color=relationColors[kind]||'var(--tm-art-line)';let points;
       if(a.x===b.x){const channel=a.x+a.width+12+(shown%3)*4;points=`${a.x+a.width},${a.y+a.height/2} ${channel},${a.y+a.height/2} ${channel},${b.y+b.height/2} ${b.x+b.width},${b.y+b.height/2}`;}
       else{const right=b.x>a.x,channel=right?a.x+a.width+14:a.x-14,ex=b.x+b.width/2,ey=b.y-13;points=`${right?a.x+a.width:a.x},${a.y+a.height/2} ${channel},${a.y+a.height/2} ${channel},${ey} ${ex},${ey} ${ex},${b.y}`;}
       const visible=svg('polyline',{points,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linejoin':'round',class:'tm-edge-line'});

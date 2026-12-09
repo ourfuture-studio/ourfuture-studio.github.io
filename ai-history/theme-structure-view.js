@@ -48,7 +48,7 @@
       const figure=el('figure','tm-cnn-block');figure.append(draw(row),el('figcaption','',value(config.figureCaption,row,'원문에서 재구성한 요약 · 전체 세부 연산을 모두 표시한 그림은 아닙니다')));host.append(figure);
       host.append(el('h5','',value(config.sectionTitle,row,'전체 구조')),el('p','tm-cnn-architecture',row.architecture||row.representation||''));
       const list=el('ol','tm-cnn-stages');for(const stage of arr(row.stages)){
-        const item=el('li');item.style.setProperty('--cnn-stage-color',colors[stage.kind]||colors.conv||'#2c6fb7');
+        const item=el('li');item.style.setProperty('--cnn-stage-color',colors[stage.kind]||colors.conv||'var(--tm-accent)');
         item.append(el('strong','',stage.label+(stage.repeat>1?' × '+stage.repeat:'')),el('span','',value(labels[stage.kind],row,'구조 블록')));list.append(item);
       }host.append(list);
       if(row.limitation)host.append(el('p','tm-cnn-limitation',row.limitation));
