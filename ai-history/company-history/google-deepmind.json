@@ -80,6 +80,24 @@
       "name": "Laurent Sartran",
       "role": "AlphaProof 공동저자",
       "note": "해당 논문 당시의 소속·공동저자 관계로 연결하며 현재 직위나 단독 발명을 뜻하지 않는다."
+    },
+    {
+      "id": "alexander-novikov",
+      "name": "Alexander Novikov",
+      "role": "AlphaEvolve 공동연구 · 초기 시스템 설계·구현",
+      "note": "2025년 백서 pp.22–23 기여 설명. 18명 공동연구 중 선택한 교신저자이며 현재 직위는 뜻하지 않는다."
+    },
+    {
+      "id": "matej-balog",
+      "name": "Matej Balog",
+      "role": "AlphaEvolve 공동연구 · 초기 시스템 설계·구현",
+      "note": "2025년 백서 pp.22–23 기여 설명. 18명 공동연구 중 선택한 교신저자이며 현재 직위는 뜻하지 않는다."
+    },
+    {
+      "id": "pushmeet-kohli",
+      "name": "Pushmeet Kohli",
+      "role": "AlphaEvolve 공동연구 · 연구 프로그램 감독·조정",
+      "note": "2025년 백서 pp.22–23 기여 설명. 18명 공동연구 중 선택한 교신저자이며 현재 직위는 뜻하지 않는다."
     }
   ],
   "connections": [
@@ -450,6 +468,63 @@
       "caveat": "지역·언어·기기와 구독 조건을 당시 발표대로 읽습니다. 제품 이름 변경이 새 모델의 독립적인 발명을 뜻하지 않습니다."
     },
     {
+      "id": "deepmind-alphaevolve-2025",
+      "date": "2025-05-14",
+      "year": 2025,
+      "dateLabel": "2025.05.14 · 최초 공식 발표",
+      "precision": "day",
+      "type": "research",
+      "title": "AlphaEvolve · 프로그램을 실행·평가하며 알고리즘을 탐색하다",
+      "question": "언어모델이 제안한 코드를 실행해 보며 더 나은 알고리즘을 찾을 수 있을까?",
+      "idea": "사람이 초기 프로그램과 검사기를 주고, Gemini가 코드 수정을 제안한다. 실행 평가와 프로그램 데이터베이스의 피드백을 다음 탐색에 다시 사용한다.",
+      "change": "코드의 그럴듯함을 넘어 실행 가능한 정확성·품질 지표로 후보를 검사하는 자동 탐색을 구성했다.",
+      "flow": [
+        {
+          "label": "사람의 문제 정의",
+          "note": "초기 프로그램·평가 기준"
+        },
+        {
+          "label": "후보 코드 제안",
+          "note": "이전 프로그램과 피드백을 문맥으로 사용"
+        },
+        {
+          "label": "실행·평가",
+          "note": "정확성과 비용 등 정한 지표 확인"
+        },
+        {
+          "label": "보관·다음 탐색",
+          "note": "여러 유망 프로그램을 보존"
+        }
+      ],
+      "peopleIds": [
+        "alexander-novikov",
+        "matej-balog",
+        "pushmeet-kohli"
+      ],
+      "peopleNames": [
+        "Alexander Novikov",
+        "Matej Balog",
+        "Pushmeet Kohli",
+        "전체 18명 공동연구"
+      ],
+      "workIds": [
+        "alphaevolve"
+      ],
+      "sources": [
+        {
+          "title": "AlphaEvolve · 최초 발표",
+          "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+          "note": "2025-05-14. arXiv 최초 제출일 2025-06-16과 구분한다."
+        },
+        {
+          "title": "AlphaEvolve · 공식 백서",
+          "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf",
+          "note": "방법 pp.3–8·Figure1/2, 기여 pp.22–23."
+        }
+      ],
+      "caveat": "평가 기준은 사람이 제공한다. 프로그램 후보의 진화와 Gemini 가중치 학습은 다르며 실행 검사 전체를 형식 증명으로 부르지 않는다."
+    },
+    {
       "id": "deepmind-alphaproof-paper-2025",
       "date": "2025-11-12",
       "year": 2025,
@@ -505,6 +580,55 @@
         }
       ],
       "caveat": "2024 최초 발표·2025 온라인 논문·2026 권호 날짜를 구분한다. 형식화와 라이브러리·공리·커널의 전제를 넘는 모든 명제의 참을 보장하는 시스템으로 일반화하지 않는다."
+    },
+    {
+      "id": "deepmind-alphaevolve-impact-2026",
+      "date": "2026-05-07",
+      "year": 2026,
+      "dateLabel": "2026.05.07 · 후속 적용 보고",
+      "precision": "day",
+      "type": "research",
+      "title": "AlphaEvolve · 과학·인프라 적용 사례의 후속 공개",
+      "question": "프로그램 탐색을 실제 과학·계산 시스템의 개선에 어떻게 적용했을까?",
+      "idea": "2025년의 생성·실행·평가·탐색 순환을 유전체 분석, 전력망 최적화, 수학, 계산 인프라 등의 과제에 적용한 사례를 공식 공개했다.",
+      "change": "최초 백서와 같은 날짜의 실험으로 합치지 않고, 적용 분야를 넓힌 별도 후속 기록으로 읽는다.",
+      "flow": [
+        {
+          "label": "새 과제 지정",
+          "note": "자동으로 평가할 수 있는 문제를 정한다."
+        },
+        {
+          "label": "프로그램 후보 탐색",
+          "note": "기존 후보와 평가 피드백을 이용한다."
+        },
+        {
+          "label": "응용별 검증",
+          "note": "각 분야의 조건·기준으로 확인한다."
+        },
+        {
+          "label": "후속 적용 보고",
+          "note": "2026년 조직의 발표 범위를 확인한다."
+        }
+      ],
+      "peopleIds": [
+        "alexander-novikov",
+        "matej-balog",
+        "pushmeet-kohli"
+      ],
+      "peopleNames": [
+        "AlphaEvolve team"
+      ],
+      "workIds": [
+        "alphaevolve"
+      ],
+      "sources": [
+        {
+          "title": "Google DeepMind · 2026 후속 적용 보고",
+          "url": "https://deepmind.google/blog/alphaevolve-impact/",
+          "note": "2026-05-07. 조직의 공식 후속 보고이며 각 적용 결과의 독립 재현을 수행한 것은 아니다."
+        }
+      ],
+      "caveat": "후속 발표의 응용별 수치를 2025년 백서나 현재 화면의 계산 결과로 표시하지 않는다. 개인 기여는 원문에서 명시된 2025년 역할과 구분한다."
     }
   ],
   "orgAliases": [

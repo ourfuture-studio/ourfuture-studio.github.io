@@ -1,24 +1,24 @@
 {
-  "version": "0.85-public.1",
-  "sourceVersion": "0.85-local.1",
-  "events": 61,
+  "version": "0.86-public.1",
+  "sourceVersion": "0.86-local.1",
+  "events": 62,
   "tracks": {
     "neural": 39,
     "symbolic": 13,
-    "hybrid": 9
+    "hybrid": 10
   },
-  "profiles": 285,
-  "curatedProfiles": 99,
-  "uniqueWorks": 121,
+  "profiles": 287,
+  "curatedProfiles": 102,
+  "uniqueWorks": 122,
   "portraits": 43,
-  "backgroundProfiles": 99,
-  "personRelations": 195,
-  "graphRelations": 120,
-  "graphNodes": 127,
-  "graphDefaultRelations": 109,
-  "graphCardLinks": 114,
+  "backgroundProfiles": 102,
+  "personRelations": 201,
+  "graphRelations": 123,
+  "graphNodes": 130,
+  "graphDefaultRelations": 112,
+  "graphCardLinks": 117,
   "graphNodesWithoutCards": 13,
-  "sourceFigures": 92,
+  "sourceFigures": 93,
   "files": {
     ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
     "amazon-deepar-data.js": "f80f7c3231e817279e1d163d317743c97a21c8ccbda1afe14301b224d42040b5",
@@ -184,7 +184,7 @@
     "company-history/anduril.json": "1b659feca6aa4fcc8025d996ba52a2023568d11345b7f29189715d88e19cdc44",
     "company-history/anthropic.json": "f3917b3ea8bb2ee68e43ce861e2493ab1067cb4ab722eb33f85e069686bb4b7a",
     "company-history/deepseek.json": "1348c86497a42fec231895435d17757c1fe6946550aff8a8902f112364706a1f",
-    "company-history/google-deepmind.json": "388e423b07ef3248b016ac684ad2b866863301a5bc7d799aba4ef7ae41e8d746",
+    "company-history/google-deepmind.json": "c53291fc3760369bd9f8603c869169a8f3bdbe924e4d69be0fec4f9497e7f21d",
     "company-history/google.json": "fcdfefc1bd316bd0c001e580c3a36a8da6a9258cd648bd4705489ae82393c7b5",
     "company-history/meta.json": "45d146c349b4c8a38c21181556fc34110f6cbaae4eb060a0ec093b34561f89e5",
     "company-history/netflix.json": "f4fbe45ad00c9f9a01fa014b9f5cba4d89b4e3b7d589277bb9a2a9bcba6667bc",
@@ -281,7 +281,7 @@
     "huang-gtc-2025-detail-data.js": "799690c9e1083fb232d5241af7e3c0ad6f3f946f2d1653682877997fcdcd4107",
     "huang-nvidia-1993-detail-data.js": "2d5d8fce1061f428558cde0cab01de6199b814e33224f2da09bbd7973e7108b6",
     "icon.svg": "308792f9b1a100adae20a63ac10fb0f464a7687b976c597b2c7a6e113b4ccbd7",
-    "index.html": "23647acb0e9a5993bf865ae037136042c91e75ec465c0b8fb504bdcbfa7cbf89",
+    "index.html": "30c5eb48b51a186bcf6462ab62a42fffb58bebbf8bf9755d2e289ca6969ac587",
     "industry-profiles.js": "981e65b7917ecafa9e6dfba7b2f687fb2c5710867b1c0d91ea7b4ab3a962f48d",
     "instructgpt-data.js": "d96522a8c7960567b020f4fb77b19cab52ed9086a0a418e5e8a50a26921de684",
     "karp-aip-2023-detail-data.js": "9e63446555a6fb8d430dd26a7612ec9af20cf5498e5a13a9d78db92d63fb2c16",
@@ -349,7 +349,7 @@
     "PUBLIC-ASSETS.json": "8604dcbd632c16e72d772ecdeb74bb727700d11ee20768bcc3c0f4d947e794ef",
     "public-images.css": "03ffc97d8fa67855edc0649002ab4de06431b203eece9366c9e85db82df61a32",
     "public-images.js": "2574e3ee4d839e811bab4afb4ca490307329718f9d409ee50f7cc8189a66fda3",
-    "README.md": "dba2e728230771ae4b4569e76f87bfeafa29bc794e99a190046a8083cae193e9",
+    "README.md": "fac278a1ab0b2d9c0a3536452324705cfb570a453c1288092e4ab11817e28785",
     "recent-profiles/bengio-2026.js": "c833d233f644de8ed075f58ebe99f4a2df005c16da5a2f14fc53946a2c4b3ea9",
     "recent-profiles/fei-2026.js": "ec7aa900b99d1ad9f41d66e8ab1e14e271217bec3a059dbc41154a6a01388849",
     "recent-profiles/finn-2026.js": "1d9e70b335c33539d898943147fc109c79342e5c5908b98e3ef54480d45c0073",
@@ -710,7 +710,7 @@
     "yang-data.js": "1f53bdc626f878f16a37154bcbab2ef468acc3ccf5357c81e9e27dc86d906a4b",
     "yolo-reference-data.js": "080a42146d1f30a150d5076c2b1e43c9cd1ea18c0edf27f4cb15f355dfef88d7",
     "theme-map-core.js": "58800cdcf924b5e74e1f33a425a52f0e4d4d59633374b8a977ffd0e407f8ef3a",
-    "theme-maps.js": "8b4026e6db1807ba28c48932a62a828bd6610b5f5b6c126256c13a048088a8c6",
+    "theme-maps.js": "3d9c516651929a54af2256f2163a1d8519ac05646cb6007c730a1147ce42543c",
     "theme-maps.css": "0ae8e0b842917f14af507673eb0b0731fa24408a208e8b290a8c235803ec1d90",
     "themes.html": "6cdac7f2d935937a11e76b0ee2ac01e8f376f7b7f8f5197e2f0b3c430b42640e",
     "theme-cnn-data.js": "3d6b0711322ce7c6e98912df1c32f7c49dd65df6652f9b61cb14ed6239e3772c",
@@ -728,18 +728,25 @@
     "visuals/document-vector-space.js": "03e3fd0a239d934b246dd9d6940bb25bec0674007785380cecd48b476b2abc15",
     "nlp-foundation-records.js": "49d00f0493d11dc8bbcab236a3f2bc49bf8e2555690cf4ded3394eb5f2dbd1bd",
     "visuals/distributional-environments.css": "40e9d4fafea8109c0c2c7b1861f7ccde1d3992cb388faf5dfed4ee6b692bba40",
-    "visuals/document-vector-space.css": "2b555f9de535087723280891d6bbaddef54813de41fa43d6ebd282ba84375700"
+    "visuals/document-vector-space.css": "2b555f9de535087723280891d6bbaddef54813de41fa43d6ebd282ba84375700",
+    "entries/alphaevolve.js": "b2e5a351a447325e305ac30c0c2d145742017ecf8db33dcd74ff0fb95ce0d6d0",
+    "alphaevolve-records.js": "64974c5d0c2844bb1fe34a7e55c1f5fe542a238684bff4a343745efbe23715ec",
+    "source-figures/alphaevolve.js": "f9bc223fcfc05157da4f4a9f60cb22bc87aaa48a61d27998288afe05d89d3c41",
+    "visuals/alphaevolve-search-core.js": "739dd2a961b5f4f90977a88eaef9ac45b0e1965e6796207edd8824fcabb28456",
+    "visuals/alphaevolve-search.js": "bd267402943192f19cb1fef4d4dec51278ec71cac5a8e20b6e5a210e4451e13a",
+    "visuals/alphaevolve-search.css": "e5fb1489af0decf827f70dd5a0109b517ce639e6290e8cd69435b62ffb27117a",
+    "assets/papers/alphaevolve-2025-figure2-process.png": "373a46c1e04f445b36665cbc5b399e2a98b72f9525f582978e6b7ed22054f9b8"
   },
   "industryPeople": 18,
   "industryVisibleWorks": 45,
   "industryClassifiedWorks": 26,
-  "sourcePanels": 119,
-  "originalSourceImagePanels": 92,
+  "sourcePanels": 120,
+  "originalSourceImagePanels": 93,
   "sourceReadingNotes": 27,
   "supplementaryOriginalFigures": 6,
   "companies": 16,
-  "companyRecords": 86,
-  "distinctCompanyEvents": 85,
+  "companyRecords": 88,
+  "distinctCompanyEvents": 87,
   "companyLogos": 16,
   "sourcePanelsAbsent": [],
   "countDefinitions": {
@@ -748,9 +755,9 @@
     "sourcePanels": "canonical work records with an original-source figure or reading-note registration",
     "graphRelations": "normalized typed relationships; reciprocal records deduplicated"
   },
-  "companyGraphPeople": 151,
+  "companyGraphPeople": 154,
   "companyGraphCompanies": 16,
-  "companyPersonRelations": 111,
+  "companyPersonRelations": 114,
   "themeMaps": {
     "entry": "themes.html",
     "views": [
@@ -775,7 +782,7 @@
     "nlpMetadata": "theme-nlp-data.js; future registered nlpModel records also appear",
     "appearance": "inherits site data-theme immediately through scoped CSS variables; original photos and paper images keep their colors"
   },
-  "releaseScope": "Light/dark theme support for existing thematic maps, controls, selection panels and SVG diagrams. No research records, relationships, routing or calculations changed.",
+  "releaseScope": "Add AlphaEvolve detailed card, original Figure2, authored executed candidate comparison, three corresponding-author profiles and sourced coauthorships, one technology-map glyph, and two dated DeepMind company records. Existing research data and calculations preserved.",
   "nlpFoundationCards": {
     "workIds": [
       "distributional-hypothesis",
@@ -795,5 +802,19 @@
     "companiesReviewed": 16,
     "editorialReplacements": 966,
     "scope": "Titles, summaries, introductory questions, visualization headings and guidance. Paper citations, dates, model IDs, formulas and non-string code structure preserved."
+  },
+  "alphaevolve": {
+    "workId": "alphaevolve",
+    "timelineYear": 2025,
+    "announcement": "2025-05-14",
+    "followup": "2026-05-07",
+    "selectedCorrespondingAuthors": [
+      "alexander-novikov",
+      "matej-balog",
+      "pushmeet-kohli"
+    ],
+    "paperAuthors": 18,
+    "originalFigure": "2025 whitepaper Figure2 p4",
+    "practice": "Authored finite x^4 programs, exact outputs and multiplication counts; weak vs broad test suites. No model generation/training or original-system benchmark execution."
   }
 }
