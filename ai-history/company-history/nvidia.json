@@ -35,6 +35,24 @@
       "name": "Alex Karp",
       "role": "Palantir 협력 회사 연결",
       "note": "2025년 협력은 회사 간 제품·운영 기반 관계입니다."
+    },
+    {
+      "id": "seonghyeon-ye",
+      "name": "Seonghyeon Ye",
+      "role": "DreamZero 원문 Project Lead",
+      "note": "2026년 36명 공동 논문의 첫 번째 저자이며 네 Project Leads 중 한 명이다."
+    },
+    {
+      "id": "linxi-fan",
+      "name": "Linxi “Jim” Fan",
+      "role": "DreamZero 원문 Project Lead",
+      "note": "2026년 NVIDIA 소속 공동저자·Project Lead로 표기된다."
+    },
+    {
+      "id": "joel-jang",
+      "name": "Joel Jang",
+      "role": "DreamZero 원문 Project Lead",
+      "note": "2026년 NVIDIA 소속 공동저자·Project Lead로 표기된다."
     }
   ],
   "connections": [
@@ -313,6 +331,74 @@
         }
       ],
       "caveat": "협력 발표와 독립적인 현장 성능 검증을 구분합니다. 특정 고객의 조건을 모든 기업의 효과로 일반화하지 않습니다."
+    },
+    {
+      "id": "nvidia-dreamzero-2026",
+      "date": "2026-02-17",
+      "year": 2026,
+      "dateLabel": "2026.02.17 · arXiv v1 공개 / 원문 표제 날짜 02.19",
+      "precision": "day",
+      "type": "research",
+      "title": "DreamZero · 다음 장면과 로봇 행동을 함께 생성하다",
+      "question": "영상에서 배운 움직임을, 새로운 로봇 행동으로 연결할 수 있을까?",
+      "idea": "학습된 이미지→영상 모델을 출발점으로, 언어 지시·관측 영상·로봇 상태를 조건으로 미래 영상과 행동 묶음을 공유 DiT에서 함께 생성한다. 실행 뒤에는 실제 관측을 다음 생성의 문맥에 넣는다.",
+      "change": "NVIDIA의 영상 생성 연구를 행동을 내는 로봇 정책으로 연결한 공동연구다. AgiBot·Franka의 별도 학습과 미학습 과제·환경 평가, 영상-only 전이와 새 로봇 후학습을 나누어 확인한다. 생성한 영상과 행동의 대응이 좋아도 지시·작업 순서를 놓치는 실패는 남았다.",
+      "flow": [
+        {
+          "label": "영상 모델에서 출발",
+          "note": "Wan2.1의 시공간 표현을 로봇 자료의 학습에 사용한다."
+        },
+        {
+          "label": "장면·지시·상태 입력",
+          "note": "영상 잠재 표현과 언어·로봇 자신의 상태를 함께 조건으로 준다."
+        },
+        {
+          "label": "영상·행동 공동 생성",
+          "note": "하나의 DiT가 다음 장면과 대응 행동 묶음을 함께 다룬다."
+        },
+        {
+          "label": "실행 뒤 실제 관측",
+          "note": "실제 장면으로 문맥을 갱신하고 다음 묶음을 생성한다."
+        }
+      ],
+      "peopleIds": [
+        "seonghyeon-ye",
+        "linxi-fan",
+        "joel-jang"
+      ],
+      "peopleNames": [
+        "Seonghyeon Ye",
+        "Yuke Zhu",
+        "Linxi “Jim” Fan",
+        "Joel Jang",
+        "DreamZero 공동연구팀"
+      ],
+      "workIds": [
+        "dreamzero"
+      ],
+      "sources": [
+        {
+          "title": "Ye 외 · World Action Models are Zero-shot Policies · v1",
+          "url": "https://arxiv.org/pdf/2602.15922v1",
+          "note": "p.1 NVIDIA·36명·네 Project Leads. pp.6–8 Figure4·§3.1 공동 생성과 flow matching. pp.10–11 학습 설정, pp.18–19 남은 조건, pp.28–29 실패 사례."
+        },
+        {
+          "title": "DreamZero · arXiv 공개 기록",
+          "url": "https://arxiv.org/abs/2602.15922v1",
+          "note": "최초 제출2026-02-17. PDF 표제의2026-02-19와 구분한다."
+        },
+        {
+          "title": "NVIDIA 연구팀 · DreamZero 공식 실험·생성 영상",
+          "url": "https://dreamzero0.github.io/",
+          "note": "실제 실행 영상과 생성 영상, 미학습 과제·환경·다른 로봇 전이의 설정을 구분해 읽는다."
+        },
+        {
+          "title": "DreamZero · 공식 모델·코드와 배포 안내",
+          "url": "https://github.com/dreamzero0/dreamzero",
+          "note": "공개 패키지의 실행 안내와 논문 속도 측정의 하드웨어·최적화 조건은 별도로 확인한다."
+        }
+      ],
+      "caveat": "Zero-shot은 각 평가에서 정한 미학습 과제·물체·환경의 조건이다. 새 YAM 로봇 적용은 소량 자료로 후학습한 별도 실험이다. 논문의 약7Hz 청크 생성은 두 GB200의 최적화 조건이며, 이 페이지의 계산은 실제 모델·로봇 성능을 재현하지 않는다."
     }
   ],
   "orgAliases": [

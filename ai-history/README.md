@@ -1,3 +1,7 @@
+# DreamZero · 미래 영상과 로봇 행동을 함께 생성 · 2026-12-11
+
+[상세 카드](https://ourfuture-studio.github.io/ai-history/?v=088#event=dreamzero)에 원문 Figure4·14, 공유 DiT의 영상·행동 생성 구조와 flow matching·관측 교체 실습을 추가했다. 직접 작성한 벡터·좌표 계산을 학습된 모델의 생성·로봇 실행과 구분한다. 연구자 공동연구와 NVIDIA의2026년 기록을 연결했다.
+
 # V-JEPA 2·2.1 · 영상 표현 예측과 행동 계획 · 2026-12-10
 
 [상세 카드](https://ourfuture-studio.github.io/ai-history/?v=087#event=vjepa2)에 원문 Figure 2·7, 가린 장면의 표현 비교와 목표에 가까운 행동열을 고르는 실습을 추가했다. 직접 정의한 좌표·전이와 실제 V-JEPA 모델의 학습·CEM 로봇 계획을 구분한다. 2025년 V-JEPA 2와2026년 V-JEPA 2.1의 방법·논문 날짜를 나누고, 공동연구자와 Meta의 두 연도 기록을 연결했다.

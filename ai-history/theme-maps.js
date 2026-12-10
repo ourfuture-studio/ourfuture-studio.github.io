@@ -6,6 +6,7 @@
   const relationColors={advisor:'var(--tm-accent)',collaboration:'var(--tm-muted)',influence:'var(--tm-art-teal)',cofounder:'var(--tm-art-purple)',debate:'var(--tm-art-orange)',institution:'var(--tm-gold)',related:'var(--tm-art-line)','cnn-citation':'var(--tm-accent)','cnn-comparison':'var(--tm-art-line)','nlp-citation':'var(--tm-accent)','nlp-comparison':'var(--tm-art-line)'};
   // Presentation aliases never decide which records exist or where a card opens.
   const shortTitles={
+    'dreamzero':'DreamZero · 영상과 행동을 함께 생성',
     'vjepa2':'V-JEPA 2 · 장면과 행동 결과 예측',
     'alphaevolve':'AlphaEvolve · 프로그램 실행·평가',
     'turing-computable-numbers':'튜링 계산 모형','turing-ace-proposal':'ACE · 범용 계산기 설계','turing-intelligent-machinery':'비조직 기계와 학습','turing-computing-machinery':'튜링 테스트',
@@ -199,7 +200,7 @@
   function markFor(row){
     if(row.nlpModel?.glyph&&window.AtlasNlpView)return window.AtlasNlpView.glyph({...row.nlpModel,id:row.id});
     const k=[row.id,row.title,row.visualId,row.visual].filter(Boolean).join(' ').toLowerCase();
-    const supported=new Set(['lambda','tape','threshold','gradient','conv','attention','memory','graph','logic','reward','network','hybrid','evolution','world-model']);
+    const supported=new Set(['lambda','tape','threshold','gradient','conv','attention','memory','graph','logic','reward','network','hybrid','evolution','world-model','world-action']);
     let kind=supported.has(row.mapGlyph)?row.mapGlyph:/deep.*problog|nscl|hybrid|ltn|kbann|cilp/.test(k)?'hybrid':/church|lambda/.test(k)?'lambda':/turing|comput|계산모형/.test(k)?'tape':/backprop|gradient/.test(k)?'gradient':/perceptron|mcculloch/.test(k)?'threshold':/lenet|alexnet|conv|cnn|yolo|시각/.test(k)?'conv':/reinforce|rlhf|instruct|constitutional|feedback|보상/.test(k)?'reward':/transformer|attention|bert|gpt|qwen|어텐션/.test(k)?'attention':/lstm|seq2seq|recurrent|기억/.test(k)?'memory':/ontology|rdf|sparql|semantic|owl|온톨로지/.test(k)?'graph':/logic|prolog|resolution|strips|advice|논리|증명/.test(k)?'logic':'network';
     const s=svg('svg',{viewBox:'0 0 112 80','aria-hidden':'true',focusable:'false',fill:'none'});
     const path=(d,c='var(--tm-art-line)',w=1.8)=>s.append(svg('path',{d,stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}));
@@ -217,6 +218,7 @@
     else if(kind==='logic'){box(5,9,37,23);box(69,9,37,23);text(23,25,'A∨B',11);text(88,25,'¬B',12);path('M23 35 L56 53 L88 35');box(41,53,30,23);text(56,69,'A',13);}
     else if(kind==='evolution'){box(7,8,32,23);text(23,25,'code',10);box(72,8,32,23);text(88,25,'test',10);box(36,51,40,23);text(56,68,'keep',10);path('M41 19 H68 L63 14 M68 19 L63 24 M88 34 V62 H79 M32 62 H23 V34','var(--tm-accent)',2);}
     else if(kind==='world-model'){box(3,8,29,25);box(7,4,29,25);dot(16,20,3);box(76,4,29,25);text(91,21,'z',13);path('M39 16 H71 L66 11 M71 16 L66 21');box(7,50,29,24);text(22,67,'a',12);box(76,50,29,24);text(91,67,'goal',9);path('M36 62 H70 L65 57 M70 62 L65 67 M91 32 V46','var(--tm-accent)',2);}
+    else if(kind==='world-action'){box(3,8,25,23);dot(12,22,3);box(3,49,25,23);text(16,65,'a',12);box(42,22,29,37);text(57,45,'DiT',10);path('M29 20 H35 V33 H39 M29 61 H35 V49 H39');box(84,6,25,24);path('M92 12 L101 18 L92 24 Z','var(--tm-accent)',1.5);path('M73 33 H78 V18 H82 M73 49 H78 V62 H84 M87 73 V66 L97 59 L91 51 M83 74 H105','var(--tm-accent)',2);dot(87,66,3);dot(97,59,3);dot(91,51,2);}
     else if(kind==='reward'){for(let i=0;i<3;i++){box(5,5+i*24,22,18);text(16,18+i*24,['A','B','C'][i],10);}text(61,19,'A > B',11);path('M32 42 H63');s.append(svg('circle',{cx:87,cy:42,r:13,stroke:'var(--tm-accent)','stroke-width':2}));text(87,47,'r',14);path('M87 57 V71 H49 L54 66 M49 71 L54 76');}
     else {const layers=kind==='hybrid'?[[[9,19],[9,61]],[[41,40]],[[84,20],[84,60]]]:[[[10,20],[10,60]],[[52,10],[52,40],[52,70]],[[100,40]]];for(let i=0;i<layers.length-1;i++)for(const a of layers[i])for(const b of layers[i+1])path(`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`);for(const layer of layers)for(const[x,y]of layer)dot(x,y,4);if(kind==='hybrid'){box(74,7,25,26);box(74,47,25,26);text(87,25,'p',12);text(87,65,'q',12);}}
     return s;
