@@ -42,6 +42,18 @@
       "name": "Guillaume Lample",
       "role": "LLaMA 공동저자",
       "note": "2023년 원논문 당시 Meta AI 소속."
+    },
+    {
+      "id": "adrien-bardes",
+      "name": "Adrien Bardes",
+      "role": "V-JEPA 2·2.1 공동저자",
+      "note": "2025년 원논문의 FAIR at Meta 소속 Core Team. 2026년 2.1은 Nicolas Ballas와 공동 마지막 저자. 현재 직함과 전체 재직 기간을 뜻하지 않는다."
+    },
+    {
+      "id": "nicolas-ballas",
+      "name": "Nicolas Ballas",
+      "role": "V-JEPA 2 교신저자·2.1 공동 마지막 저자",
+      "note": "2025년에는 Michael Rabbat와 교신저자, 2026년 2.1에는 Adrien Bardes와 공동 마지막 저자. 논문에 기재된 역할을 구분한다."
     }
   ],
   "connections": [],
@@ -189,6 +201,124 @@
         }
       ],
       "caveat": "투자·합류 발표는 조직 기록이다. 이 사건만으로 특정 Meta 모델의 개발 기여나 성능 향상을 Wang 개인에게 귀속하지 않는다."
+    },
+    {
+      "id": "meta-vjepa2-2025",
+      "date": "2025-06-11",
+      "year": 2025,
+      "dateLabel": "2025.06.11 · arXiv 초안 / 06.25 · 코드·체크포인트 공개 기록",
+      "precision": "day",
+      "type": "research",
+      "title": "V-JEPA 2 · 영상 표현의 예측을 로봇 행동 계획에 연결하다",
+      "question": "영상의 변화를 보며 배운 표현으로, 행동했을 때의 다음 상황을 예상할 수 있을까?",
+      "idea": "영상 일부를 가리고 그 위치의 학습된 표현을 예측해 인코더를 학습한다. 그 인코더를 고정한 뒤 로봇 행동·말단 상태·영상 표현을 조건으로 미래 표현을 예측하는 V-JEPA 2-AC를 후학습한다. 목표 이미지에 가까운 예상 결과를 만드는 행동열을 찾는다.",
+      "change": "표현 학습과 행동 조건부 후학습을 나누고, 예상 끝 표현과 목표 표현의 L1 거리로 계획을 비교했다. 첫 행동만 실행하고 새 관찰에서 다시 계획하는 구조로 연구를 연결했다.",
+      "peopleIds": [
+        "adrien-bardes",
+        "nicolas-ballas",
+        "yann-lecun"
+      ],
+      "peopleNames": [
+        "Adrien Bardes",
+        "Nicolas Ballas",
+        "Yann LeCun"
+      ],
+      "workIds": [
+        "vjepa2"
+      ],
+      "flow": [
+        {
+          "label": "영상 표현 학습",
+          "note": "가린 시공간 패치의 표현을, 전체 영상을 읽는 EMA 표적의 표현과 비교한다."
+        },
+        {
+          "label": "행동 조건부 후학습",
+          "note": "고정 인코더의 표현과 로봇 상태·행동으로 다음 표현을 예측한다."
+        },
+        {
+          "label": "목표와 비교해 계획",
+          "note": "예상 끝 표현과 목표 표현의 거리를 줄일 행동열을 찾는다."
+        },
+        {
+          "label": "실행·재관측",
+          "note": "첫 행동만 실행하고 다시 관찰·계획한다."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Assran 외 · V-JEPA 2 arXiv 초안",
+          "url": "https://arxiv.org/pdf/2506.09985v1",
+          "note": "2025-06-11 제출. PDF p.1 저자·Core Team·소속, p.4 Figure 2, pp.9–11 §3·Figure 7. 본문 표제 날짜 06-13과 구분한다."
+        },
+        {
+          "title": "FAIR at Meta · 공식 코드·모델 공개 기록",
+          "url": "https://github.com/facebookresearch/vjepa2",
+          "note": "README의 2025-06-25 코드·체크포인트 공개 기록은 논문 초안 날짜와 다른 사건이다."
+        }
+      ],
+      "caveat": "2025년 29명 공동연구 중 기존 지도와 연결할 세 저자를 선정했다. Core Team을 공동 제1저자로 해석하지 않는다. 로봇 후학습은 행동·상태 신호를 사용하며, 모든 물리 지식이나 모든 로봇 과제를 해결했다는 결과가 아니다."
+    },
+    {
+      "id": "meta-vjepa21-2026",
+      "date": "2026-03-15",
+      "year": 2026,
+      "dateLabel": "2026.03.15 · 2.1 초안 / 03.16 · 저장소 발표 / 06.11 · v3 개정",
+      "precision": "day",
+      "type": "research",
+      "title": "V-JEPA 2.1 · 장면의 각 위치에 남는 특징을 보강하다",
+      "question": "장면 전체를 알아보면서도 깊이와 물체 경계 같은 위치별 정보를 더 잘 남기려면 무엇을 바꿔야 할까?",
+      "idea": "가린 위치의 예측 손실에 더해 보이는 위치에도 거리 가중 손실을 주고, 인코더의 중간층과 마지막 출력에서 함께 학습한다. 이미지용 2D 패치와 영상용 3D 패치 처리, 데이터·모델 규모 확장도 결합해 위치별 특징과 전체 장면의 인식을 함께 다뤘다.",
+      "change": "새 학습 조합의 위치별 과제·동작 인식·로봇 계획을 조건별로 평가했다. 문맥 손실 하나만 추가하면 분류 성능이 하락하는 경우와, 중간층 자기지도 학습을 결합한 회복도 구분한다. 2025년 2-AC의 성능을 2.1 결과로 옮기지 않는다.",
+      "peopleIds": [
+        "adrien-bardes",
+        "nicolas-ballas",
+        "yann-lecun"
+      ],
+      "peopleNames": [
+        "Adrien Bardes",
+        "Nicolas Ballas",
+        "Yann LeCun",
+        "Lorenzo Mur-Labadia"
+      ],
+      "workIds": [
+        "vjepa2"
+      ],
+      "flow": [
+        {
+          "label": "가린 위치·보이는 위치",
+          "note": "기존 손실에, 가린 영역과의 거리를 반영한 문맥 손실을 더한다."
+        },
+        {
+          "label": "여러 층에서 학습",
+          "note": "중간 세 층과 최종 출력의 네 수준에 예측 신호를 준다."
+        },
+        {
+          "label": "이미지·영상 결합",
+          "note": "입력 종류별 패치 임베딩과 데이터·모델 규모 확장을 분석한다."
+        },
+        {
+          "label": "별도 조건으로 평가",
+          "note": "위치별 과제와 행동 조건부 후학습·로봇 계획 결과를 각각 확인한다."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mur-Labadia 외 · V-JEPA 2.1 arXiv 기록",
+          "url": "https://arxiv.org/abs/2603.14482v3",
+          "note": "v1 2026-03-15, v3 2026-06-11. 최초 공개와 개정 판본을 구분한다."
+        },
+        {
+          "title": "V-JEPA 2.1 · 상세 방법과 실험",
+          "url": "https://arxiv.org/pdf/2603.14482v3",
+          "note": "PDF pp.5–8 §2.3·Figure 4·Table 1·2: 위치별·중간층 손실과 구성요소 비교. pp.12–13 §3.3·Table 6: 별도 로봇 후학습·평가 및 실패."
+        },
+        {
+          "title": "FAIR at Meta · 2.1 공식 공개 기록",
+          "url": "https://github.com/facebookresearch/vjepa2",
+          "note": "README 2026-03-16 공개 기록. 실제 논문은 arXiv 2603.14482에서 별도로 확인했다."
+        }
+      ],
+      "caveat": "2.1은 9명 공동연구이며 Ballas·Bardes는 공동 마지막 저자로 표시된다. 2025년 V-JEPA 2·2-AC, 2026년 2.1과 계획 길이별 평가를 구분한다. 제한된 벤치마크·로봇 실험을 일반 지능의 완성으로 해석하지 않는다."
     }
   ],
   "orgAliases": [
