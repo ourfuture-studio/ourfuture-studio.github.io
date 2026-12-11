@@ -119,6 +119,30 @@
       "name": "Oriol Vinyals",
       "role": "2015 지식 증류 공동저자",
       "note": "원문 당시 Google Inc. 소속과 공동논문 기여로 연결한다."
+    },
+    {
+      "id": "ali-behrouz",
+      "name": "Ali Behrouz",
+      "role": "Nested Learning·HOPE 공동저자",
+      "note": "2025년 원논문은 Google Research 소속, 11월7일 공식 해설은 Student Researcher로 기록한다. 현재 개인 소개와 당시 역할을 구분한다."
+    },
+    {
+      "id": "meisam-razaviyayn",
+      "name": "Meisam Razaviyayn",
+      "role": "Nested Learning·HOPE 공동저자",
+      "note": "원논문 당시 Google Research 공동저자 표기. USC의 최적화 연구 배경은 인물 카드의 별도 공식 소개로 연결한다."
+    },
+    {
+      "id": "peilin-zhong",
+      "name": "Peilin Zhong",
+      "role": "Nested Learning·HOPE 공동저자",
+      "note": "공식 서지와 전체 원문에 따라 Peilin Zhong으로 연결한다. 학회 요약판 첫쪽의 Peiling 표기를 별도 인물로 만들지 않는다."
+    },
+    {
+      "id": "vahab-mirrokni",
+      "name": "Vahab Mirrokni",
+      "role": "Nested Learning·HOPE 공동저자·공식 해설",
+      "note": "2025년 공식 해설의 VP and Google Fellow 표기와 네 공동저자를 근거로 연결하며, 전체 구현을 개인에게 귀속하지 않는다."
     }
   ],
   "connections": [
@@ -734,6 +758,74 @@
         }
       ],
       "caveat": "2020년 Brain Team 연구이며, 2023년 통합 이후의 Google DeepMind 소속을 소급하지 않는다. 세 연결 인물은 열두 공동저자의 일부다. 충분한 사전학습 자료에서의 결과를 모든 데이터 조건에서 CNN보다 낫다는 주장으로 바꾸지 않는다. 원그림의 재배포 허용과 논문 접근 가능 여부도 구분한다."
+    },
+    {
+      "peopleIds": [
+        "ali-behrouz",
+        "meisam-razaviyayn",
+        "peilin-zhong",
+        "vahab-mirrokni"
+      ],
+      "peopleNames": [
+        "Ali Behrouz",
+        "Meisam Razaviyayn",
+        "Peilin Zhong",
+        "Vahab Mirrokni"
+      ],
+      "workIds": [
+        "nested-learning"
+      ],
+      "id": "google-nested-learning-2025",
+      "date": "2025-11-07",
+      "year": 2025,
+      "dateLabel": "2025 · NeurIPS / 11.07 · 공식 해설 / 12.31 · arXiv v1",
+      "precision": "day",
+      "type": "research",
+      "title": "Nested Learning·HOPE · 서로 다른 주기로 기억을 갱신하며 배우다",
+      "question": "새 입력에 빠르게 적응하는 부분과 더 오래 쌓인 정보를 반영하는 부분을, 각각 언제 바꿔야 할까?",
+      "idea": "모델과 최적화기를 각자의 입력·목표·갱신 주기를 가진 학습 문제로 표현했다. CMS는 서로 다른 청크 경계에서 갱신하는 MLP들을 연결하며, HOPE는 문맥에서 갱신용 값을 만드는 self-modifying Titans와 CMS를 결합한다.",
+      "change": "네 저자의 Google Research 공동연구는 학습 수준을 더 나누는 틀과 구체적인 HOPE 모델을 제안했다. 기존 Transformer에 CMS를 결합한 평가, 처음부터 학습한 HOPE, 장문·순차 과제를 별도 조건으로 읽는다. 상세 카드에서 원Figure 5와 직접 정한 갱신 주기·모멘텀 계산을 비교한다.",
+      "flow": [
+        {
+          "label": "정보와 목표",
+          "note": "문맥의 토큰, 과거 기울기 등 각 학습 문제가 받는 정보와 목표를 구분한다."
+        },
+        {
+          "label": "여러 갱신 주기",
+          "note": "CMS 블록마다 모은 학습 신호를 반영하는 경계를 다르게 둔다."
+        },
+        {
+          "label": "HOPE 구성",
+          "note": "Self-modifying Titans의 기억 출력을 여러 주기의 CMS 연쇄에 전달한다."
+        },
+        {
+          "label": "조건별 검증",
+          "note": "언어모델링·장문·순차 과제와 최적화기 결과를 모델·자료·학습 설정별로 확인한다."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Research · 공식 해설",
+          "url": "https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/",
+          "note": "2025-11-07은 이 회사 기록의 날짜 기준인 공식 해설 공개일이다. Ali Behrouz·Vahab Mirrokni의 당시 역할과 네 공동연구자 acknowledgement를 확인했다."
+        },
+        {
+          "title": "Behrouz·Razaviyayn·Zhong·Mirrokni · 전체 원문 arXiv v1",
+          "url": "https://arxiv.org/pdf/2512.24695v1",
+          "note": "2025-12-31 제출판52쪽. 첫쪽 네 공동저자, pp.16–20 §4.2–4.4 최적화기, pp.27–29 §7 CMS, p.30 Figure5·pp.31–33 §8 HOPE, pp.33–40 §9 조건별 평가. 개인별 소속은 별도 학회판 첫쪽에서 확인했다."
+        },
+        {
+          "title": "NeurIPS 2025 · 공식 서지",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/4309616aaed8e848009bc4a7ef73b493-Abstract-Conference.html",
+          "note": "NeurIPS 2025는 학회 연도다. 공식 HTML의 citation_publication_date는 2026-04-23으로, 해설 공개일·전체판 제출일과 구분한다. 35쪽 학회 요약판의 쪽수·그림 번호를 전체판과 섞지 않는다."
+        },
+        {
+          "title": "NeurIPS 2025 · 학회 camera-ready 첫쪽",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/4309616aaed8e848009bc4a7ef73b493-Paper-Conference.pdf#page=1",
+          "note": "35쪽 학회판 첫쪽에 네 저자 각각 Google Research, USA로 소속이 명시된다. 전체판의 저자 목록과 교차 확인하며 학회판의 Peiling 표기는 공식 서지·전체판에 따라 Peilin Zhong으로 연결한다."
+        }
+      ],
+      "caveat": "Nested Learning이라는 해석·설계 틀, HOPE라는 구체적인 모델, 과제별 결과를 구분한다. 상용 제품의 지속 학습 구현이나 모든 망각 문제의 해결로 표현하지 않는다. 상세 실습은 직접 정한 독립 스칼라와 정규화 EMA 계산이며 실제 CMS 연쇄·메타학습·자기 수정 Titans를 실행하지 않는다."
     }
   ],
   "orgAliases": [

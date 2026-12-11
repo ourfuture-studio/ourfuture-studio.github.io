@@ -1,3 +1,7 @@
+# Nested Learning·HOPE · 기억을 서로 다른 주기로 갱신 · 2026-12-11
+
+[상세 카드](https://ourfuture-studio.github.io/ai-history/?v=089#event=nested-learning)에 원문 Figure5·2, HOPE 구조와 갱신 주기·기울기 기억의 계산 예제를 추가했다. 독립 scalar 기억과 기본 모멘텀 예제를 실제 HOPE 학습·자기 수정·원문 성능과 구분한다. 네 공동연구자와 Google의2025년 연구 기록을 연결했다.
+
 # DreamZero · 미래 영상과 로봇 행동을 함께 생성 · 2026-12-11
 
 [상세 카드](https://ourfuture-studio.github.io/ai-history/?v=088#event=dreamzero)에 원문 Figure4·14, 공유 DiT의 영상·행동 생성 구조와 flow matching·관측 교체 실습을 추가했다. 직접 작성한 벡터·좌표 계산을 학습된 모델의 생성·로봇 실행과 구분한다. 연구자 공동연구와 NVIDIA의2026년 기록을 연결했다.
