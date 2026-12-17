@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151d34">
+<title>프로그래밍의 역사 · ourfuture studio</title>
+<meta name="description" content="프로그래밍 언어가 등장한 배경과 개발자의 역할을 연도별로 살펴보세요. 짧은 코드 예시와 실제 서비스, 원자료를 함께 볼 수 있습니다.">
+<link rel="canonical" href="https://ourfuture-studio.github.io/programming-history/">
+<link rel="stylesheet" href="history.css">
+<style data-site-rights-style="1">.of-rights{box-sizing:border-box;max-width:1100px;margin:24px auto 0;padding:20px 24px 24px;border-top:1px solid #d7d7d2;font-family:inherit;font-size:12px;line-height:1.8;letter-spacing:normal;color:inherit;overflow-wrap:anywhere}.of-rights p{margin:0 0 4px;font-size:12px;line-height:1.8}.of-rights a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.of-rights{padding:18px 20px}}@media print{.of-rights{break-inside:avoid}}</style>
+</head>
+<body>
+<a class="skip" href="#main">연표로 이동</a>
+<header><div class="bar">
+<a href="https://ourfuture-studio.github.io/"><img class="logo" src="ourfuture-wordmark.png" alt="ourfuture studio"></a>
+<span class="edition">HISTORY　/　02</span>
+<a class="ai" href="https://ourfuture-studio.github.io/ai-history/">AI 과거와 미래 ↗</a>
+<button class="theme" id="theme" aria-label="어둡게 보기"></button>
+</div></header>
+<main id="main">
+<section class="intro">
+<div><h1>프로그래밍의 역사<em>.</em></h1><p>언어를 만든 사람들과 그들이 풀려고 했던 문제를 따라갑니다.</p></div>
+<div class="totals"><b id="period"></b><span id="count"></span></div>
+</section>
+<div class="navline">
+<nav id="modes" aria-label="보기 방식"><button data-mode="timeline"><i>01</i> 연도별 흐름</button><button data-mode="years"><i>02</i> 연도별 목록</button><button data-mode="people"><i>03</i> 인물</button><button data-mode="map"><i>04</i> 관계도</button><button data-mode="uses"><i>05</i> 활용 사례</button></nav>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="query" aria-label="언어, 인물, 연도, 기관, 활용 사례 검색" placeholder="언어 · 인물 · 연도 · 서비스" autocomplete="off"><kbd>/</kbd></label>
+</div>
+<div class="panel">
+<div class="tools">
+<div class="selects">
+<select id="category" aria-label="분야"></select>
+<select id="periodFilter" aria-label="시대"></select>
+<select id="kind" aria-label="사건 종류"></select>
+<button id="reset">초기화</button>
+</div>
+<div class="changes"><div id="match" role="status"></div><div id="scope" aria-label="연표에 표시할 기록"><button data-scope="high">대표 연표</button><button data-scope="all">전체 사건</button></div></div>
+</div>
+<section id="flow" aria-label="언어와 인물 연표">
+<div class="board">
+<div class="legend"><b><s></s> 위　언어와 사건</b><b><s></s> 아래　관련 인물</b><span id="guide">옆으로 끌어서 이동</span><div class="zoom"><button id="smaller" aria-label="연표 축소">−</button><span id="scale">100%</span><button id="bigger" aria-label="연표 확대">+</button></div></div>
+<div id="rail" tabindex="0" role="region" aria-label="시간순 카드. 좌우 방향키나 가로 스크롤로 이동"><div id="track"></div></div>
+<div class="meter"><button id="prev" aria-label="이전 구간">←</button><span id="range"></span><div class="meterbody"><div id="hist"></div><input type="range" min="0" max="1000" step="1" id="slide" aria-label="연표 위치"></div><button id="next" aria-label="다음 구간">→</button></div>
+</div>
+<div id="eras" aria-label="시대 바로가기"></div>
+</section>
+<section id="other" hidden></section>
+</div>
+<div id="footnote"></div>
+<section id="featured"></section>
+<footer><span>ourfuture studio　·　프로그래밍의 역사</span><button data-action="sources">자료와 사진 출처 ↗</button></footer>
+</main>
+<aside class="of-rights" aria-label="저작권·이용 안내" data-site-rights="1"><p>© 2026 ourfuture studio. 학습자료의 무단 복제·재배포·판매를 금합니다.</p><p>법령상 허용되는 이용과 별도 라이선스는 예외입니다. <a href="https://ourfuture-studio.github.io/copyright.html">저작권·이용 안내 ↗</a></p></aside>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="modalbar"><button id="return">← 돌아가기</button><small id="label"></small><button id="close" aria-label="상세 닫기">×</button></div><article id="content"></article></dialog>
+<script src="catalog.js"></script>
+<script src="history.js"></script>
+</body>
+</html>

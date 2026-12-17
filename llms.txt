@@ -24,6 +24,7 @@
 - [개념 시각화](https://ourfuture-studio.github.io/viz/): 입력과 조건을 바꾸어 확인하는 시각화.
 - [AI 과거와 미래](https://ourfuture-studio.github.io/ai-history/): 원논문·공식 자료에 연결된 연구·인물·회사 연표.
 - [모두의 AI 역사관](https://ourfuture-studio.github.io/modu-ai-history/): 한국 AI 정책·교육·활용의 흐름.
+- [프로그래밍의 역사](https://ourfuture-studio.github.io/programming-history/) — 프로그래밍 언어와 개발자 연표, 코드 예시, 서비스 활용 사례, 원자료와 사진 출처.
 
 ## 자료를 읽는 기준
 
