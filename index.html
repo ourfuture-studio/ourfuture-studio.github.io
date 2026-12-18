@@ -504,12 +504,26 @@ main, section, article, aside, div { min-width: 0; }
 </style>
 <style data-site-rights-style="1">.of-rights{box-sizing:border-box;max-width:1100px;margin:24px auto 0;padding:20px 24px 24px;border-top:1px solid #d7d7d2;font-family:inherit;font-size:12px;line-height:1.8;letter-spacing:normal;color:inherit;overflow-wrap:anywhere}.of-rights p{margin:0 0 4px;font-size:12px;line-height:1.8}.of-rights a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.of-rights{padding:18px 20px}}@media print{.of-rights{break-inside:avoid}}</style>
 <style data-history-navigation="1">
-@media(max-width:760px){.masthead{grid-template-columns:1fr;gap:8px;padding-bottom:0}.main-nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:0;justify-items:start}.main-nav a{min-height:44px;font-size:12px;white-space:normal}}
-@media(min-width:761px) and (max-width:1050px){.main-nav:has([data-nav="modu-ai-history"]){gap:16px}}
-@media(min-width:761px) and (max-width:1180px){.masthead:has([data-nav="programming-history"]){grid-template-columns:auto 1fr;gap:18px}.masthead:has([data-nav="programming-history"]) .edition{display:none}.main-nav:has([data-nav="programming-history"]){justify-content:space-between;gap:12px}.main-nav a{font-size:clamp(12px,1.35vw,14px)}}
-@media(min-width:761px) and (max-width:835px){.masthead .wordmark{--wordmark-width:150px}}
-@media(max-width:760px){.main-nav:has([data-nav="modu-ai-history"]){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px}.main-nav a{word-break:keep-all;text-wrap:balance}}
-@media(max-width:425px){.main-nav:has([data-nav="programming-history"]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.main-nav { gap: clamp(12px, 1.5vw, 22px); }
+@media (max-width: 1240px) {
+  .masthead { grid-template-columns: auto minmax(0, 1fr); gap: 18px; }
+  .masthead .edition { display: none; }
+  .main-nav { justify-content: space-between; gap: 10px; }
+  .main-nav a { font-size: clamp(12px, 1.2vw, 14px); }
+}
+@media (max-width: 990px) {
+  .masthead { padding-block: 12px; }
+  .masthead .wordmark { --wordmark-width: 150px; }
+  .main-nav { display: grid; width: 100%; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 6px; }
+  .main-nav a { grid-column: span 4; justify-content: center; min-height: 44px; white-space: normal; word-break: keep-all; text-wrap: balance; text-align: center; }
+  .main-nav a[data-nav] { grid-column: span 3; }
+}
+@media (max-width: 760px) {
+  .masthead { gap: 5px; padding-bottom: 0; }
+}
+@media (max-width: 550px) {
+  .main-nav a[data-nav] { grid-column: span 6; }
+}
 </style>
 
 <link rel="describedby" href="/llms.txt" type="text/plain">
@@ -518,7 +532,7 @@ main, section, article, aside, div { min-width: 0; }
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="masthead wrap">
  <a class="wordmark" href="./" aria-label="ourfuture studio 홈"><img src="home-assets/ourfuture-wordmark.png" alt="ourfuture studio" width="1678" height="391" fetchpriority="high"><span class="brand-dot" aria-hidden="true"></span></a>
- <nav class="main-nav" aria-label="주 메뉴"><a href="#practice">자격증 공부</a><a href="#explore">직접 해보기</a><a href="#question">한 문제부터</a><a href="ai-history/" data-nav="ai-history">AI 과거와 미래</a><a href="modu-ai-history/" data-nav="modu-ai-history">모두의 AI 과거와 미래</a><a href="programming-history/" data-nav="programming-history">프로그래밍의 역사</a></nav>
+ <nav class="main-nav" aria-label="주 메뉴"><a href="#practice">자격증 공부</a><a href="#explore">직접 해보기</a><a href="#question">한 문제부터</a><a href="ai-history/" data-nav="ai-history">AI 과거와 미래</a><a href="modu-ai-history/" data-nav="modu-ai-history">모두의 AI 과거와 미래</a><a href="programming-history/" data-nav="programming-history">프로그래밍의 역사</a><a href="database-history/" data-nav="database-history">데이터베이스의 역사</a></nav>
  <p class="edition">새로운 지식,<br>뜻밖의 연결<span class="point">.</span></p>
 </header>
 <main id="main">
@@ -553,6 +567,7 @@ main, section, article, aside, div { min-width: 0; }
    <a class="lab-link" href="ml/" data-topic="ml"><span class="lab-no">04</span><div><h3>머신러닝 코드 실습</h3><small>같은 예제로 Python 실행하고 과제 풀기</small></div><span class="lab-count">15<small>LABS</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
    <a class="lab-link" href="ai-history/" data-topic="ai-history"><span class="lab-no">05</span><div><h3>AI 과거와 미래</h3><small>연결주의·심볼릭 AI·결합 연구의 아이디어를 연표와 그림으로</small></div><span class="lab-count">50<small>CARDS</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
    <a class="lab-link" href="programming-history/" data-topic="programming-history"><span class="lab-no">06</span><div><h3>프로그래밍의 역사</h3><small>언어를 만든 사람들과 탄생 배경을 코드와 실제 사용 사례로 살펴보기</small></div><span class="lab-count">52<small>CARDS</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
+   <a class="lab-link" href="database-history/" data-topic="database-history"><span class="lab-no">07</span><div><h3>데이터베이스의 역사</h3><small>천공 카드부터 벡터 검색까지 연표를 따라가며 같은 자료를 다섯 가지 방식으로 찾아보기</small></div><span class="lab-count">87<small>CARDS</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>
   </div>
  </div></section>
  <section class="question-section wrap" id="question" aria-labelledby="question-title"><div class="section-head"><p class="section-label">03 <span aria-hidden="true">/</span> START WITH ONE</p><h2 id="question-title">한 문제에서 시작해 볼까요<span class="point">?</span></h2><p>세 행의 작은 표에서도, 답을 가르는 조건이 있습니다.</p></div><div class="question-layout">

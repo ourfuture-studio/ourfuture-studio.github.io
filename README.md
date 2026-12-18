@@ -38,6 +38,7 @@ SQL 한 줄의 결과를 예상하고, 정답과 오답의 이유를 읽고, 조
 | [웹 기초 실습](https://ourfuture-studio.github.io/web/) | HTML·CSS·JavaScript 코드를 수정하고 화면의 차이를 확인합니다. |
 | [AI 과거와 미래](https://ourfuture-studio.github.io/ai-history/) | 사람·논문·기술의 연결을 따라 AI의 흐름을 읽습니다. |
 | [프로그래밍의 역사](https://ourfuture-studio.github.io/programming-history/) | 언어를 만든 사람과 당시 해결하려던 문제를 코드와 실제 사용 사례로 살펴봅니다. |
+| [데이터베이스의 역사](https://ourfuture-studio.github.io/database-history/) | 데이터를 저장하고 검색하는 기술의 변화를 연표로 살펴보고 같은 자료를 다섯 가지 방식으로 찾아봅니다. |
 
 ## 이렇게 시작하세요
 
