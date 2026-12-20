@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>학습 주소 안내 · OurFuture Studio</title></head>
+<body><p><a id="home" href="/">OurFuture Studio 홈에서 학습 자료 찾기</a></p>
+<script>
+(() => {
+  const path = location.pathname;
+  if (path === '/copyright.html') return location.replace('/#copyright');
+  const match = /^\/(ai-history|intelligence-history|modu-ai-history|programming-history|database-history|math|ml|viz|web|learn|sql|ip|bigdata|basics|cert|explore)(?:\/([a-zA-Z0-9_./-]*))?$/.exec(path);
+  if (!match) return;
+  const [, section, raw = ''] = match;
+  const folder = /^(?:bigdata\/(?:practical|statistics)|web\/examples\/WEB-T(?:00[1-9]|01\d|02[0-2])|learn\/programming)\/?$/.test(section + '/' + raw);
+  const tail = folder ? raw.replace(/\/$/, '') + '/index.html' : raw;
+  if (tail.includes('..') || tail.includes('//') || (tail && !tail.endsWith('/') && !tail.endsWith('.html'))) return;
+  const roots = {'ai-history':'ai-history','intelligence-history':'intelligence-history','modu-ai-history':'modu-ai',basics:'basics',cert:'cert',explore:'explore'};
+  const site = roots[section] || (section === 'web' || section === 'learn' || path === '/sql/lab.html' ? 'basics' : ['sql','ip','bigdata'].includes(section) ? 'cert' : 'explore');
+  const url = new URL('https://ourfuture-' + site + '.kinetoscope.chatgpt.site/');
+  url.pathname = '/' + (roots[section] ? '' : section + '/') + tail;
+  url.search = location.search;
+  url.hash = location.hash;
+  location.replace(url.href);
+})();
+</script></body></html>
